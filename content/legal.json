@@ -32,9 +32,9 @@
   ],
   [
    "How long we keep it",
-   "<p>We keep your data while your account exists. When you delete your account, nothing is deleted for 7 days and you can cancel at any time in that period. After that, your account, your Only me items, files, devices and settings are permanently deleted, together with everything shared with your current partner; your partner keeps their own Only me items. If either of you leaves the shared space, removes the other or deletes it, everything shared in it is permanently deleted for both of you and cannot be restored; each person keeps their own Only me items. Error reports are deleted after 60 days. Usage statistics are deleted after 180 days, or with your account.</p>",
+   "<p>We keep your data while your account exists. When you delete your account, nothing is deleted for 7 days and you can cancel at any time in that period. After that, your account, your Only me items, files, devices and settings are permanently deleted, together with everything shared with your current partner; your partner keeps their own Only me items. If either of you leaves the shared space, removes the other or deletes it, everything shared in it is permanently deleted for both of you and cannot be restored; each person keeps their own Only me items. Error reports are deleted after 60 days. Usage statistics are deleted after 180 days, or with your account.</p><p>Removed items: when you remove something, you can restore it for 30 days; a shared item can be restored by either of you. After 30 days it is deleted for good, with its photos, files and change history. Older versions of an item are kept for one year, and the latest 5 versions of every item are always kept. A short note that an item was changed or removed (never its content) stays in the change log for up to one year. Our encrypted backups can still hold a deleted item for up to 14 days; after that it is gone.</p>",
    "مدة الاحتفاظ",
-   "<p>نحتفظ ببياناتك ما دام حسابك موجودًا. عند حذف حسابك لا يُحذف شيء لمدة 7 أيام، ويمكنك الإلغاء في أي وقت خلالها. بعد ذلك يُحذف نهائيًا حسابك وعناصر «أنا فقط» وملفاتك وأجهزتك وإعداداتك، ومعها كل ما تشاركته مع شريكك الحالي؛ ويحتفظ شريكك بعناصر «أنا فقط» الخاصة به. وإذا غادر أحدكما المساحة المشتركة أو أزال الآخر أو حذفها، يُحذف كل ما فيها نهائيًا لكليكما ولا يمكن استعادته؛ ويحتفظ كل شخص بعناصر «أنا فقط» الخاصة به. وتُحذف تقارير الأخطاء بعد 60 يومًا. وتُحذف إحصاءات الاستخدام بعد 180 يومًا أو مع حسابك.</p>"
+   "<p>نحتفظ ببياناتك ما دام حسابك موجودًا. عند حذف حسابك لا يُحذف شيء لمدة 7 أيام، ويمكنك الإلغاء في أي وقت خلالها. بعد ذلك يُحذف نهائيًا حسابك وعناصر «أنا فقط» وملفاتك وأجهزتك وإعداداتك، ومعها كل ما تشاركته مع شريكك الحالي؛ ويحتفظ شريكك بعناصر «أنا فقط» الخاصة به. وإذا غادر أحدكما المساحة المشتركة أو أزال الآخر أو حذفها، يُحذف كل ما فيها نهائيًا لكليكما ولا يمكن استعادته؛ ويحتفظ كل شخص بعناصر «أنا فقط» الخاصة به. وتُحذف تقارير الأخطاء بعد 60 يومًا. وتُحذف إحصاءات الاستخدام بعد 180 يومًا أو مع حسابك.</p><p>العناصر المحذوفة: عندما تحذف شيئًا يمكنك استعادته خلال 30 يومًا، ويمكن لأيٍّ منكما استعادة العنصر المشترك. بعد 30 يومًا يُحذف نهائيًا مع صوره وملفاته وسجل تغييراته. تُحفظ النسخ الأقدم من العنصر لمدة سنة، وتُحفظ دائمًا آخر 5 نسخ من كل عنصر. وتبقى في سجل التغييرات ملاحظة قصيرة بأن العنصر عُدّل أو حُذف (دون محتواه) لمدة تصل إلى سنة. وقد تبقى نسخة من العنصر المحذوف في نسخنا الاحتياطية المشفّرة لمدة تصل إلى 14 يومًا، ثم تختفي.</p>"
   ],
   [
    "Your rights and choices",
@@ -74,9 +74,9 @@
   ],
   [
    "Your content",
-   "<p>What you write and upload stays yours. You give OneSpace only the permission needed to store it, show it to you and your partner, and send you notifications about it. We do not sell it, show ads or use it to profile you.</p>",
+   "<p>What you write and upload stays yours. You give OneSpace only the permission needed to store it, show it to you and your partner, and send you notifications about it. We do not sell it, show ads or use it to profile you.</p><p>Something you remove can be restored for 30 days; after that it is deleted for good (see the privacy policy).</p>",
    "محتواك",
-   "<p>ما تكتبه وترفعه يبقى ملكك. تمنح OneSpace فقط الإذن اللازم لحفظه وعرضه لك ولشريكك وإرسال إشعارات عنه. لا نبيعه ولا نعرض إعلانات ولا نستخدمه لبناء ملف عنك.</p>"
+   "<p>ما تكتبه وترفعه يبقى ملكك. تمنح OneSpace فقط الإذن اللازم لحفظه وعرضه لك ولشريكك وإرسال إشعارات عنه. لا نبيعه ولا نعرض إعلانات ولا نستخدمه لبناء ملف عنك.</p><p>ما تحذفه يمكن استعادته خلال 30 يومًا، ثم يُحذف نهائيًا (انظر سياسة الخصوصية).</p>"
   ],
   [
    "Sharing with your partner",
