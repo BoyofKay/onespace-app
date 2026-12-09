@@ -2585,6 +2585,10 @@ def main():
         t = f.read_text(encoding='utf-8')
         u = re.sub(r'assets/(os\.css|os\.js|ar\.js)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
         if u != t: f.write_text(u, encoding='utf-8')
+    # ChatGPT business profile verification belongs only on the canonical homepage.
+    homepage = ROOT / 'index.html'
+    verification = '<meta name="business-profile-verification" content="ZQsrpXIECyXbLGPHvb_eV9insmDjDcYqRbgtAgtyEp0">'
+    homepage.write_text(homepage.read_text(encoding='utf-8').replace('</head>', verification + '\n</head>', 1), encoding='utf-8')
     print(f'{len(PAGES)} original pages, {len(REDIRECTS)} redirects, {len(AR)} Arabic strings, {count} full ES/FR/DE pages')
 
 
