@@ -1,0 +1,29 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": [
+          "83YH99T3ND.com.onespace.onespace"
+        ],
+        "components": [
+          {
+            "/": "/app-invite/*",
+            "?": {
+              "env": "qa"
+            },
+            "exclude": true,
+            "comment": "QA invitations never open the live app"
+          },
+          {
+            "/": "/app-invite",
+            "comment": "OneSpace invitation (live app)"
+          },
+          {
+            "/": "/app-invite/*",
+            "comment": "OneSpace invitation (live app)"
+          }
+        ]
+      }
+    ]
+  }
+}
