@@ -18,6 +18,11 @@ on:
         description: 'Languages as JSON, e.g. ["en","ar"] or ["ar"]'
         default: '["en","ar"]'
         required: true
+      device:
+        description: 'Screen: phone (website, 720x1600), iphone (App Store 6.9", 1290x2796) or ipad (App Store 13", 2048x2732)'
+        type: choice
+        options: [phone, iphone, ipad]
+        default: phone
 
 
 permissions:
@@ -87,6 +92,8 @@ jobs:
           DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
           SETS: ${{ inputs.sets }}
           LANG_CODE: ${{ matrix.lang }}
+          SHOT_SIZE: ${{ inputs.device == 'iphone' && '1290x2796' || inputs.device == 'ipad' && '2048x2732' || '720x1600' }}
+          SHOT_DENSITY: ${{ inputs.device == 'iphone' && '480' || inputs.device == 'ipad' && '320' || '300' }}
         with:
           working-directory: app
           api-level: 31
@@ -110,9 +117,11 @@ jobs:
           git remote add origin "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
           if git fetch -q --depth 1 origin app-screens 2>/dev/null; then git checkout -q -B app-screens FETCH_HEAD; else git checkout -q -b app-screens; fi
           for d in screenshots videos; do
-            if [ -d "$GITHUB_WORKSPACE/app/build/$d" ]; then mkdir -p "$d"; cp -r "$GITHUB_WORKSPACE/app/build/$d/." "$d/"; fi
+            # App Store sets go to their own folder so the website's phone images are never replaced.
+            dest="$d"; [ "${{ inputs.device }}" = phone ] || dest="store/${{ inputs.device }}/$d"
+            if [ -d "$GITHUB_WORKSPACE/app/build/$d" ]; then mkdir -p "$dest"; cp -r "$GITHUB_WORKSPACE/app/build/$d/." "$dest/"; fi
           done
           rm -f videos/*.log videos/segments_* || true
           git add -A
-          git commit -q -m "Real app screens from run ${{ github.run_id }} (${{ matrix.lang }}: ${{ inputs.sets }})" || exit 0
+          git commit -q -m "Real app screens from run ${{ github.run_id }} (${{ inputs.device }}, ${{ matrix.lang }}: ${{ inputs.sets }})" || exit 0
           git push -q origin HEAD:app-screens
