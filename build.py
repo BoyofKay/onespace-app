@@ -16,6 +16,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).parent
 BASE = 'https://onespace.live/'
+# Public Google Play listing (Android production release, 16 Dec 2026).
+PLAY_URL = 'https://play.google.com/store/apps/details?id=live.onespace.app'
 TODAY = date.today().isoformat()
 # Privacy-friendly, cookieless analytics (https://www.goatcounter.com, free). Set to your code, e.g. 'onespace', then rebuild.
 GOATCOUNTER = 'onespace'
@@ -281,7 +283,7 @@ def foot():
     {col('Legal', 'قانوني', [('privacy.html', 'Privacy policy', 'سياسة الخصوصية'), ('terms.html', 'Terms of use', 'شروط الاستخدام'), ('delete-account.html', 'Delete your account', 'حذف حسابك')])}
   </div>
   <div class="foot-bottom">
-    <span>© <span id="year">2026</span> OneSpace · {T('Founder registration open: Android & iPhone · App releases follow separately', 'التسجيل في عضوية المؤسسين مفتوح لأندرويد وآيفون · إصدار التطبيق لكل منصة في موعده')}</span>
+    <span>© <span id="year">2026</span> OneSpace · {N('Android: on Google Play · iPhone: coming next')}</span>
     <span>{T('No ads. No data selling. Ever.', 'بلا إعلانات. بلا بيع للبيانات. أبدًا.')}</span>
   </div>
 </div></footer>
@@ -305,25 +307,25 @@ def page_hero(eyebrow, eyebrow_ar, h1, h1_ar, lead, lead_ar, crumbs=True, extra=
 
 
 def store_section():
-    """Honest availability cards; no non-existent live store URLs or false launch claims."""
+    """Android is live on Google Play (16 Dec 2026); iPhone still opens Founder registration."""
     return f'''<section id="get-the-app" class="store-arrival" aria-labelledby="get-app-title">
   <div class="wrap">
     <div class="sec-head center">
-      {T('YOUR SPACE, SOON ON YOUR PHONE', 'مساحتكما قريبًا على هاتفكما', 'span', 'eyebrow')}
+      {N('YOUR SPACE, NOW ON YOUR PHONE', 'span', 'eyebrow')}
       <h2 id="get-app-title">{T('Find OneSpace on', 'ستجد OneSpace على')} <span class="serif accent">{T('your favorite phone.', 'هاتفك المفضّل.')}</span></h2>
-      {T('Join the Founding 500 today — registration is open to both Android and iPhone users. We will invite you when your version is ready.', 'انضم الآن إلى المؤسسين الـ500. التسجيل مفتوح لمستخدمي أندرويد وآيفون، وسنرسل دعوتك عند جاهزية نسختك.', 'p', 'lead')}
+      {N('OneSpace for Android is now on Google Play. Founder registration stays open to both Android and iPhone users — iPhone users, we will email you when your version is ready.', 'p', 'lead')}
     </div>
     <div class="store-arrival-grid">
       <article class="store-arrival-card android">
         <div class="store-arrival-head">
           <span class="store-emblem store-platform-google" aria-hidden="true"><svg class="store-platform-symbol" viewBox="0 0 48 48" focusable="false"><path d="M8 4.5v39l21-19.5z" fill="#34A853"/><path d="M8 4.5 32 17 29 24z" fill="#4285F4"/><path d="m29 24 3-7 11 5.8a3.5 3.5 0 0 1 0 6.2L32 31z" fill="#FBBC04"/><path d="m8 43.5 24-12.5-3-7z" fill="#EA4335"/></svg></span>
-          <div>{T('ANDROID · FIRST', 'أندرويد · أولاً', 'span', 'store-eyebrow')}
+          <div>{N('ANDROID · AVAILABLE NOW', 'span', 'store-eyebrow')}
             <h3>Google Play</h3></div>
         </div>
-        <span class="store-status"><span aria-hidden="true">●</span>{N('Closed test on Google Play')}</span>
-        {N('The Android app is in a closed test on Google Play. Join the Founding 500 and we will send your invitation. iPhone users are equally welcome to register.', 'p')}
-        <a href="join.html" class="btn btn-primary" data-track="store_android_waitlist">{T('Join Android early access →', 'سجّل لتجربة أندرويد ←')}</a>
-        {T('Not publicly available for download yet.', 'غير متاح للتحميل العام حتى الآن.', 'small', 'store-disclaimer')}
+        <span class="store-status"><span aria-hidden="true">●</span>{N('Available on Google Play')}</span>
+        {N('Download OneSpace from Google Play and start on your own, or invite your partner when you are ready.', 'p')}
+        <a href="{PLAY_URL}" class="btn btn-primary" target="_blank" rel="noopener" data-track="store_android_play">{N('Get it on Google Play →')}</a>
+        {N('Opens the official OneSpace listing on Google Play.', 'small', 'store-disclaimer')}
       </article>
       <article class="store-arrival-card iphone">
         <div class="store-arrival-head">
@@ -337,7 +339,7 @@ def store_section():
         {T('App Store link will be added after release.', 'هنضيف رابط App Store بعد الإطلاق.', 'small', 'store-disclaimer')}
       </article>
     </div>
-    <p class="store-arrival-note">{T('Both buttons open Founder registration, not a download. You can register on either platform now, even though the release schedules differ.', 'كلا الزرين يؤدي إلى تسجيل المؤسسين لا إلى تنزيل التطبيق. يمكنك التسجيل الآن على أي من المنصتين رغم اختلاف مواعيد الإصدار.', 'span')}</p>
+    <p class="store-arrival-note">{N('The Google Play button opens the store. The iPhone button opens Founder registration, not a download.', 'span')}</p>
   </div>
 </section>'''
 
@@ -1232,7 +1234,7 @@ def page_index():
     chips = ''.join(f'<span class="chip">{i} {T(e, a)}</span>' for i, e, a in marquee_items)
     app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android',
               'applicationCategory': 'LifestyleApplication', 'description': 'A private app for couples: shared calendar, lists, trips, gestures, letters, counters and memories.',
-              'inLanguage': 'en', 'url': BASE}
+              'inLanguage': 'en', 'url': BASE, 'downloadUrl': PLAY_URL, 'installUrl': PLAY_URL}
     rot = ''.join(f'<span class="{"on" if i == 0 else ""}">{T(e, a)}</span>' for i, (e, a) in enumerate([
         (x, _nov_ar(x)) for x in ('couples living together', 'couples 5,700 km apart', 'people on their own', 'couples planning a wedding', 'busy weeks')]))
     toasts = [('🤍', 'Lina sent you a hug', 'أرسلت لك لينا حضنًا', 'just now', 'الآن'), ('💌', 'A letter is waiting for you', 'رسالة تنتظرك', 'opens Saturday', 'تُفتح السبت'),
@@ -1867,8 +1869,8 @@ def page_tutorials():
 
 
 AVAILABILITY = [
-    ('Available now', 'متاح الآن', 'i-green', ['Android app (closed test on Google Play)', 'Everything on the Features page', 'Use it on your own or as a couple', 'English and Arabic', 'Help without signing in'],
-     [_nov_ar('Android app (closed test on Google Play)'), 'كل ما في صفحة المزايا', _nov_ar('Use it on your own or as a couple'), 'العربية والإنجليزية', 'المساعدة دون تسجيل الدخول']),
+    ('Available now', 'متاح الآن', 'i-green', ['Android app on Google Play', 'Everything on the Features page', 'Use it on your own or as a couple', 'English and Arabic', 'Help without signing in'],
+     [_nov_ar('Android app on Google Play'), 'كل ما في صفحة المزايا', _nov_ar('Use it on your own or as a couple'), 'العربية والإنجليزية', 'المساعدة دون تسجيل الدخول']),
     ('In testing', 'قيد الاختبار', 'i-gold', ['iPhone app via TestFlight', 'Sharing into OneSpace from iPhone apps'],
      ['تطبيق iPhone عبر TestFlight', 'المشاركة إلى OneSpace من تطبيقات iPhone']),
     ('On the roadmap', 'في الخطة', 'i-violet', ['Founder Member benefits (announced before pricing)', 'Smarter love reminders', 'Pricing — not decided yet'],
@@ -2429,7 +2431,7 @@ def arabic_page(html, name):
 def llms_txt():
     lines = ['# OneSpace', '', '> OneSpace is a private app for couples — living together or apart — that keeps the shared life in one place: '
              'one shared watchlist, one place to compare things to buy, one trip with every flight option, one calendar, reminders for me, '
-             'my partner or both, occasions with budgets, counters, letters and memories. English, Arabic, Spanish, French and German on the website. Android early access; iPhone planned.', '',
+             'my partner or both, occasions with budgets, counters, letters and memories. English, Arabic, Spanish, French and German on the website. Android app on Google Play: ' + PLAY_URL + '; iPhone planned.', '',
              '## Main pages']
     for n, (_, p, _c) in PAGES.items():
         if n in ('privacy.html', 'terms.html', 'delete-account.html'):
