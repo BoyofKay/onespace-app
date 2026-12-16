@@ -18,6 +18,7 @@ EN_PAGES = [p for p in PAGES if not p.startswith("ar/") and p != "404.html"]
 PAGES += [f"{lang}/{p}" for lang in ("es", "fr", "de") for p in EN_PAGES]  # full site mirrors
 REDIRECTS = ["v4.html", "v4-tutorial.html"]
 # Claims the app does not make (D1: automatic gestures retired; D55: voice hidden) and private data.
+PLAY_URL = "https://play.google.com/store/apps/details?id=live.onespace.app"
 FORBIDDEN = ["automatically at the right moment", "Automatic gestures", "voice command", "Kandice", "ph.ahmed"]
 
 
@@ -215,7 +216,7 @@ def main():
                    'name="platform"'):
         if marker not in join:
             errors.append(f"Founder sign-up must be available to iPhone owners: {marker}")
-    if 'Join the Founding 500 today' not in index or 'registration is open to both Android and iPhone users' not in index:
+    if 'Founder registration stays open to both Android and iPhone users' not in index:
         errors.append("Public store section must not imply iPhone users must wait to register")
     # Feedback follow-through: no unrelated map in Smart Sharing, no double Connect,
     # the editorial headings use the existing signature coral italic, and demo themes
@@ -252,11 +253,17 @@ def main():
                        'family=Inter:wght'):
             if marker not in page:
                 errors.append(f"{locale}: missing generated navigation/store marker: {marker}")
-        if "store_android_waitlist" not in page or "store_iphone_waitlist" not in page:
-            errors.append(f"{locale}: store cards must link to Founder waitlist")
+        if "store_android_play" not in page or PLAY_URL not in page:
+            errors.append(f"{locale}: Android store card must link to the Google Play listing")
+        if "store_iphone_waitlist" not in page:
+            errors.append(f"{locale}: iPhone store card must link to Founder waitlist")
         if 'id="founding"' not in page or 'data-theme-pick=' not in page:
             errors.append(f"{locale}: founder area or theme wizard missing")
-    if 'href="https://play.google.com/store/apps/' in index or 'href="https://apps.apple.com/app/' in index:
+    # Android is published on Google Play (16 Dec 2026); only that exact listing may be linked.
+    for url in re.findall(r'href="(https://play\.google\.com/store/apps/[^"]*)"', index):
+        if url != PLAY_URL:
+            errors.append(f"Unexpected Google Play link: {url}")
+    if 'href="https://apps.apple.com/app/' in index:
         errors.append("Do not link to unpublished store listings")
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for path in PAGES:
