@@ -121,11 +121,11 @@
     [
      "p",
      {
-      "en": "Yes, during the early test. If that ever changes, we will tell you clearly and in advance.",
-      "ar": "نعم، خلال الاختبار المبكر. وإذا تغيّر ذلك يومًا فسنخبرك بوضوح ومسبقًا.",
-      "es": "Sí, durante la prueba inicial. Si eso cambia, te lo diremos con claridad y antelación.",
-      "fr": "Oui, pendant le test. Si cela change, nous vous le dirons clairement et à l’avance.",
-      "de": "Ja, während des frühen Tests. Sollte sich das ändern, sagen wir es dir klar und rechtzeitig."
+      "en": "Yes. OneSpace is free to download and use. If we ever introduce paid features, we will tell you clearly and in advance.",
+      "ar": "نعم. تنزيل OneSpace واستخدامه مجاني. وإذا أضفنا يومًا مزايا مدفوعة فسنخبرك بوضوح ومسبقًا.",
+      "es": "Sí. Descargar y usar OneSpace es gratis. Si algún día añadimos funciones de pago, te lo diremos con claridad y antelación.",
+      "fr": "Oui. OneSpace est gratuit à télécharger et à utiliser. Si nous ajoutons un jour des fonctions payantes, nous vous le dirons clairement et à l’avance.",
+      "de": "Ja. OneSpace ist kostenlos – zum Herunterladen und zum Nutzen. Sollten wir einmal kostenpflichtige Funktionen einführen, sagen wir es dir klar und rechtzeitig."
      }
     ]
    ]
@@ -407,21 +407,21 @@
    "id": "test",
    "where": "both",
    "q": {
-    "en": "This is a test version. What should I report?",
-    "ar": "هذه نسخة تجريبية، فما الذي أبلغ عنه؟",
-    "es": "Es una versión de prueba. ¿Qué debo comunicar?",
-    "fr": "C’est une version de test. Que dois-je signaler ?",
-    "de": "Das ist eine Testversion. Was soll ich melden?"
+    "en": "Found a problem or have an idea?",
+    "ar": "وجدت مشكلة أو لديك فكرة؟",
+    "es": "¿Has encontrado un problema o tienes una idea?",
+    "fr": "Un problème ou une idée ?",
+    "de": "Ein Problem gefunden oder eine Idee?"
    },
    "a": [
     [
      "p",
      {
-      "en": "Anything that breaks, looks wrong, is confusing or is missing.",
-      "ar": "أي شيء يتعطل أو يبدو خاطئًا أو مربكًا أو ناقصًا.",
-      "es": "Todo lo que falle, se vea mal, confunda o falte.",
-      "fr": "Tout ce qui plante, s’affiche mal, prête à confusion ou manque.",
-      "de": "Alles, was nicht funktioniert, falsch aussieht, verwirrt oder fehlt."
+      "en": "Tell us about anything that breaks, looks wrong, is confusing or is missing.",
+      "ar": "أخبرنا بأي شيء يتعطل أو يبدو خاطئًا أو مربكًا أو ناقصًا.",
+      "es": "Cuéntanos todo lo que falle, se vea mal, confunda o falte.",
+      "fr": "Signalez-nous tout ce qui plante, s’affiche mal, prête à confusion ou manque.",
+      "de": "Sag uns alles, was nicht funktioniert, falsch aussieht, verwirrt oder fehlt."
      }
     ],
     [

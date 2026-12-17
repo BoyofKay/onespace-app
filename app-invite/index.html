@@ -19,7 +19,7 @@
     button{background:#edf2f9;color:#173e73}button:focus-visible,a:focus-visible{outline:3px solid #497bba;outline-offset:3px}
     .code{overflow-wrap:anywhere;user-select:all;font:12px/1.7 ui-monospace,monospace;background:#f3f6fa;padding:12px;border-radius:10px;margin:12px 0}
     .stores{border-top:1px solid #e5eaf2;margin-top:24px;padding-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-    .store{padding:11px;border:1px solid #d6dde7;border-radius:12px;text-align:center;color:#485a72;font-size:14px}
+    .store{display:block;text-decoration:none;padding:11px;border:1px solid #d6dde7;border-radius:12px;text-align:center;color:#485a72;font-size:14px}
     .store strong{display:block;font-size:16px;color:#173e73;margin:4px 0}.note{font-size:13px}
     #invalid{color:#9a2845}#invite{display:none}
     @media(prefers-color-scheme:dark){body{background:#0c1425;color:#f4f7fd}main{background:#1c2a40;box-shadow:none}p,.note{color:#c4cbd8}.code{background:#111d31;color:#f4f7fd}.store{border-color:#485771;color:#c4cbd8}.store strong{color:#c5dcfa}button{background:#294c77;color:#fff}}
@@ -39,8 +39,8 @@
     <button id="copy" type="button">Copy invitation code</button>
   </div>
   <div class="stores" aria-label="Download the OneSpace mobile app">
-    <div class="store">Android<strong>Google Play</strong><span>Store link coming soon</span></div>
-    <div class="store">iPhone<strong>App Store</strong><span>Store link coming soon</span></div>
+    <a class="store" href="https://play.google.com/store/apps/details?id=live.onespace.app" target="_blank" rel="noopener">Android<strong>Google Play</strong><span>Get it on Google Play</span></a>
+    <a class="store" href="https://apps.apple.com/app/id6848156579" target="_blank" rel="noopener">iPhone<strong>App Store</strong><span>Download on the App Store</span></a>
   </div>
   <p class="note">Invitation links are private and expire. Share yours only with the person you want to connect with. OneSpace will never ask you to send us your code.</p>
 </main>

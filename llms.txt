@@ -16,7 +16,6 @@
 - [Compare](https://onespace.live/compare.html)
 - [Tutorials](https://onespace.live/tutorials.html)
 - [Guides](https://onespace.live/guides.html)
-- [Join](https://onespace.live/join.html)
 - [Support](https://onespace.live/support.html)
 - [Share Kit](https://onespace.live/share-kit.html)
 - [Smart Sharing](https://onespace.live/smart-sharing.html)

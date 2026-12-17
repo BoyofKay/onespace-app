@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "compare.html", "smart-sharing.html", "decide-together.html", "trips.html", "occasions.html", "watchlists.html", "memories.html", "everyday.html", "features.html", "connect-care.html", "long-distance.html", "living-together.html",
-         "how-it-works.html", "tutorials.html", "whats-new.html", "faq.html", "join.html",
+         "how-it-works.html", "tutorials.html", "whats-new.html", "faq.html",
          "support.html", "share-kit.html", "guides.html", "guide-long-distance-ideas.html", "guide-mental-load.html", "guide-anniversary-planning.html", "privacy.html", "terms.html", "delete-account.html", "404.html"]
 import sys
 sys.path.insert(0, str(ROOT / "content"))
@@ -160,14 +160,23 @@ def main():
     if not (ROOT / "robots.txt").exists() or not (ROOT / "sitemap.xml").exists():
         errors.append("Missing SEO files")
     index = (ROOT / "index.html").read_text(encoding="utf-8")
-    for marker in ('id="founding"', 'data-founder-entry', 'id="the-difference"', 'data-views="tabs"', 'data-theme-pick='):
+    for marker in ('id="get-the-app"', 'id="the-difference"', 'data-views="tabs"', 'data-theme-pick='):
         if marker not in index:
             errors.append(f"Missing interactive UI on the homepage: {marker}")
-    join_page = (ROOT / "join.html").read_text(encoding="utf-8")
-    if 'data-form="join"' not in join_page:
-        errors.append("The canonical Founder signup form is missing from join.html")
-    if 'data-form="join"' in index:
-        errors.append("The homepage must link to the single Founder signup, not duplicate it")
+    # 17 Dec 2026 (owner): the Founder sign-up is off the website; the badge stays in the app.
+    # /join/ and join.html (all languages) only redirect to the store buttons on the home page.
+    for lang in ("", "ar/", "es/", "fr/", "de/"):
+        for old in (lang + "join.html", lang + "join/index.html"):
+            page = (ROOT / old).read_text(encoding="utf-8") if (ROOT / old).is_file() else ""
+            if "#get-the-app" not in page or 'name="robots" content="noindex"' not in page or 'data-form="join"' in page:
+                errors.append(f"{old} must be a noindex redirect to the store buttons")
+    for path in sorted(ROOT.rglob("*.html")):
+        rel = path.relative_to(ROOT).as_posix()
+        if rel.startswith(("node_modules/", ".git/")) or "confirm" in rel or "unsubscribe" in rel:
+            continue
+        text = path.read_text(encoding="utf-8")
+        if 'data-form="join"' in text or "Join the Founding 500" in text or 'id="founding"' in text:
+            errors.append(f"{rel}: Founder sign-up must not appear on the website")
     if 'href="/compare/"' not in index:
         errors.append("Why OneSpace must be reachable from the main navigation")
     # Preserve the original interactive marketing experiences and real app media.
@@ -212,11 +221,6 @@ def main():
             errors.append(f"Missing smart feature or test disclaimer: {marker}")
     if not (ROOT / 'assets/app/en/checkins.png').is_file():
         errors.append("Genuine demo couple check-in screenshot must exist")
-    join = (ROOT / "join.html").read_text(encoding="utf-8")
-    for marker in ('iPhone', 'Founder registration is open to Android and iPhone',
-                   'name="platform"'):
-        if marker not in join:
-            errors.append(f"Founder sign-up must be available to iPhone owners: {marker}")
     if 'OneSpace is now on Google Play and the App Store' not in index or 'app-id=6848156579' not in index:
         errors.append("Store section must say both apps are live, with the iPhone Smart App Banner")
     # Feedback follow-through: no unrelated map in Smart Sharing, no double Connect,
@@ -258,8 +262,8 @@ def main():
             errors.append(f"{locale}: Android store card must link to the Google Play listing")
         if "store_iphone_appstore" not in page or APP_STORE_URL not in page:
             errors.append(f"{locale}: iPhone store card must link to the App Store listing")
-        if 'id="founding"' not in page or 'data-theme-pick=' not in page:
-            errors.append(f"{locale}: founder area or theme wizard missing")
+        if 'data-theme-pick=' not in page:
+            errors.append(f"{locale}: theme wizard missing")
     # Android is published on Google Play (16 Dec 2026); only that exact listing may be linked.
     for url in re.findall(r'href="(https://play\.google\.com/store/apps/[^"]*)"', index):
         if url != PLAY_URL:

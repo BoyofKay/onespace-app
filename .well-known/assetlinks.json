@@ -1,11 +1,25 @@
 [
   {
-    "relation": ["delegate_permission/common.handle_all_urls"],
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
     "target": {
       "namespace": "android_app",
       "package_name": "onespace.qa",
       "sha256_cert_fingerprints": [
         "90:37:5B:B8:D7:DB:D6:52:7C:CA:17:F6:26:DA:14:95:34:EA:FF:E1:00:76:C3:8A:5C:69:AC:86:A3:AA:C0:43"
+      ]
+    }
+  },
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "live.onespace.app",
+      "sha256_cert_fingerprints": [
+        "1B:37:1C:A6:07:B6:25:D8:E0:49:AD:1F:C0:99:A5:31:67:5F:46:6F:BA:D7:36:53:7A:79:5A:8B:09:0B:BD:9E"
       ]
     }
   }
