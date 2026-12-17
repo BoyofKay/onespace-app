@@ -370,11 +370,11 @@
        "de": "Verbinden: Briefe, ein bisschen Liebe, tägliche Check-ins, gemeinsame Erlebnisse und Erinnerungen."
       },
       {
-       "en": "Me: profile, settings, help and your data.",
-       "ar": "أنا: الملف الشخصي والإعدادات والمساعدة وبياناتك.",
-       "es": "Yo: perfil, ajustes, ayuda y tus datos.",
-       "fr": "Moi : profil, réglages, aide et vos données.",
-       "de": "Ich: Profil, Einstellungen, Hilfe und deine Daten."
+       "en": "Me (the person button at the top of the screen): profile, settings, help and your data.",
+       "ar": "أنا (زر الشخص أعلى الشاشة): الملف الشخصي والإعدادات والمساعدة وبياناتك.",
+       "es": "Yo (el botón de persona arriba en la pantalla): perfil, ajustes, ayuda y tus datos.",
+       "fr": "Moi (le bouton en forme de personne en haut de l’écran) : profil, réglages, aide et vos données.",
+       "de": "Ich (die Personen-Schaltfläche oben auf dem Bildschirm): Profil, Einstellungen, Hilfe und deine Daten."
       }
      ]
     ]
