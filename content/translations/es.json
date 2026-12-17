@@ -822,7 +822,6 @@
   "OneSpace is for adults aged 18 and over. We do not knowingly collect data from children.": "OneSpace es para adultos mayores de 18 años. No recopilamos conscientemente datos de niños.",
   "OneSpace is for two. Your partner joins under the same number with this link:": "OneSpace es para dos. Tu socio se une bajo el mismo número con este enlace:",
   "OneSpace is in an early test on Android.": "OneSpace se encuentra en una prueba inicial en Android.",
-  "OneSpace is in an early test with a small group of people. Features may change and something may break. Please keep your own copy of anything important and tell us about problems.": "OneSpace se encuentra en una prueba inicial con un pequeño grupo de personas. Las características pueden cambiar y algo puede romperse. Guarde su propia copia de cualquier cosa importante e infórmenos sobre los problemas.",
   "OneSpace is in an early test. Here is what changed recently — and how to tell us what to build next.": "OneSpace se encuentra en una de las primeras pruebas. Esto es lo que cambió recientemente y cómo decirnos qué construir a continuación.",
   "OneSpace is in an early test. The first 250 couples — 500 people — become Founder Members: free, first in line, and with a say in what we build.": "OneSpace se encuentra en una de las primeras pruebas. Las primeras 250 parejas (500 personas) se convierten en miembros fundadores: gratis, primeros en la fila y con voz y voto en lo que construimos.",
   "OneSpace is opening to a small group first. The first 250 couples to confirm become Founder Members — one Founder number for the two of you. You get the app first, a direct line to the team, and a say in what we build. Founder benefits will be announced before any pricing is introduced.": "OneSpace se abre primero a un grupo pequeño. Las primeras 250 parejas que confirmen se convertirán en miembros fundadores: un número de fundador para ustedes dos. Primero obtienes la aplicación, una línea directa con el equipo y voz en lo que creamos. Los beneficios para los fundadores se anunciarán antes de que se introduzca cualquier precio.",
@@ -1160,7 +1159,6 @@
   "ten chats, three lists and a lost calendar.": "diez chats, tres listas y un calendario perdido.",
   "Terms of use": "Condiciones de uso",
   "Terms of use — OneSpace": "Términos de uso — OneSpace",
-  "Test version": "Versión de prueba",
   "Testers shape what we build next.": "Los evaluadores dan forma a lo que construimos a continuación.",
   "Text with a date": "Texto con una fecha",
   "The birthday is Saturday…": "El cumpleaños es el sábado...",
@@ -1398,7 +1396,6 @@
   "Yes. Every gesture can carry your own words, and you can set a private reminder to send a little love.": "Sí. Cada gesto puede contener tus propias palabras y puedes configurar un recordatorio privado para enviar un poco de amor.",
   "You are always in control. Here is exactly what happens.": "Siempre tienes el control. Esto es exactamente lo que sucede.",
   "You both picked Banff": "Ambos eligieron Banff",
-  "You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email.": "Puedes descargar tus datos y eliminar tu cuenta en cualquier momento (Yo → Tus datos y cuenta). Podremos finalizar la prueba o el servicio con notificación por correo electrónico.",
   "You can send OneSpace events one way to your phone calendar (Google, Samsung or iPhone calendar). Changes in your phone calendar do not come back.": "Puede enviar eventos de OneSpace de una manera al calendario de su teléfono (calendario de Google, Samsung o iPhone). Los cambios en el calendario de su teléfono no regresan.",
   "You have joined your partner — together you hold this Founder number.": "Te has unido a tu socio; juntos tenéis este número de Fundador.",
   "You need to be at least 18. Give a real email address and keep your sign-in private. You are responsible for what happens under your account. One shared space connects exactly two people.": "Debes tener al menos 18 años. Proporciona una dirección de correo electrónico real y mantén tu inicio de sesión privado. Usted es responsable de lo que sucede en su cuenta. Un espacio compartido conecta exactamente dos personas.",
@@ -1435,5 +1432,8 @@
   "Your story, counted and kept.": "Tu historia, contada y guardada.",
   "YYZ → IST": "YYZ → IST",
   "YYZ → IST · packing 7/12": "YYZ → IST · embalaje 7/12",
-  "YYZ → IST · Sat 07:40": "YYZ → IST · Sáb 07:40"
+  "YYZ → IST · Sat 07:40": "YYZ → IST · Sáb 07:40",
+  "We keep improving OneSpace, so features may change. Please keep your own copy of anything important and tell us about problems.": "Seguimos mejorando OneSpace, así que las funciones pueden cambiar. Guarda tu propia copia de todo lo importante y avísanos de cualquier problema.",
+  "Changes to the service": "Cambios en el servicio",
+  "You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email.": "Puedes descargar tus datos y eliminar tu cuenta en cualquier momento (Yo → Tus datos y cuenta). Podremos finalizar el servicio con notificación por correo electrónico."
 }

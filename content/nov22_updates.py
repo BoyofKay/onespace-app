@@ -455,6 +455,8 @@ ROWS = [
    "Usamos OneSpace, una app privada para parejas: planes, recordatorios, viajes y pequeños gestos compartidos. Es gratis en Google Play y el App Store: https://onespace.live/",
    "Nous utilisons OneSpace, une application privée pour les couples : projets, rappels, voyages et petites attentions partagés. Elle est gratuite sur Google Play et l’App Store : https://onespace.live/",
    "Wir nutzen OneSpace – eine private App für Paare: gemeinsame Pläne, Erinnerungen, Reisen und kleine Gesten. Kostenlos bei Google Play und im App Store: https://onespace.live/"],
+  ["Get it on Google Play", "احصل عليه من Google Play", "Descárgala en Google Play", "Disponible sur Google Play", "Jetzt bei Google Play"],
+  ["Download on the App Store", "حمّله من App Store", "Descárgala en el App Store", "Télécharger dans l’App Store", "Laden im App Store"],
 ]
 
 ROWS_BY_EN = {row[0]: row for row in ROWS}

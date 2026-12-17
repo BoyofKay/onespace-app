@@ -785,6 +785,10 @@ html[lang="ar"] .serif, html[lang="ar"] .promise { font-family:var(--font-ar); f
 .store-arrival-card>p{font-size:14px;line-height:1.8;color:var(--ink-2);margin:14px 0 22px;flex:1;}
 .store-arrival-card>.btn{margin-top:auto;}
 .store-arrival-card .store-disclaimer{display:block;margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;}
+/* 17 Dec 2026: official store badges (Apple/Google artwork, unmodified; same height, clear space around). */
+.store-badge{display:inline-block;margin-top:18px;line-height:0;border-radius:10px;}
+.store-badge img{display:block;height:52px;width:auto;max-width:100%;}
+.store-badge:focus-visible{outline:3px solid var(--teal);outline-offset:4px;}
 .store-arrival-note{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0;line-height:1.7;}
 @media(max-width:720px){.store-arrival{padding:65px 0 72px}.store-arrival-grid{grid-template-columns:1fr;gap:14px}.store-arrival-card{padding:26px}.store-arrival-head h3{font-size:25px}}
 
