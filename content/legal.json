@@ -91,16 +91,16 @@
    "<p>لا تستخدم OneSpace للمضايقة أو التهديد أو التجسس على أحد، أو لحفظ مواد غير قانونية، أو لاختراق حسابات أخرى أو الخدمة. قد نوقف الحسابات المخالفة.</p>"
   ],
   [
-   "Test version",
-   "<p>OneSpace is in an early test with a small group of people. Features may change and something may break. Please keep your own copy of anything important and tell us about problems.</p>",
-   "نسخة تجريبية",
-   "<p>OneSpace في تجربة مبكرة مع مجموعة صغيرة. قد تتغير الميزات وقد يتعطل شيء. احتفظ بنسخة من كل ما هو مهم، وأخبرنا بأي مشكلة.</p>"
+   "Changes to the service",
+   "<p>We keep improving OneSpace, so features may change. Please keep your own copy of anything important and tell us about problems.</p>",
+   "التغييرات على الخدمة",
+   "<p>نطوّر OneSpace باستمرار، لذا قد تتغير الميزات. احتفظ بنسخة من كل ما هو مهم، وأخبرنا بأي مشكلة.</p>"
   ],
   [
    "Ending",
-   "<p>You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email.</p>",
+   "<p>You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email.</p>",
    "الإنهاء",
-   "<p>يمكنك تنزيل بياناتك وحذف حسابك في أي وقت («أنا» ← «بياناتك وحسابك»). قد ننهي التجربة أو الخدمة بإشعار عبر البريد.</p>"
+   "<p>يمكنك تنزيل بياناتك وحذف حسابك في أي وقت («أنا» ← «بياناتك وحسابك»). قد ننهي الخدمة بإشعار عبر البريد.</p>"
   ],
   [
    "Liability",

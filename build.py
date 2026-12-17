@@ -328,7 +328,7 @@ def store_section():
         </div>
         <span class="store-status"><span aria-hidden="true">●</span>{N('Available on Google Play')}</span>
         {N('Download OneSpace from Google Play and start on your own, or invite your partner when you are ready.', 'p')}
-        <a href="{PLAY_URL}" class="btn btn-primary" target="_blank" rel="noopener" data-track="store_android_play">{N('Get it on Google Play →')}</a>
+        <a href="{PLAY_URL}" class="store-badge" target="_blank" rel="noopener" data-track="store_android_play"><img src="assets/badges/google-play-en.png" data-en-src="assets/badges/google-play-en.png" data-ar-src="assets/badges/google-play-ar.png" alt="Get it on Google Play" data-i18n-attr="alt:{K('Get it on Google Play', _nov_ar('Get it on Google Play'))}" width="478" height="142" loading="lazy"></a>
         {N('Opens the official OneSpace listing on Google Play.', 'small', 'store-disclaimer')}
       </article>
       <article class="store-arrival-card iphone">
@@ -339,7 +339,7 @@ def store_section():
         </div>
         <span class="store-status"><span aria-hidden="true">●</span>{N('Available on the App Store')}</span>
         {N('Download OneSpace from the App Store. Your account and your space are the same on Android and iPhone.', 'p')}
-        <a href="{APP_STORE_URL}" class="btn btn-primary" target="_blank" rel="noopener" data-track="store_iphone_appstore">{N('Download on the App Store →')}</a>
+        <a href="{APP_STORE_URL}" class="store-badge" target="_blank" rel="noopener" data-track="store_iphone_appstore"><img src="assets/badges/app-store-en.svg" data-en-src="assets/badges/app-store-en.svg" data-ar-src="assets/badges/app-store-ar.svg" alt="Download on the App Store" data-i18n-attr="alt:{K('Download on the App Store', _nov_ar('Download on the App Store'))}" width="120" height="40" loading="lazy"></a>
         {N('Opens the official OneSpace listing on the App Store.', 'small', 'store-disclaimer')}
       </article>
     </div>
@@ -2498,6 +2498,20 @@ def main():
     # Keep the legacy .html pages as redirects for existing bookmarks and Founder emails.
     from pretty_routes import publish_pretty_routes
     count_clean = publish_pretty_routes(ROOT, PAGES)
+    # 17 Dec 2026: official store badges in each page's language (Apple and Google artwork, assets/badges).
+    badge = re.compile(r'(assets/badges/(?:google-play|app-store))-en\.(png|svg)')
+    for lang in ('ar',) + NEW_LANGS:
+        for f in (ROOT / lang).rglob('*.html'):
+            t = f.read_text(encoding='utf-8')
+            if 'assets/badges/' not in t:
+                continue
+            if lang == 'ar':
+                # Arabic pages: Arabic badge shown; data-en-src stays English for the language switch.
+                u = re.sub(r'(\ssrc="[^"]*?)(assets/badges/(?:google-play|app-store))-en\.', lambda m: m.group(1) + m.group(2) + '-ar.', t)
+            else:
+                u = badge.sub(lambda m: f'{m.group(1)}-{lang}.{m.group(2)}', t)
+            if u != t:
+                f.write_text(u, encoding='utf-8')
     # 17 Dec 2026: the Founder sign-up page is retired (the badge stays in the app).
     # Old /join/ links from emails and posts go to the store buttons on the home page.
     for lang in ('',) + tuple(l + '/' for l in ('ar',) + NEW_LANGS):

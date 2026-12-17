@@ -718,7 +718,6 @@
   "OneSpace is for adults aged 18 and over. We do not knowingly collect data from children.": 1,
   "OneSpace is for two. Your partner joins under the same number with this link:": 1,
   "OneSpace is in an early test on Android.": 1,
-  "OneSpace is in an early test with a small group of people. Features may change and something may break. Please keep your own copy of anything important and tell us about problems.": 1,
   "OneSpace is in an early test. Here is what changed recently — and how to tell us what to build next.": 1,
   "OneSpace is in an early test. The first 250 couples — 500 people — become Founder Members: free, first in line, and with a say in what we build.": 18,
   "OneSpace is opening to a small group first. The first 250 couples to confirm become Founder Members — one Founder number for the two of you. You get the app first, a direct line to the team, and a say in what we build. Founder benefits will be announced before any pricing is introduced.": 1,
@@ -1047,7 +1046,6 @@
   "Tell people about OneSpace.": 1,
   "Terms of use": 30,
   "Terms of use — OneSpace": 1,
-  "Test version": 2,
   "Testers shape what we build next.": 1,
   "Text with a date": 1,
   "The Founding 500": 1,
@@ -1273,7 +1271,6 @@
   "Yes. Every gesture can carry your own words, and you can set a private reminder to send a little love.": 1,
   "You are always in control. Here is exactly what happens.": 1,
   "You both picked Banff": 1,
-  "You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email.": 1,
   "You can send OneSpace events one way to your phone calendar (Google, Samsung or iPhone calendar). Changes in your phone calendar do not come back.": 1,
   "You have joined your partner — together you hold this Founder number.": 1,
   "You need to be at least 18. Give a real email address and keep your sign-in private. You are responsible for what happens under your account. One shared space connects exactly two people.": 1,
@@ -1420,5 +1417,8 @@
   "…40 minutes of scrolling later": 1,
   "…it was last Tuesday 💔": 1,
   "…three weeks later": 1,
-  "🌐 Language": 28
+  "🌐 Language": 28,
+  "We keep improving OneSpace, so features may change. Please keep your own copy of anything important and tell us about problems.": 1,
+  "Changes to the service": 2,
+  "You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email.": 1
 }

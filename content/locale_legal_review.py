@@ -304,16 +304,16 @@ LEGAL_ROWS = [
     "Nutze OneSpace nicht, um andere zu belästigen, zu bedrohen oder auszuspionieren, illegale Inhalte zu speichern oder unbefugt auf andere Konten oder den Dienst zuzugreifen. Wir können Konten sperren, die gegen diese Regeln verstoßen."
   ],
   [
-    "Test version",
-    "Versión de prueba",
-    "Version de test",
-    "Testversion"
+    "Changes to the service",
+    "Cambios en el servicio",
+    "Évolution du service",
+    "Änderungen am Dienst"
   ],
   [
-    "You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email.",
-    "Puedes descargar tus datos y eliminar tu cuenta en cualquier momento desde «Yo» → «Tus datos y cuenta». Podemos poner fin a la prueba o al servicio notificándolo por correo electrónico.",
-    "Vous pouvez télécharger vos données et supprimer votre compte à tout moment depuis « Moi » → « Vos données et votre compte ». Nous pouvons mettre fin à la phase de test ou au service après vous en avoir informé par e-mail.",
-    "Du kannst deine Daten jederzeit unter „Ich“ → „Deine Daten und dein Konto“ herunterladen und dein Konto löschen. Wir können den Test oder den Dienst nach vorheriger Benachrichtigung per E-Mail beenden."
+    "You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email.",
+    "Puedes descargar tus datos y eliminar tu cuenta en cualquier momento desde «Yo» → «Tus datos y cuenta». Podemos poner fin al servicio notificándolo por correo electrónico.",
+    "Vous pouvez télécharger vos données et supprimer votre compte à tout moment depuis « Moi » → « Vos données et votre compte ». Nous pouvons mettre fin au service après vous en avoir informé par e-mail.",
+    "Du kannst deine Daten jederzeit unter „Ich“ → „Deine Daten und dein Konto“ herunterladen und dein Konto löschen. Wir können den Dienst nach vorheriger Benachrichtigung per E-Mail beenden."
   ],
   [
     "OneSpace is provided “as is”. To the extent the law allows, we are not liable for indirect losses or for missed reminders or notifications.",
@@ -339,9 +339,9 @@ LEGAL_EDITORIAL["de"]["everything you created: Me → Your data and account → 
 LEGAL_EDITORIAL["es"]["your details in Me → Profile."] = "tus datos desde «Me» (Yo) → «Profile» (Perfil)."
 LEGAL_EDITORIAL["fr"]["your details in Me → Profile."] = "vos informations dans « Me » (Moi) → « Profile » (Profil)."
 LEGAL_EDITORIAL["de"]["your details in Me → Profile."] = "deine Angaben unter „Me“ (Ich) → „Profile“ (Profil)."
-LEGAL_EDITORIAL["es"]["You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email."] = "Puedes descargar tus datos y eliminar tu cuenta en cualquier momento desde «Me» (Yo) → «Your data and account» (Tus datos y cuenta). Podemos poner fin a la prueba o al servicio notificándolo por correo electrónico."
-LEGAL_EDITORIAL["fr"]["You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email."] = "Vous pouvez télécharger vos données et supprimer votre compte à tout moment dans « Me » (Moi) → « Your data and account » (Vos données et votre compte). Nous pouvons mettre fin au test ou au service après notification par e-mail."
-LEGAL_EDITORIAL["de"]["You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email."] = "Du kannst deine Daten jederzeit unter „Me“ (Ich) → „Your data and account“ (Deine Daten und dein Konto) herunterladen und dein Konto löschen. Wir können den Test oder den Dienst nach vorheriger E-Mail-Benachrichtigung beenden."
+LEGAL_EDITORIAL["es"]["You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email."] = "Puedes descargar tus datos y eliminar tu cuenta en cualquier momento desde «Me» (Yo) → «Your data and account» (Tus datos y cuenta). Podemos poner fin al servicio notificándolo por correo electrónico."
+LEGAL_EDITORIAL["fr"]["You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email."] = "Vous pouvez télécharger vos données et supprimer votre compte à tout moment dans « Me » (Moi) → « Your data and account » (Vos données et votre compte). Nous pouvons mettre fin au service après notification par e-mail."
+LEGAL_EDITORIAL["de"]["You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email."] = "Du kannst deine Daten jederzeit unter „Me“ (Ich) → „Your data and account“ (Deine Daten und dein Konto) herunterladen und dein Konto löschen. Wir können den Dienst nach vorheriger E-Mail-Benachrichtigung beenden."
 
 LEGAL_EDITORIAL["es"].update({
   "In the app (fastest)": "Desde la app (la opción más rápida)",
