@@ -18,6 +18,9 @@ ROOT = Path(__file__).parent
 BASE = 'https://onespace.live/'
 # Public Google Play listing (Android production release, 16 Dec 2026).
 PLAY_URL = 'https://play.google.com/store/apps/details?id=live.onespace.app'
+# Public App Store listing (iPhone release, 17 Dec 2026). Region-neutral link.
+APP_STORE_ID = '6848156579'
+APP_STORE_URL = 'https://apps.apple.com/app/id' + APP_STORE_ID
 TODAY = date.today().isoformat()
 # Privacy-friendly, cookieless analytics (https://www.goatcounter.com, free). Set to your code, e.g. 'onespace', then rebuild.
 GOATCOUNTER = 'onespace'
@@ -216,6 +219,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <title data-ar="{escape(title_ar)}">{escape(title)}</title>
@@ -246,10 +250,10 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span></a>
-  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="join.html">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</a></nav>
+  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="./#get-the-app" data-track="nav_get_app">{N('Get the app')}</a></nav>
   <div class="actions">
     <details class="os-intl-languages"><summary aria-label="Languages / اللغات">🌐 Language</summary><div class="os-intl-languages-list"><a href="{canonical}" data-language-switch="en" lang="en">English</a><a href="{BASE}ar/{'' if page == 'index.html' else page}" data-language-switch="ar" lang="ar">العربية</a><a href="{BASE}es/{'' if page == 'index.html' else page}" data-language-switch="es" lang="es">Español</a><a href="{BASE}fr/{'' if page == 'index.html' else page}" data-language-switch="fr" lang="fr">Français</a><a href="{BASE}de/{'' if page == 'index.html' else page}" data-language-switch="de" lang="de">Deutsch</a></div></details>
-    <a class="btn btn-primary btn-sm nav-join" href="join.html">{T('Join free', 'انضم مجانًا')}</a>
+    <a class="btn btn-primary btn-sm nav-join" href="./#get-the-app" data-track="nav_get_app">{N('Get the app')}</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </div></header>
@@ -277,17 +281,17 @@ def foot():
       </div>
       <p class="footer-social-note">{T('Social channels coming soon', 'حسابات التواصل الاجتماعي قريبًا')}</p>
     </div>
-    {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('how-it-works.html', 'Interactive demo', 'العرض التفاعلي'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد'), ('whats-new.html#status', 'Availability', 'التوفر'), ('join.html', 'Founding 500', 'المؤسسون الـ500')])}
+    {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('how-it-works.html', 'Interactive demo', 'العرض التفاعلي'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد'), ('whats-new.html#status', 'Availability', 'التوفر')])}
     {col('Who it’s for', _nov_ar('Who it’s for'), [('long-distance.html', 'Living apart', 'متباعدان'), ('living-together.html', 'Living together', 'تحت سقف واحد'), ('on-my-own.html', 'On my own', _nov_ar('On my own'))])}
     {col('Help', 'المساعدة', [('guides.html', 'Guides', _nov_ar('Guides')), ('faq.html', 'FAQ', 'الأسئلة الشائعة'), ('support.html', 'Contact & support', 'التواصل والدعم'), ('support.html#signin', "Can't sign in?", 'لا تستطيع الدخول؟'), ('share-kit.html', 'Share kit', 'مواد المشاركة')])}
     {col('Legal', 'قانوني', [('privacy.html', 'Privacy policy', 'سياسة الخصوصية'), ('terms.html', 'Terms of use', 'شروط الاستخدام'), ('delete-account.html', 'Delete your account', 'حذف حسابك')])}
   </div>
   <div class="foot-bottom">
-    <span>© <span id="year">2026</span> OneSpace · {N('Android: on Google Play · iPhone: coming next')}</span>
+    <span>© <span id="year">2026</span> OneSpace · {N('On Google Play and the App Store')}</span>
     <span>{T('No ads. No data selling. Ever.', 'بلا إعلانات. بلا بيع للبيانات. أبدًا.')}</span>
   </div>
 </div></footer>
-<div class="sticky-cta" data-sticky-cta hidden><span>{T('The Founding 500 · free early access', 'المؤسسون الـ500 · وصول مبكر مجاني')}</span><a class="btn btn-primary btn-sm" href="join.html" data-track="sticky_join">{T('Join free', 'انضم مجانًا')}</a></div>
+<div class="sticky-cta" data-sticky-cta hidden><span>{N('OneSpace · free on Google Play and the App Store')}</span><a class="btn btn-primary btn-sm" href="./#get-the-app" data-track="sticky_get_app">{N('Get the app')}</a></div>
 <script src="assets/ar.js" defer></script>
 <script src="assets/os.js" defer></script>
 </body>
@@ -307,13 +311,13 @@ def page_hero(eyebrow, eyebrow_ar, h1, h1_ar, lead, lead_ar, crumbs=True, extra=
 
 
 def store_section():
-    """Android is live on Google Play (16 Dec 2026); iPhone still opens Founder registration."""
+    """Both stores are live: Google Play (16 Dec 2026) and the App Store (17 Dec 2026)."""
     return f'''<section id="get-the-app" class="store-arrival" aria-labelledby="get-app-title">
   <div class="wrap">
     <div class="sec-head center">
       {N('YOUR SPACE, NOW ON YOUR PHONE', 'span', 'eyebrow')}
       <h2 id="get-app-title">{T('Find OneSpace on', 'ستجد OneSpace على')} <span class="serif accent">{T('your favorite phone.', 'هاتفك المفضّل.')}</span></h2>
-      {N('OneSpace for Android is now on Google Play. Founder registration stays open to both Android and iPhone users — iPhone users, we will email you when your version is ready.', 'p', 'lead')}
+      {N('OneSpace is now on Google Play and the App Store. Download it and start on your own, or invite your partner when you are ready.', 'p', 'lead')}
     </div>
     <div class="store-arrival-grid">
       <article class="store-arrival-card android">
@@ -330,27 +334,27 @@ def store_section():
       <article class="store-arrival-card iphone">
         <div class="store-arrival-head">
           <span class="store-emblem apple" aria-hidden="true"><svg class="store-platform-symbol" viewBox="0 0 48 48" focusable="false"><rect x="2" y="2" width="44" height="44" rx="10" fill="#1677ED"/><path d="M18.2 11.5 34 37.6M31.4 11.5 15.2 37.6M10.6 29.3h26.9" stroke="#fff" stroke-width="4.7" stroke-linecap="round"/><path d="m18.2 11.5 2.3 3.9" stroke="#fff" stroke-width="4.7" stroke-linecap="round"/></svg></span>
-          <div>{T('IPHONE · COMING NEXT', 'آيفون · لاحقاً', 'span', 'store-eyebrow')}
+          <div>{N('IPHONE · AVAILABLE NOW', 'span', 'store-eyebrow')}
             <h3>App Store</h3></div>
         </div>
-        <span class="store-status"><span aria-hidden="true">●</span>{N('Coming soon via TestFlight')}</span>
-        {N('Have an iPhone? Register now. The iPhone test is coming through TestFlight, and we will email you when it is ready.', 'p')}
-        <a href="join.html" class="btn btn-ghost" data-track="store_iphone_waitlist">{T('Join as an iPhone Founder →', 'انضم كمؤسس على آيفون ←')}</a>
-        {T('App Store link will be added after release.', 'هنضيف رابط App Store بعد الإطلاق.', 'small', 'store-disclaimer')}
+        <span class="store-status"><span aria-hidden="true">●</span>{N('Available on the App Store')}</span>
+        {N('Download OneSpace from the App Store. Your account and your space are the same on Android and iPhone.', 'p')}
+        <a href="{APP_STORE_URL}" class="btn btn-primary" target="_blank" rel="noopener" data-track="store_iphone_appstore">{N('Download on the App Store →')}</a>
+        {N('Opens the official OneSpace listing on the App Store.', 'small', 'store-disclaimer')}
       </article>
     </div>
-    <p class="store-arrival-note">{N('The Google Play button opens the store. The iPhone button opens Founder registration, not a download.', 'span')}</p>
+    <p class="store-arrival-note">{N('Both buttons open the official OneSpace store listings.', 'span')}</p>
   </div>
 </section>'''
 
 
 def cta_band(h2='Ready when you are.', h2_ar=_nov_ar('Ready when you are.'),
-             lead='Founder registration is open now on Android and iPhone. The first 500 people to join — on their own or as a couple — become Founder Members for free. The iPhone app follows the Android test.',
-             lead_ar=_nov_ar('Founder registration is open now on Android and iPhone. The first 500 people to join — on their own or as a couple — become Founder Members for free. The iPhone app follows the Android test.')):
+             lead='OneSpace is free on Google Play and the App Store. Start on your own, or invite your partner when you are ready.',
+             lead_ar=_nov_ar('OneSpace is free on Google Play and the App Store. Start on your own, or invite your partner when you are ready.')):
     return f'''<section><div class="wrap"><div class="band reveal"><div class="cta-band">
   <div>{T(h2, h2_ar, 'h2')}{T(lead, lead_ar, 'p', 'lead')}</div>
   <div class="cta-row" style="justify-content:flex-end">
-    <a class="btn btn-primary" href="join.html">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</a>
+    <a class="btn btn-primary" href="./#get-the-app" data-track="cta_get_app">{N('Get the app')}</a>
     <a class="btn btn-ghost" href="how-it-works.html">{T('Try the demo', 'جرّب العرض')}</a>
   </div>
 </div></div></div></section>'''
@@ -884,7 +888,7 @@ def deep_page(d):
 <section class="page-hero deep-hero"><div class="wrap split">
   <div><div class="crumbs"><a href="./">{T('Home', 'الرئيسية')}</a> › <a href="features.html">{T('Features', 'المزايا')}</a> › {T(d['nav'][0], d['nav'][1])}</div>
     <div style="font-size:44px;margin-top:14px">{d['icon']}</div>{hero_headline}{T(d['lead'][0], d['lead'][1], 'p', 'lead')}
-    <div class="cta-row"><a class="btn btn-primary" href="join.html">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</a><a class="btn btn-ghost" href="#how">{T('How it works', 'كيف يعمل')}</a></div></div>
+    <div class="cta-row"><a class="btn btn-primary" href="./#get-the-app" data-track="cta_get_app">{N('Get the app')}</a><a class="btn btn-ghost" href="#how">{T('How it works', 'كيف يعمل')}</a></div></div>
   <div class="stage"><div class="phones">{main_dev}{side}</div></div>
 </div></section>
 <section class="tint"><div class="wrap"><div class="sec-head center">{T('The problem', 'المشكلة', 'span', 'eyebrow')}{T('Sound familiar?', 'هل يبدو هذا مألوفًا؟', 'h2')}</div><div class="pains">{pains}</div></div></section>
@@ -1232,9 +1236,9 @@ def page_index():
                      ('🧾', 'Internet bill due Thursday', 'فاتورة الإنترنت الخميس'), ('📍', 'Santorini added to the bucket list', 'أُضيفت سانتوريني إلى قائمة الأحلام'), ('🎂', 'Gift ideas: 3 shortlisted', 'أفكار هدايا: 3 في القائمة'),
                      ('😊', 'Lina felt great today', 'شعرت لينا اليوم بأنها رائعة'), ('🎬', 'Movie night · Friday 9 PM', 'سهرة فيلم · الجمعة 9 م'), ('☕', 'Our café · 12 visits', 'مقهانا · 12 زيارة')]
     chips = ''.join(f'<span class="chip">{i} {T(e, a)}</span>' for i, e, a in marquee_items)
-    app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android',
+    app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android, iOS',
               'applicationCategory': 'LifestyleApplication', 'description': 'A private app for couples: shared calendar, lists, trips, gestures, letters, counters and memories.',
-              'inLanguage': 'en', 'url': BASE, 'downloadUrl': PLAY_URL, 'installUrl': PLAY_URL}
+              'inLanguage': 'en', 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
     rot = ''.join(f'<span class="{"on" if i == 0 else ""}">{T(e, a)}</span>' for i, (e, a) in enumerate([
         (x, _nov_ar(x)) for x in ('couples living together', 'couples 5,700 km apart', 'people on their own', 'couples planning a wedding', 'busy weeks')]))
     toasts = [('🤍', 'Lina sent you a hug', 'أرسلت لك لينا حضنًا', 'just now', 'الآن'), ('💌', 'A letter is waiting for you', 'رسالة تنتظرك', 'opens Saturday', 'تُفتح السبت'),
@@ -1248,7 +1252,7 @@ def page_index():
     <h1>{T('The private home for the life', 'مساحتكما الخاصة')} <span class="serif accent">{T('you share.', 'لكل تفاصيل حياتكما.')}</span></h1>
     <p class="lead">{N('Save what matters from every app, then plan, decide and remember — in one private space. In a relationship or not, OneSpace is your own assistant, and when you’re ready it becomes a space for two. Made for')} <b class="rotator" style="color:var(--teal)">{rot}</b></p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#founding" data-track="hero_join">{T('Join the Founding 500 — free', 'انضم إلى المؤسسين الـ500 — مجانًا')}</a>
+      <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app — free')}</a>
       <a class="btn btn-ghost" href="how-it-works.html" data-track="hero_demo">▶ {T('Try the demo', 'جرّب العرض')}</a>
     </div>
     <div class="avatars" style="max-width:360px;margin-top:30px"><span class="av o">O</span><span class="av-line"></span><span class="av l">L</span></div>
@@ -1338,64 +1342,9 @@ def page_index():
 {ai_review_preview() if False else ''}
 {store_section()}
 
-<section id="founding"><div class="wrap"><div class="band"><div class="cta-band" style="align-items:start">
-  <div>
-    {T('The Founding 500', 'المؤسسون الـ500', 'span', 'eyebrow')}
-    <h2>{N('Be one of the')} <span class="serif" style="color:#F3A27E">{N('first 500 people.')}</span></h2>
-    {N('Registration is open now for Android and iPhone. The first 500 people to confirm — on their own or as a couple — become Founder Members, with free early access when their version is ready and a say in what we build. Founder benefits will be announced before any pricing.', 'p', 'lead')}
-    <ul class="ticks"><li>{T('<b>Free</b> during early access', '<b>مجاني</b> خلال الوصول المبكر')}</li><li>{T('<b>Registration now:</b> Android and iPhone', '<b>التسجيل مفتوح الآن:</b> أندرويد وآيفون')}</li><li>{T('<b>Your email only</b> for the invite and launch updates', '<b>بريدك فقط</b> للدعوة وتحديثات الإطلاق')}</li></ul>
-  </div>
-  {founding_entry()}
-</div></div></div></section>
 <script type="application/ld+json">{json.dumps(app_ld)}</script>
 """ + foot()
 
-
-
-def founding_entry():
-    """One conversion destination: the full Founder form lives on join.html."""
-    return f'''<div class="panel"><div class="join-entry" data-founder-entry>
-      <span class="join-entry-icon" aria-hidden="true">♡</span>
-      {T('Reserve your Founder spot', 'احجز مكانك كمؤسس', 'h3')}
-      <a class="btn btn-primary" href="join.html" data-track="founder_join_canonical">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</a>
-      {T('We never share your email. <a href="privacy.html">Privacy</a>', 'لا نشارك بريدك أبدًا. <a href="privacy.html">الخصوصية</a>', 'p')}
-    </div></div>'''
-
-
-
-def founding_form(prefix, full=False):
-    ek = K('you@example.com', 'you@example.com')
-    extra = ''
-    if full:
-        extra = f"""<label>{N('How do you live?')}</label>
-      {radio('living', [('apart', 'Living apart', 'متباعدان'), ('together', 'Living together', 'معًا'), ('solo', 'On my own', _nov_ar('On my own')), ('both', 'A bit of both', 'بين هذا وذاك'), ('soon', 'Moving in soon', 'سننتقل للعيش معًا قريبًا')])}
-      <div class="f2"><div><label for="{prefix}-name">{T('Your first name', 'اسمك الأول')}</label><input id="{prefix}-name" name="name" autocomplete="given-name" maxlength="60"></div>
-      <div><label for="{prefix}-l">{T('Language', 'اللغة')}</label><select id="{prefix}-l" name="language"><option value="en">English</option><option value="ar">العربية</option>{T('Both', 'كلاهما', 'option', attrs='value="both"')}</select></div></div>
-      <label for="{prefix}-s">{T('How did you hear about us?', 'كيف عرفت عنا؟')}</label><select id="{prefix}-s" name="source">{T('A friend', 'صديق', 'option', attrs='value="friend"')}{T('My partner', 'شريكي', 'option', attrs='value="partner"')}{T('Social media', 'وسائل التواصل', 'option', attrs='value="social"')}{T('Search', 'البحث', 'option', attrs='value="search"')}{T('Other', 'أخرى', 'option', attrs='value="other"')}</select>
-      <label for="{prefix}-m">{T('Anything you hope OneSpace helps with? (optional)', 'ما الذي تأمل أن يساعدكما فيه OneSpace؟ (اختياري)')}</label><textarea id="{prefix}-m" name="message" maxlength="1500" style="min-height:80px"></textarea>"""
-    return f"""<div class="panel">
-    <form data-form="join" data-done="{prefix}-done" novalidate>
-      {T('Reserve a Founder spot — Android or iPhone', 'احجز مكانك بين المؤسسين — أندرويد أو آيفون', 'h3')}
-      <div class="invite-note" hidden>💞 {N('Your partner invited you — you’ll join the Founding 500 together.')}</div>
-      <input type="hidden" name="invite" value="">
-      <label for="{prefix}-email">{T('Email *', 'البريد الإلكتروني *')}</label><input id="{prefix}-email" name="email" type="email" required autocomplete="email" placeholder="you@example.com" data-i18n-attr="placeholder:{ek}">
-      <label>{T('Your phone — both platforms can register now', 'نوع هاتفك — التسجيل مفتوح للمنصتين الآن')}</label>
-      {radio('platform', [('android', 'Android', 'أندرويد'), ('iphone', 'iPhone', 'iPhone'), ('both', 'We use both', 'نستخدم الاثنين'), ('unsure', 'Not sure yet', 'لست متأكدًا')])}
-      {extra}
-      <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label class="check"><input type="checkbox" name="consent" required> {T('I agree to receive OneSpace product and launch updates by email.', 'أوافق على تلقي تحديثات منتج OneSpace وإطلاقه بالبريد.')}</label>
-      <div class="cta-row" style="margin-top:16px"><button class="btn btn-primary" type="submit" data-track="join_submit">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</button></div>
-      <p class="status" role="status" aria-live="polite"></p>
-      <p class="muted" style="font-size:13px;margin:6px 0 0">{T('We never share your email. <a href="privacy.html">Privacy</a>', 'لا نشارك بريدك أبدًا. <a href="privacy.html">الخصوصية</a>')}</p>
-    </form>
-    <div id="{prefix}-done" class="done" tabindex="-1">
-      <div style="font-size:46px">📬</div>
-      {T('Check your inbox', 'تفقّد بريدك', 'h3', '', 'style="font-size:24px"')}
-      {N('We sent you a link from <b>founders@onespace.live</b>. Confirm your email to become a Founder Member — then you can invite your partner if you like.', 'p', 'muted')}
-      {T('Nothing after a few minutes? Check spam or Promotions, then try again.', 'لم يصل شيء بعد دقائق؟ تفقّد البريد العشوائي أو العروض ثم حاول مجددًا.', 'p', 'muted', 'style="font-size:14px"')}
-      <p style="margin-top:16px"><a href="how-it-works.html">{T('While you wait: try the demo →', 'أثناء الانتظار: جرّب العرض ←')}</a></p>
-    </div>
-  </div>"""
 
 
 def swatches():
@@ -1613,7 +1562,7 @@ def page_solo():
   {T('A real week with OneSpace', 'أسبوع حقيقي مع OneSpace', 'span', 'eyebrow')}
   {N('Set up once. It works quietly in the background.', 'h2')}
   {N('Create your space with your email, share things in from your other apps — and invite someone whenever you’re ready.', 'p', 'lead')}
-  <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="join.html">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</a><a class="btn btn-ghost" href="living-together.html">{N('Living with a partner?')}</a></div>
+  <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="./#get-the-app" data-track="cta_get_app">{N('Get the app')}</a><a class="btn btn-ghost" href="living-together.html">{N('Living with a partner?')}</a></div>
 </div></section>
 <section><div class="narrow"><a class="card link art-card" href="{g['slug']}" style="flex-direction:row;align-items:center;gap:20px"><div class="cover" style="background:{g['bg']};width:120px;height:120px;flex:none;margin:0">{g['emoji']}</div><div>{T('Guide', 'دليل', 'span', 'eyebrow')}{T(g['title'][0], g['title'][1], 'h3')}{T(g['desc'][0], g['desc'][1], 'p')}</div></a></div></section>
 ''' + cta_band() + foot()
@@ -1674,7 +1623,7 @@ def persona_page(page, apart):
   {T('A real week with OneSpace', 'أسبوع حقيقي مع OneSpace', 'span', 'eyebrow')}
   {T('Set up once. It works quietly in the background.', 'اضبطه مرة واحدة. ويعمل بهدوء في الخلفية.', 'h2')}
   {N('Create your space, invite your partner by email, choose how you live — and Today does the rest.', 'p', 'lead')}
-  <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="join.html">{T('Join the Founding 500', 'انضم إلى المؤسسين الـ500')}</a><a class="btn btn-ghost" href="{other[0]}">{T(other[1], other[2])}</a></div>
+  <div class="cta-row" style="justify-content:center"><a class="btn btn-primary" href="./#get-the-app" data-track="cta_get_app">{N('Get the app')}</a><a class="btn btn-ghost" href="{other[0]}">{T(other[1], other[2])}</a></div>
 </div></section>
 <section><div class="narrow"><a class="card link art-card" href="{g['slug']}" style="flex-direction:row;align-items:center;gap:20px"><div class="cover" style="background:{g['bg']};width:120px;height:120px;flex:none;margin:0">{g['emoji']}</div><div>{T('Guide', 'دليل', 'span', 'eyebrow')}{T(g['title'][0], g['title'][1], 'h3')}{T(g['desc'][0], g['desc'][1], 'p')}</div></a></div></section>
 ''' + cta_band() + foot()
@@ -1708,7 +1657,7 @@ def page_how():
       for q,qa,answer,answer_ar in [
         ('Does my partner need the app too?', 'هل يحتاج شريكي إلى التطبيق أيضًا؟', 'Yes. Each of you has an account in the same shared space.', 'نعم. لكل منكما حساب في المساحة المشتركة نفسها.'),
         ('Can we use different languages?', 'هل يمكننا استخدام لغتين مختلفتين؟', 'Yes. Each partner chooses their own app language.', 'نعم. يختار كل شريك لغة التطبيق الخاصة به.'),
-        ('Can iPhone users sign up now?', 'هل يستطيع مستخدمو آيفون التسجيل الآن؟', 'Absolutely. Founder registration is open to Android and iPhone users now. The iOS app comes later.', _nov_ar('Absolutely. Founder registration is open to Android and iPhone users now. The iOS app comes later.'))
+        ('Is OneSpace on iPhone and Android?', _nov_ar('Is OneSpace on iPhone and Android?'), 'Yes. Download it from the App Store or Google Play. Your account and your space are the same on both phones.', _nov_ar('Yes. Download it from the App Store or Google Play. Your account and your space are the same on both phones.'))
       ])
     return h + page_hero('Demo', 'العرض',
         'One idea. Two perspectives. One shared plan.', 'فكرة واحدة، ورأيان، وخطة مشتركة.',
@@ -1869,12 +1818,10 @@ def page_tutorials():
 
 
 AVAILABILITY = [
-    ('Available now', 'متاح الآن', 'i-green', ['Android app on Google Play', 'Everything on the Features page', 'Use it on your own or as a couple', 'English and Arabic', 'Help without signing in'],
-     [_nov_ar('Android app on Google Play'), 'كل ما في صفحة المزايا', _nov_ar('Use it on your own or as a couple'), 'العربية والإنجليزية', 'المساعدة دون تسجيل الدخول']),
-    ('In testing', 'قيد الاختبار', 'i-gold', ['iPhone app via TestFlight', 'Sharing into OneSpace from iPhone apps'],
-     ['تطبيق iPhone عبر TestFlight', 'المشاركة إلى OneSpace من تطبيقات iPhone']),
-    ('On the roadmap', 'في الخطة', 'i-violet', ['Founder Member benefits (announced before pricing)', 'Smarter love reminders', 'Pricing — not decided yet'],
-     ['مزايا الأعضاء المؤسسين (تُعلن قبل الأسعار)', 'تذكيرات حب أذكى', 'الأسعار — لم تُحدد بعد']),
+    ('Available now', 'متاح الآن', 'i-green', ['Android app on Google Play', 'iPhone app on the App Store', 'Sharing into OneSpace from your other apps', 'Everything on the Features page', 'Use it on your own or as a couple', 'English and Arabic', 'Help without signing in'],
+     [_nov_ar('Android app on Google Play'), _nov_ar('iPhone app on the App Store'), _nov_ar('Sharing into OneSpace from your other apps'), 'كل ما في صفحة المزايا', _nov_ar('Use it on your own or as a couple'), 'العربية والإنجليزية', 'المساعدة دون تسجيل الدخول']),
+    ('On the roadmap', 'في الخطة', 'i-violet', ['Smarter love reminders', 'Pricing — not decided yet'],
+     ['تذكيرات حب أذكى', 'الأسعار — لم تُحدد بعد']),
 ]
 
 
@@ -2034,11 +1981,11 @@ _NEW_22 = ['Use OneSpace on your own, and invite someone when you’re ready.',
            'A daily selfie calendar, scrapbooks you can both edit, and Nudge partner.',
            'Invite your partner by email; invitations expire after 48 hours.']
 WHATS_NEW = [
+    ('December 2026', _nov_ar('December 2026'), 'OneSpace is on Google Play and the App Store', _nov_ar('OneSpace is on Google Play and the App Store'),
+     ['Android app on Google Play', 'iPhone app on the App Store', 'Sharing into OneSpace from your other apps'],
+     [_nov_ar('Android app on Google Play'), _nov_ar('iPhone app on the App Store'), _nov_ar('Sharing into OneSpace from your other apps')]),
     ('November 2026', 'نوفمبر 2026', 'Made for you — on your own or together', _nov_ar('Made for you — on your own or together'),
      _NEW_22, [_nov_ar(x) for x in _NEW_22]),
-    ('November 2026', 'نوفمبر 2026', 'The Founding 500 is open', 'باب المؤسسين الـ500 مفتوح',
-     ['Join with your email and confirm it to become a Founder Member.', 'Invite your partner with your own link — they become a Founder Member too.', 'The reunion counter is right in every “living apart” setting; theme previews fit smaller phones.'],
-     [_nov_ar('Join with your email and confirm it to become a Founder Member.'), _nov_ar('Invite your partner with your own link — they become a Founder Member too.'), 'عدّاد اللقاء صحيح في كل إعدادات «متباعدان»، ومعاينات السمات تناسب الهواتف الأصغر.']),
     ('November 2026', 'نوفمبر 2026', 'Places, counters and a map', 'الأماكن والعدّادات والخريطة',
      ['Our places: been there and bucket list, pinned on a map, shared from Google Maps.', 'Counters that tell the date itself from its anniversary, with progress bars and a Today line.', 'Plan a trip from the bucket-list places you pick.'],
      ['أماكننا: ما زرتماه وقائمة الأحلام على خريطة، ومشاركة من خرائط Google.', 'عدّادات تفرّق بين التاريخ نفسه وذكراه، مع أشرطة تقدّم وخط اليوم.', 'خطط لرحلة من أماكن قائمة الأحلام التي تختارها.']),
@@ -2058,11 +2005,11 @@ def page_whats_new():
     items = ''.join(f'''<article class="reveal">{T(w, war, 'div', 'when')}{T(t, tar, 'h3')}<ul class="ticks">{''.join(f"<li>{T(e, a)}</li>" for e, a in zip(en, ar))}</ul></article>'''
                     for w, war, t, tar, en, ar in WHATS_NEW)
     return h + page_hero("What's new", 'الجديد', 'Better every week, shaped by real couples.', 'أفضل كل أسبوع، بآراء أزواج حقيقيين.',
-                         'OneSpace is in an early test. Here is what changed recently — and how to tell us what to build next.',
-                         'OneSpace في تجربة مبكرة. إليك ما تغيّر مؤخرًا — وكيف تخبرنا بما نبنيه بعد ذلك.') + f'''
+                         'Here is what changed recently — and how to tell us what to build next.',
+                         _nov_ar('Here is what changed recently — and how to tell us what to build next.')) + f'''
 <section style="padding-top:30px"><div class="narrow"><div class="timeline">{items}</div>
 <div class="panel" style="margin-top:50px">{T('Have an idea?', 'لديك فكرة؟', 'h3')}{T('Many of these features came from testers. Tell us what would help the two of you.', 'جاءت كثير من هذه المزايا من المختبرين. أخبرنا بما يساعدكما.', 'p', 'muted')}
-<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary" href="support.html?topic=idea">{T('Suggest a feature', 'اقترح ميزة')}</a><a class="btn btn-ghost" href="join.html">{T('Join the test', 'انضم للتجربة')}</a></div></div>
+<div class="cta-row" style="margin-top:14px"><a class="btn btn-primary" href="support.html?topic=idea">{T('Suggest a feature', 'اقترح ميزة')}</a><a class="btn btn-ghost" href="./#get-the-app" data-track="whatsnew_get_app">{N('Get the app')}</a></div></div>
 </div></section>''' + availability() + foot()
 
 
@@ -2137,35 +2084,6 @@ def share_buttons():
   <a class="btn btn-ghost" data-share="native" href="#">{T('Copy / share link', 'انسخ / شارك الرابط')}</a></div>'''
 
 
-def page_join():
-    h = head('join.html', 'Join the Founding 500 — OneSpace early access', 'انضم إلى المؤسسين الـ500 — OneSpace',
-             'Join the OneSpace early test for free. Tell us a little about yourself and we will send you an invite.',
-             _nov_ar('Join the OneSpace early test for free. Tell us a little about yourself and we will send you an invite.'))
-    ek = K('you@example.com', 'you@example.com')
-    return h + f'''
-<section class="page-hero"><div class="wrap split" style="align-items:start">
-  <div>
-    <div class="crumbs"><a href="./">{T('Home', 'الرئيسية')}</a> › {T('Join', 'انضم')}</div>
-    {T('Join the Founding 500.', 'انضم إلى المؤسسين الـ500.', 'h1')}
-    {N('Founder registration is open to Android and iPhone NOW — there is no need to wait for iOS to launch. The first 500 people to join — on their own or as a couple — become Founder Members. Early access is free, and benefits will be announced before pricing.', 'p', 'lead')}
-    <ul class="ticks">
-      <li>{N('<b>1. Tell us about yourself</b> — 30 seconds.')}</li>
-      <li>{N('<b>2. Confirm your email</b> — that is when you become a Founder Member.')}</li>
-      <li>{N('<b>3. Invite your partner</b> if you have one — they become a Founder Member too.')}</li>
-      <li>{T('<b>4. Get the invitation when your app is ready</b> — Android first, iPhone later. Registration is open for both today.', '<b>4. استلما الدعوة عند جاهزية التطبيق</b> — أندرويد أولًا وآيفون لاحقًا. التسجيل مفتوح لكليهما اليوم.')}</li>
-    </ul>
-    <div class="note-box" style="margin-top:24px">{T('We only use your email for your Founder membership and the launch updates you agree to. No marketing lists, no sharing. Questions: <a href="mailto:founders@onespace.live">founders@onespace.live</a> · <a href="privacy.html">Privacy</a>', 'نستخدم بريدك فقط لعضويتك كمؤسس وتحديثات الإطلاق التي توافق عليها. لا قوائم تسويق ولا مشاركة. للأسئلة: <a href="mailto:founders@onespace.live">founders@onespace.live</a> · <a href="privacy.html">الخصوصية</a>')}</div>
-  </div>
-  {founding_form('j', True)}
-</div></section>
-<section class="tint"><div class="wrap"><div class="grid g3">
-  {trust_card('🆓', 'i-green', 'Free during the test', 'مجاني خلال التجربة', 'No card, no trial timer.', 'بلا بطاقة ولا مدة تجريبية.')}
-  {trust_card('🔒', 'i-teal', 'Private by design', _nov_ar('Private by design'), 'Only you — and the partner you invite — can see your space.', _nov_ar('Only you — and the partner you invite — can see your space.'))}
-  {trust_card('💬', 'i-coral', 'A direct line to us', 'خط مباشر معنا', 'Testers shape what we build next.', 'المختبرون يحددون ما نبنيه بعد ذلك.')}
-</div></div></section>
-''' + foot()
-
-
 def page_support():
     h = head('support.html', 'OneSpace support & contact', 'الدعم والتواصل — OneSpace',
              'Contact OneSpace, report a problem or get help signing in — no account needed.',
@@ -2227,7 +2145,7 @@ def legal_page(page, kind):
         h = head(page, 'Privacy policy — OneSpace', 'سياسة الخصوصية — OneSpace', 'How OneSpace collects, uses, stores and deletes your data. No ads, no data selling.', 'كيف يجمع OneSpace بياناتك ويستخدمها ويحفظها ويحذفها. بلا إعلانات ولا بيع للبيانات.')
         hero = page_hero('Privacy policy', 'سياسة الخصوصية', 'Privacy policy', 'سياسة الخصوصية', intro_en, intro_ar)
     else:
-        h = head(page, 'Terms of use — OneSpace', 'شروط الاستخدام — OneSpace', 'The terms for using OneSpace during the early test.', 'شروط استخدام OneSpace خلال التجربة المبكرة.')
+        h = head(page, 'Terms of use — OneSpace', 'شروط الاستخدام — OneSpace', 'The terms for using OneSpace.', _nov_ar('The terms for using OneSpace.'))
         hero = page_hero('Terms of use', 'شروط الاستخدام', 'Terms of use', 'شروط الاستخدام', intro_en, intro_ar)
     toc, body = [], []
     for i, (t, html_en, t_ar, html_ar) in enumerate(sections):
@@ -2264,7 +2182,7 @@ def page_share_kit():
         ('long', 'Long description', 'وصف طويل',
          'OneSpace is one private space for you and your partner. See your shared day in Today, keep counters for your special dates and your places on a map, plan trips and occasions together, and stay close with little gestures, sealed letters and a daily check-in. It adapts to couples who live together and couples who live apart, works in English and Arabic, has nine themes, and never shows ads or sells data.',
          'OneSpace مساحة خاصة واحدة لك ولشريكك. شاهدا يومكما المشترك في «اليوم»، واحتفظا بعدّادات لتواريخكما الخاصة وأماكنكما على خريطة، وخططا للرحلات والمناسبات معًا، وابقيا قريبين بلمسات صغيرة ورسائل مغلقة وتواصل يومي. يتكيّف مع الأزواج الذين يعيشون معًا أو متباعدين، ويعمل بالعربية والإنجليزية، وفيه تسع سمات، ولا يعرض إعلانات ولا يبيع البيانات أبدًا.'),
-        ('whatsapp', 'Message to a friend', 'رسالة لصديق', 'We have been testing OneSpace — a private app just for couples: shared plans, reminders, trips and little gestures. It is free in early access: ' + BASE + 'join.html', 'نجرّب OneSpace — تطبيق خاص للأزواج فقط: خطط وتذكيرات ورحلات ولمسات صغيرة مشتركة. وهو مجاني في الوصول المبكر: ' + BASE + 'join.html'),
+                ('whatsapp', 'Message to a friend', 'رسالة لصديق', 'We have been using OneSpace — a private app for couples: shared plans, reminders, trips and little gestures. It is free on Google Play and the App Store: https://onespace.live/', _nov_ar('We have been using OneSpace — a private app for couples: shared plans, reminders, trips and little gestures. It is free on Google Play and the App Store: https://onespace.live/')),
     ]
     copy_html = ''
     for cid, t, tar, en, ar in copies:
@@ -2326,11 +2244,11 @@ def page_confirm():
   <div class="cf-state" data-state="expired" hidden>
     <div style="font-size:46px">⌛</div>{T('This link has expired', 'انتهت صلاحية هذا الرابط', 'h1')}
     {T('Links last 7 days. Sign up again with the same email and we’ll send a fresh one.', 'تصلح الروابط 7 أيام. سجّل مجددًا بالبريد نفسه وسنرسل رابطًا جديدًا.', 'p', 'lead')}
-    <a class="btn btn-primary" href="join.html">{T('Sign up again', 'سجّل مجددًا')}</a></div>
+    <a class="btn btn-primary" href="./#get-the-app">{N('Get the app')}</a></div>
   <div class="cf-state" data-state="invalid" hidden>
     <div style="font-size:46px">🔗</div>{T('We couldn’t use this link', 'لم نتمكن من استخدام هذا الرابط', 'h1')}
     {T('Open the newest email from founders@onespace.live, or sign up again.', 'افتح أحدث رسالة من founders@onespace.live، أو سجّل مجددًا.', 'p', 'lead')}
-    <a class="btn btn-primary" href="join.html">{T('Go to sign-up', 'إلى التسجيل')}</a></div>
+    <a class="btn btn-primary" href="./#get-the-app">{N('Get the app')}</a></div>
 </div></section>""" + foot()
 
 
@@ -2373,7 +2291,7 @@ PAGES = {
     'living-together.html': (lambda: persona_page('living-together.html', False), '0.8', 'monthly'),
     'on-my-own.html': (page_solo, '0.8', 'monthly'),
     'how-it-works.html': (page_how, '0.8', 'monthly'), 'whats-new.html': (page_whats_new, '0.7', 'weekly'),
-    'scenarios.html': (page_scenarios, '0.8', 'monthly'), 'faq.html': (page_faq, '0.7', 'monthly'), 'compare.html': (page_compare, '0.8', 'monthly'), 'tutorials.html': (page_tutorials, '0.7', 'monthly'), 'guides.html': (page_guides, '0.8', 'weekly'), 'join.html': (page_join, '0.9', 'monthly'),
+    'scenarios.html': (page_scenarios, '0.8', 'monthly'), 'faq.html': (page_faq, '0.7', 'monthly'), 'compare.html': (page_compare, '0.8', 'monthly'), 'tutorials.html': (page_tutorials, '0.7', 'monthly'), 'guides.html': (page_guides, '0.8', 'weekly'),
     'support.html': (page_support, '0.6', 'monthly'), 'share-kit.html': ((lambda: _press_previews(page_share_kit())), '0.4', 'monthly'),
     'privacy.html': (lambda: legal_page('privacy.html', 'privacy'), '0.4', 'yearly'),
     'terms.html': (lambda: legal_page('terms.html', 'terms'), '0.4', 'yearly'),
@@ -2431,7 +2349,7 @@ def arabic_page(html, name):
 def llms_txt():
     lines = ['# OneSpace', '', '> OneSpace is a private app for couples — living together or apart — that keeps the shared life in one place: '
              'one shared watchlist, one place to compare things to buy, one trip with every flight option, one calendar, reminders for me, '
-             'my partner or both, occasions with budgets, counters, letters and memories. English, Arabic, Spanish, French and German on the website. Android app on Google Play: ' + PLAY_URL + '; iPhone planned.', '',
+             'my partner or both, occasions with budgets, counters, letters and memories. English, Arabic, Spanish, French and German on the website. Android app on Google Play: ' + PLAY_URL + '; iPhone app on the App Store: ' + APP_STORE_URL + '.', '',
              '## Main pages']
     for n, (_, p, _c) in PAGES.items():
         if n in ('privacy.html', 'terms.html', 'delete-account.html'):
@@ -2580,6 +2498,14 @@ def main():
     # Keep the legacy .html pages as redirects for existing bookmarks and Founder emails.
     from pretty_routes import publish_pretty_routes
     count_clean = publish_pretty_routes(ROOT, PAGES)
+    # 17 Dec 2026: the Founder sign-up page is retired (the badge stays in the app).
+    # Old /join/ links from emails and posts go to the store buttons on the home page.
+    for lang in ('',) + tuple(l + '/' for l in ('ar',) + NEW_LANGS):
+        home = '/' + lang
+        page = redirect(home + '#get-the-app', 'Get the app').replace(f'href="{BASE}{home}#get-the-app"', f'href="{BASE.rstrip("/")}{home}"')
+        (ROOT / lang / 'join.html').write_text(page, encoding='utf-8')
+        (ROOT / lang / 'join').mkdir(parents=True, exist_ok=True)
+        (ROOT / lang / 'join' / 'index.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
     ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css', 'os.js', 'ar.js')}

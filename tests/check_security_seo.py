@@ -4,7 +4,7 @@ from bs4 import BeautifulSoup
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
-MAIN=['index.html','join.html','support.html','faq.html','scenarios.html',
+MAIN=['index.html','support.html','faq.html','scenarios.html',
       'living-together.html','long-distance.html','compare.html','tutorials.html']
 LANGS=('en','ar','es','fr','de')
 for lang in LANGS:
