@@ -103,7 +103,7 @@ The site test checks localized links, anchors, metadata, sitemap, privacy and id
 ### Locale-specific UI and brand guidance
 - Preserve the original OneSpace design and use compact, natural CTAs instead of stretching navigation for literal long translations. Mobile navigation begins at the language-safe responsive breakpoint.
 - Horizontal screenshot/theme rails use OneSpace-colored accessible scrollbars. Do not replace the real app images with generated translations of screenshots.
-- The Google Play and App Store cards are **availability previews**, not live download links. Their recognizable in-page platform marks are not official approved download badges. Replace with the officially supplied localized badges and verified store links only once the relevant store listing is available and brand terms permit use.
+- The Google Play and App Store cards link to the live store listings (Google Play since 16 Dec 2026, App Store since 17 Dec 2026). The buttons are text buttons with the site's own platform marks, not the official download badges; switch to the officially supplied localized badges when they are added to the repository.
 - Run Chromium browser responsive checks (script `scripts/check_locale_layout.mjs`) at phone, tablet and desktop sizes when adjusting navigation, language copy or store cards.
 - For German marketing, address a couple as **ihr/euch** and an individual as **du/dein**; avoid unexplained switches to Sie. For French use **vous** consistently; for Spanish use broadly understood, natural language and distinguish singular visitor versus couple.
 - Do not localize proper brand names such as OneSpace, App Store, Google Play, OpenStreetMap, or app navigation identifiers into unrelated words.

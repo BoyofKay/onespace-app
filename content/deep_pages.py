@@ -28,7 +28,7 @@ DEEP = [
          ('Who saved what', 'من حفظ ماذا', 'Scroll and guess', 'مرّر وخمّن', 'Shown on every item', 'ظاهر على كل عنصر'),
          ('Undecided things', 'الأشياء غير المحسومة', 'Forgotten', 'تُنسى', 'Private “Items to sort” tray', 'صندوق خاص «عناصر للترتيب»')],
   'faq': [('Does OneSpace read my other apps?', 'هل يقرأ OneSpace تطبيقاتي الأخرى؟', 'No. It only sees what you choose to share with it, and nothing is saved until you tap Save.', 'لا. يرى فقط ما تختار مشاركته معه، ولا يُحفظ شيء حتى تنقر «حفظ».'),
-          ('Does it work on iPhone?', 'هل يعمل على iPhone؟', 'Sharing into OneSpace works on Android today. On iPhone it is coming with the iPhone release.', 'المشاركة إلى OneSpace تعمل على أندرويد اليوم، وتأتي على iPhone مع إصدار iPhone.')]},
+          ('Does it work on iPhone?', 'هل يعمل على iPhone؟', 'Yes. Sharing into OneSpace works on both Android and iPhone: tap Share in any app and choose OneSpace.', 'نعم. المشاركة إلى OneSpace تعمل على أندرويد وiPhone: انقر «مشاركة» في أي تطبيق واختر OneSpace.')]},
 
  {'slug': 'decide-together.html', 'icon': '🧭', 'shot': 'activity', 'shot2': 'activity_chat', 'theme': 'sage', 'illus': 'activity',
   'nav': ('Decide together', 'قرّرا معًا'), 'navd': ('Compare options, talk, decide, follow up', 'قارنا وتناقشا وقررا وتابعا'),
