@@ -1,7 +1,9 @@
 """Non-destructive website security and search-discovery regression checks."""
 from pathlib import Path
 from bs4 import BeautifulSoup
+import json
 import re
+from xml.etree import ElementTree
 
 ROOT=Path(__file__).resolve().parents[1]
 MAIN=['index.html','support.html','faq.html','scenarios.html',
@@ -39,7 +41,41 @@ index=(ROOT/'index.html').read_text(encoding='utf-8')
 assert '"aggregateRating"' not in index and 'class="store-rating-row"' not in index
 assert '"price": "0"' not in index and "'price': '0'" not in index, 'unconfirmed pricing in structured data'
 sitemap=(ROOT/'sitemap.xml').read_text(encoding='utf-8')
+published = {item.text for item in ElementTree.fromstring(sitemap).findall('.//{*}loc')}
+links = re.findall(r'\]\((https://onespace\.live/[^)]*)\)', (ROOT/'llms.txt').read_text(encoding='utf-8'))
+assert links and set(links) <= published, ('llms.txt must link directly to canonical pages', set(links) - published)
+for old, target in (('v4.html', '/'), ('v4-tutorial.html', '/how-it-works/')):
+    page = BeautifulSoup((ROOT/old).read_text(encoding='utf-8'), 'html.parser')
+    assert page.script.string == f"location.replace('{target}'+location.search+location.hash)", old
+    assert page.select_one('link[rel="canonical"]')['href'] == 'https://onespace.live' + target, old
+topics = ('smart-sharing', 'decide-together', 'trips', 'occasions', 'watchlists', 'memories', 'everyday')
 for lang in LANGS:
     prefix='' if lang=='en' else lang+'/'
     assert '<loc>https://onespace.live/'+prefix+'scenarios/</loc>' in sitemap, (lang,'missing scenarios')
+    for slug in ('', 'features', *topics):
+        route = prefix + (slug + '/' if slug else '')
+        page = BeautifulSoup((ROOT/route/'index.html').read_text(encoding='utf-8'), 'html.parser')
+        for img in page.select('img'):
+            assert int(img.get('width', 0)) > 0 and int(img.get('height', 0)) > 0, (route, img['src'])
+        if slug == 'features':
+            continue
+        records = [json.loads(tag.string) for tag in page.select('script[type="application/ld+json"]')]
+        kind = 'WebPage' if slug else 'MobileApplication'
+        [entry] = [record for record in records if record.get('@type') == kind]
+        assert entry['url'] == page.select_one('link[rel="canonical"]')['href'] == 'https://onespace.live/' + route, route
+        assert entry['description'] == page.select_one('meta[name="description"]')['content'], route
+        if slug:
+            assert entry['inLanguage'] == lang, route
+            if lang != 'en':
+                assert entry['name'] == page.h1.get_text(' ', strip=True), route
+        else:
+            assert entry['name'] == 'OneSpace' and set(entry['inLanguage']) == {'en', 'ar'}, route
+            [website] = [item for record in records for item in record.get('@graph', []) if item['@type'] == 'WebSite']
+            assert set(website['inLanguage']) == set(LANGS), route
+    for old in ('join.html', 'join/index.html'):
+        page = BeautifulSoup((ROOT/prefix/old).read_text(encoding='utf-8'), 'html.parser')
+        assert page.select_one('link[rel="canonical"]')['href'] == 'https://onespace.live/' + prefix, (lang, old)
+        assert page.script.string == f"location.replace('/{prefix}'+location.search+'#get-the-app')", (lang, old)
+        assert page.noscript.meta['content'] == '0; url=/' + prefix + '#get-the-app', (lang, old)
+print('PASS: localized structured data, direct llms.txt links, image dimensions and join redirects')
 print('PASS: public web security controls, hidden reviews, safe links, 5-language SEO parity, no unconfirmed price')

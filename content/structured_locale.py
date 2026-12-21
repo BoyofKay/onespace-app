@@ -1,4 +1,4 @@
-"""Synchronize localized FAQ and Article JSON-LD with visible translated pages.
+"""Synchronize JSON-LD with visible translated pages.
 Structured metadata should never describe English copy on a different-language URL.
 """
 import json
@@ -25,13 +25,15 @@ def localize_structured(soup, locale, canonical):
                 question['name'] = title.get_text(' ', strip=True)
                 question['acceptedAnswer']['text'] = answer.get_text(' ', strip=True)
             script.string = json.dumps(data, ensure_ascii=False)
-        elif kind == 'Article':
+        elif kind in ('Article', 'WebPage', 'MobileApplication'):
             heading = soup.find('h1')
             meta = soup.find('meta', attrs={'name': 'description'})
-            if heading:
-                data['headline'] = heading.get_text(' ', strip=True)
             if meta:
                 data['description'] = meta.get('content', '')
-            data['inLanguage'] = locale
-            data['mainEntityOfPage'] = canonical
+            data['mainEntityOfPage' if kind == 'Article' else 'url'] = canonical
+            # The app's name and supported languages are independent of the website locale.
+            if kind != 'MobileApplication':
+                data['inLanguage'] = locale
+                if heading:
+                    data['headline' if kind == 'Article' else 'name'] = heading.get_text(' ', strip=True)
             script.string = json.dumps(data, ensure_ascii=False)
