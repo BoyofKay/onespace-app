@@ -51,6 +51,7 @@ from tutorial_journeys import JOURNEY_TUTORIAL_ADDITIONS, JOURNEY_LABEL
 from guide_additions_1 import GUIDE_ADDITIONS_1
 from guide_additions_2 import GUIDE_ADDITIONS_2
 from structured_locale import localize_structured
+from pretty_routes import pretty_site_url, publish_pretty_routes
 # New content is additive; previously approved sections and pages remain unchanged.
 for _group, _entries in FAQ_ADDITIONS.items():
     FAQ_MORE.setdefault(_group, []).extend([(q[:2], answer[:2]) for q, answer in _entries])
@@ -370,7 +371,7 @@ def phone(inner, theme='clean', cls='', label='', label_ar='', themable=True):
 
 def app_head(sub='Two of Us. One Space.', sub_ar='نحن الاثنان. مساحة واحدة.', bell=True):
     b = '<span class="bell">🔔<i></i></span>' if bell else ''
-    return f'''<div class="app-head"><img src="assets/mark.svg" alt=""><div><b>OneSpace</b>{T(sub, sub_ar, 'small')}</div>{b}</div>'''
+    return f'''<div class="app-head"><img src="assets/mark.svg" alt="" width="26" height="26"><div><b>OneSpace</b>{T(sub, sub_ar, 'small')}</div>{b}</div>'''
 
 
 def nav_bar(on='today'):
@@ -517,7 +518,7 @@ def scr_activity():
 
 def scr_arabic():
     return f'''<div dir="rtl" style="display:flex;flex-direction:column;height:100%;font-family:var(--font-ar)">
-  <div class="app-head"><img src="assets/mark.svg" alt=""><div><b>OneSpace</b><small>نحن الاثنان، مساحة واحدة</small></div><span class="bell">🔔<i></i></span></div>
+  <div class="app-head"><img src="assets/mark.svg" alt="" width="26" height="26"><div><b>OneSpace</b><small>نحن الاثنان، مساحة واحدة</small></div><span class="bell">🔔<i></i></span></div>
   <div class="body"><div class="greet">صباح الخير، لينا</div><div class="sub">مساحتك مع عمر</div>
   <div class="pc"><h4>✈️ متباعدان</h4><div class="clocks"><div><span>لينا · لندن</span><b>8:02 ص</b><em>🌧 9°</em></div><div><span>عمر · تورونتو</span><b>3:02 ص</b><em>🌙 12°</em></div></div></div>
   <div class="pc"><h4>💌 منذ غيابك</h4><div class="row"><span class="ri">☀️</span><span class="rt"><b>عمر يقول صباح الخير</b><span>«يومك جميل يا حبيبتي»</span></span></div></div>
@@ -694,8 +695,11 @@ def snip(name, alt, alt_ar):
         return ''
     en = f'assets/app/en/snip/{name}.webp'
     ar = f'assets/app/ar/snip/{name}.webp' if has_shot(f'snip/{name}', 'ar') else en
+    # The English and Arabic crops have identical dimensions at 720 px wide.
+    height = {'lists': 336, 'places': 328, 'clocks': 416, 'options': 520, 'counter': 440, 'trip': 432}[name]
     k = K(alt, alt_ar)
     return (f'<div class="snip"><img src="{en}" data-en-src="{en}" data-ar-src="{ar}" alt="{escape(alt)}" '
+            f'width="720" height="{height}" style="height:auto" '
             f'data-i18n-attr="alt:{k}" loading="lazy" decoding="async"></div>')
 
 
@@ -882,7 +886,7 @@ def deep_page(d):
         if slug == 'smart-sharing.html' else T(t_en, t_ar, 'h1')
     )
     others = ''.join(f'<a class="chip" href="{o["slug"]}">{o["icon"]} {T(o["nav"][0], o["nav"][1])}</a>' for o in DEEP if o is not d)
-    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': t_en, 'description': d['seo'][0], 'url': BASE + slug,
+    ld = {'@context': 'https://schema.org', '@type': 'WebPage', 'name': t_en, 'description': d['seo'][0], 'url': BASE + slug, 'inLanguage': 'en',
           'about': {'@type': 'MobileApplication', 'name': 'OneSpace'}}
     return h + f"""
 <section class="page-hero deep-hero"><div class="wrap split">
@@ -1211,8 +1215,9 @@ def page_compare():
 
 
 def page_index():
+    description = 'OneSpace is a private couples app: shared calendar, lists, trips, little gestures, letters, counters and memories — for couples living together or long distance.'
     h = head('index.html', 'OneSpace — the private couples app for plans, love and memories', 'OneSpace — تطبيق الأزواج الخاص للخطط والحب والذكريات',
-             'OneSpace is a private couples app: shared calendar, lists, trips, little gestures, letters, counters and memories — for couples living together or long distance.',
+             description,
              'OneSpace تطبيق خاص للأزواج: تقويم وقوائم ورحلات ولمسات صغيرة ورسائل وعدّادات وذكريات مشتركة — للأزواج معًا أو عن بُعد.')
     tabs = [
         ('today', '📅', 'Today', 'اليوم', 'Open the app, know what matters.', 'افتح التطبيق واعرف ما يهم.',
@@ -1237,8 +1242,8 @@ def page_index():
                      ('😊', 'Lina felt great today', 'شعرت لينا اليوم بأنها رائعة'), ('🎬', 'Movie night · Friday 9 PM', 'سهرة فيلم · الجمعة 9 م'), ('☕', 'Our café · 12 visits', 'مقهانا · 12 زيارة')]
     chips = ''.join(f'<span class="chip">{i} {T(e, a)}</span>' for i, e, a in marquee_items)
     app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android, iOS',
-              'applicationCategory': 'LifestyleApplication', 'description': 'A private app for couples: shared calendar, lists, trips, gestures, letters, counters and memories.',
-              'inLanguage': 'en', 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
+              'applicationCategory': 'LifestyleApplication', 'description': description,
+              'inLanguage': ['en', 'ar'], 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
     rot = ''.join(f'<span class="{"on" if i == 0 else ""}">{T(e, a)}</span>' for i, (e, a) in enumerate([
         (x, _nov_ar(x)) for x in ('couples living together', 'couples 5,700 km apart', 'people on their own', 'couples planning a wedding', 'busy weeks')]))
     toasts = [('🤍', 'Lina sent you a hug', 'أرسلت لك لينا حضنًا', 'just now', 'الآن'), ('💌', 'A letter is waiting for you', 'رسالة تنتظرك', 'opens Saturday', 'تُفتح السبت'),
@@ -2277,11 +2282,15 @@ def page_404():
 </div></section>''' + foot()
 
 
-def redirect(target, title):
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title} — OneSpace</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}">
-<meta http-equiv="refresh" content="0; url={target}"></head>
-<body><p>This page moved to <a href="{target}">{target}</a>.</p><script>location.replace('{target}'+location.search+location.hash)</script></body></html>
+def redirect(target, title, lang='en'):
+    path, _, fragment = target.partition('#')
+    # Retired join links always land on the store buttons, after any campaign query.
+    anchor = repr('#' + fragment) if fragment else 'location.hash'
+    return f'''<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{title} — OneSpace</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{path.lstrip('/')}">
+<script>location.replace({path!r}+location.search+{anchor})</script>
+<noscript><meta http-equiv="refresh" content="0; url={target}"></noscript></head>
+<body><p>This page moved to <a href="{target}">{target}</a>.</p></body></html>
 '''
 
 
@@ -2301,7 +2310,7 @@ for _d in DEEP:
     PAGES[_d['slug']] = ((lambda d=_d: deep_page(d)), '0.9', 'monthly')
 for _g in GUIDES:
     PAGES[_g['slug']] = ((lambda g=_g: guide_page(g)), '0.7', 'monthly')
-REDIRECTS = {'v4.html': ('./', 'Home'), 'v4-tutorial.html': ('how-it-works.html', 'How it works')}
+REDIRECTS = {'v4.html': ('/', 'Home'), 'v4-tutorial.html': ('/how-it-works/', 'How it works')}
 
 
 def arabic_page(html, name):
@@ -2354,8 +2363,8 @@ def llms_txt():
     for n, (_, p, _c) in PAGES.items():
         if n in ('privacy.html', 'terms.html', 'delete-account.html'):
             continue
-        lines.append(f'- [{n.replace(".html", "").replace("-", " ").title() if n != "index.html" else "Home"}]({BASE}{"" if n == "index.html" else n})')
-    lines += ['', '## Languages', f'- [العربية]({BASE}ar/)', f'- [Español]({BASE}es/)', f'- [Français]({BASE}fr/)', f'- [Deutsch]({BASE}de/)', '', '## Legal', f'- [Privacy]({BASE}privacy.html)', f'- [Terms]({BASE}terms.html)', '']
+        lines.append(f'- [{n.replace(".html", "").replace("-", " ").title() if n != "index.html" else "Home"}]({pretty_site_url(n)})')
+    lines += ['', '## Languages', f'- [العربية]({BASE}ar/)', f'- [Español]({BASE}es/)', f'- [Français]({BASE}fr/)', f'- [Deutsch]({BASE}de/)', '', '## Legal', f'- [Privacy]({pretty_site_url("privacy.html")})', f'- [Terms]({pretty_site_url("terms.html")})', '']
     return '\n'.join(lines)
 
 
@@ -2496,13 +2505,12 @@ def main():
         {'src': 'assets/apple-touch-icon.png', 'sizes': '180x180', 'type': 'image/png'}]}, indent=1) + '\n', encoding='utf-8')
     # Publish /privacy/, /faq/ and all other canonical routes in every language.
     # Keep the legacy .html pages as redirects for existing bookmarks and Founder emails.
-    from pretty_routes import publish_pretty_routes
     count_clean = publish_pretty_routes(ROOT, PAGES)
     # 17 Dec 2026: the Founder sign-up page is retired (the badge stays in the app).
     # Old /join/ links from emails and posts go to the store buttons on the home page.
     for lang in ('',) + tuple(l + '/' for l in ('ar',) + NEW_LANGS):
         home = '/' + lang
-        page = redirect(home + '#get-the-app', 'Get the app').replace(f'href="{BASE}{home}#get-the-app"', f'href="{BASE.rstrip("/")}{home}"')
+        page = redirect(home + '#get-the-app', 'Get the app', lang.rstrip('/') or 'en')
         (ROOT / lang / 'join.html').write_text(page, encoding='utf-8')
         (ROOT / lang / 'join').mkdir(parents=True, exist_ok=True)
         (ROOT / lang / 'join' / 'index.html').write_text(page, encoding='utf-8')
