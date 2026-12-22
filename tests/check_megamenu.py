@@ -38,8 +38,8 @@ for locale in ('en','ar','es','fr','de'):
         assert len(features.select('#'+key))==1, (locale,key)
     assert [x['href'] for x in features.select('.qa-jump a')]==['#'+key for key in keys]
     assert features.select_one('#remember') and features.select_one('#coordinate')
-    assert [x['data-view'] for x in soup.select('[data-views=tabs] button')]==keys
-    assert [x['data-paper-pick'] for x in soup.select('[data-paper-pick]')]==['illustrated','patterned']
+    # Keep the four-tab menu and full Features page independent of the homepage.
+    assert not soup.main.select('[data-views=live], .pains, .promise, .art-card, .watch-clips'),(locale,'retired homepage section')
     for style in ['paper','illustrated']:
         for key in keys:
             for suffix in ['','-dark']:
@@ -53,9 +53,14 @@ for locale in ('en','ar','es','fr','de'):
     # Official mark remains the same image on every localized page.
     marks=soup.select('header .brand img')
     assert len(marks)==1 and marks[0].get('src','').split('?')[0].endswith('assets/mark.svg'), locale
-    assert len(soup.select('#the-difference .difference-row'))==4, (locale, 'differentiating story')
-    # Keep the real page body, not a miniature landing page.
-    assert len(soup.select('img'))>=3,locale
+    comparison=BeautifulSoup((ROOT/prefix/'compare/index.html').read_text(encoding='utf8'),'html.parser')
+    assert len(comparison.select('#the-difference .difference-row'))==4, (locale,'Why OneSpace comparison')
+    assert soup.select_one('main #different h2'),(locale,'homepage differentiators')
+    assert len(soup.select('main .hero-xl img[src*="/assets/app/"]'))>=3, (locale,'app screenshot fan')
+    assert not soup.select('main .hero-xl :is(.avatars,.rotator,.trust)'),(locale,'retired hero details')
+    # Until there is a video, the poster must not pretend to be a working player.
+    promo=soup.select_one('main #promo-video')
+    assert promo and not promo.select('button, a[href="#"], [role="button"], iframe, video'), (locale,'video placeholder')
 
 css=(ROOT/'assets/os.css').read_text(encoding='utf8')
 for phrase in ('font-size:12.75px!important','font-size:10.5px!important','border-inline-end',

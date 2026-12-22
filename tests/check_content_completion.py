@@ -65,7 +65,12 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
     }
     for doc in (faq, terms, privacy, deletion):
         assert retired[lang] not in doc.get_text(' ', strip=True).lower(), lang
-    assert home.select_one('#plans a')['href']==f'/{prefix}faq/#subscriptions',lang
+    # Pricing stays in the FAQ and terms. Only the app store cards belong here.
+    assert not home.select('.access-notice, #plans-title, #plans p, #plans a'),lang
+    assert len(home.select('#get-the-app a.store-badge'))==2,lang
+    for event in ('hero_get_app','nav_get_app','sticky_get_app'):
+        buttons=home.select(f'a[data-track="{event}"]')
+        assert buttons and all(a.get('href') in ('#get-the-app',f'/{prefix}#get-the-app') for a in buttons),(lang,event)
     for event,asset,url in (
             ('store_android_play',f'google-play-{lang}.png','https://play.google.com/store/apps/details?id=live.onespace.app'),
             ('store_iphone_appstore',f'app-store-{lang}.svg','https://apps.apple.com/app/id6848156579')):
@@ -98,7 +103,7 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
             doc=privacy if item['id']=='data' else terms
             assert answer[lang] in doc.select_one('.legal').get_text(' ',strip=True),(lang,item['id'])
             if item['id']=='price':
-                assert answer[lang] in home.select_one('#plans').get_text(' ',strip=True),lang
+                assert answer[lang] not in home.get_text(' ',strip=True),lang
             if item['id']=='cancel' and number==1:
                 assert answer[lang] in deletion.select_one('.legal').get_text(' ',strip=True),lang
     faq_schema=[json.loads(s.string) for s in faq.select('script[type="application/ld+json"]')

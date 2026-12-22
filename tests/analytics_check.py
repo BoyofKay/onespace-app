@@ -25,28 +25,21 @@ async def main():
 
         await page.goto(SITE + '?utm_source=onespace-check&utm_medium=qa&utm_campaign=one-space-smoke', wait_until='load')
         await page.wait_for_timeout(2500)
-        # Pages can still be serving the previous homepage when this push
-        # workflow starts. The static checks enforce the new preview markup.
-        dark = page.locator('[data-theme-pick="dark"]')
-        if await dark.count():
-            await dark.click()
-            await page.locator('.playground[data-pg="dark"]').wait_for()
-        else:
-            await page.locator('[data-theme-pick]').nth(1).click()
+        # The local jump exercises conversion tracking without opening either store.
+        await page.locator('[data-track="hero_get_app"]').click()
+        await page.wait_for_url(lambda url: urlsplit(url).fragment == 'get-the-app')
+        await page.wait_for_function("""() => {
+          const badges = document.querySelectorAll('#get-the-app .store-badge img');
+          return badges.length === 2 && [...badges].every(img => {
+            const r = img.getBoundingClientRect();
+            return img.naturalWidth && r.top > 0 && r.bottom <= innerHeight;
+          });
+        }""")
         await page.wait_for_timeout(1100)
-        await page.locator('[data-views="tabs"] [data-view="connect"]').click()
-        await page.locator('[data-view-of="tabs"][data-view-name="connect"]').wait_for()
+        # Price and policy details are on the FAQ, separate from the homepage.
+        await page.goto(SITE + 'faq/#subscriptions', wait_until='load')
+        await page.locator('#subscriptions-price summary').click()
         await page.wait_for_timeout(1100)
-        # Founder sign-up was retired. The plan link can deploy a few minutes
-        # after this job starts, so check the generated link in static CI too.
-        plans = page.locator('#plans a[href="/faq/#subscriptions"]')
-        if await plans.count():
-            await plans.click()
-            await page.wait_for_url('**/faq/#subscriptions')
-            await page.locator('#subscriptions-price summary').click()
-            await page.wait_for_timeout(1100)
-        else:
-            print('Pricing notice is not deployed yet. Checking support from the home page.')
         await page.locator('footer a[href="/support/"]').first.click()
         await page.wait_for_url('**/support/')
         await page.wait_for_timeout(1100)
@@ -56,10 +49,7 @@ async def main():
         await form.locator('input[name="email"]').fill(TEST_EMAIL)  # never submitted
         await page.wait_for_timeout(1500)
         await page.goto(SITE + '?utm_source=onespace-check', wait_until='load')
-        features = page.locator('[data-track="hero_features"]')
-        if not await features.count():
-            features = page.locator('footer a[href="/features/"]').first
-        await features.click()
+        await page.locator('[data-track="hero_features"]').click()
         await page.wait_for_url('**/features/')
         await page.wait_for_timeout(1250)
         await page.goto(SITE + 'ar/faq/?utm_source=onespace-check', wait_until='load')
