@@ -1158,8 +1158,11 @@ def home_story():
     art = ''.join(qa.art(name, 88) for name in ('plane','memories','letters','event','places','trips'))
     return f'''
 <section id="what-is-onespace" class="home-what"><div class="wrap">
-  {say('what', 'h2')}
-  {say('definition', 'p')}
+  <div>
+    {say('what', 'h2', 'eyebrow')}
+    <p class="home-example">{say('shared-example')} {say('private-example', 'span', 'serif accent')}</p>
+  </div>
+  <div>{say('definition', 'p')}{say('shared-space', 'p')}</div>
 </div></section>
 <section id="different" class="home-difference"><div class="wrap">
   <div class="home-heading"><span id="the-difference"></span>
@@ -1227,8 +1230,6 @@ def page_index():
 })();
 </script>"""
     h = h.replace('<link rel="stylesheet" href="assets/os.css">', '<link rel="stylesheet" href="assets/os.css">\n' + extra)
-    opening, closing = TAGLINE.split('. ', 1)
-    opening_ar, closing_ar = _nov_ar(TAGLINE).split('. ', 1)
     marquee_items = [('🛒', 'Groceries for Friday · 4 left', 'مشتريات الجمعة · بقي 4'), ('💍', 'Anniversary in 12 days', 'الذكرى بعد 12 يومًا'), ('💌', 'A letter opens on Saturday', 'رسالة تُفتح يوم السبت'),
                      ('🏔', 'Lina picked Banff', 'اختارت لينا بانف'), ('🤗', 'Omar sent a hug', 'أرسل عمر حضنًا'), ('✈️', 'YYZ → IST · packing 7/12', 'تورونتو ← إسطنبول · التجهيز 7/12'),
                      ('🧾', 'Internet bill due Thursday', 'فاتورة الإنترنت الخميس'), ('📍', 'Santorini added to the bucket list', 'أُضيفت سانتوريني إلى قائمة الأحلام'), ('🎂', 'Gift ideas: 3 shortlisted', 'أفكار هدايا: 3 في القائمة'),
@@ -1243,9 +1244,9 @@ def page_index():
     return h + f"""
 <section class="hero-xl home-intro"><div class="wrap hero-grid">
   <div>
-    {T(*HOME['eyebrow'][:2], 'span', 'eyebrow')}
-    <h1>{T(opening + '.', opening_ar + '.')} <span class="serif accent">{T(closing, closing_ar)}</span></h1>
-    {T(*HOME['lead'][:2], 'p', 'lead')}
+    {N(TAGLINE, 'span', 'eyebrow home-tagline', 'dir="auto"')}
+    <h1>{T(*HOME['hook-verb'][:2])} {T(*HOME['hook-space'][:2], 'span', 'serif accent')}</h1>
+    <div class="lead">{T(*HOME['lead'][:2], 'p')}{T(*HOME['invitation'][:2], 'p', 'home-invite')}</div>
     <div class="cta-row">
       <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app')}</a>
       <a class="btn btn-ghost" href="features.html" data-track="hero_features">{N('Explore features')}</a>

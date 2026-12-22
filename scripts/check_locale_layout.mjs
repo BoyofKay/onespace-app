@@ -88,6 +88,26 @@ for(const route of paths){
   finally{await page.close();}
  }
 }
+// The Arabic FAQ links directly to the store section. Simulate the height
+// change caused by a late font swap, even when CI has no external fonts.
+const faq=await browser.newPage({viewport:{width:1280,height:680}});
+try{
+  await faq.addInitScript(()=>{
+    window.addEventListener('load',()=>{
+      const intro=document.querySelector('.home-what');
+      if(intro)intro.style.marginBottom='-56px';
+    },{once:true});
+  });
+  await faq.goto('http://127.0.0.1:8765/ar/faq/',{waitUntil:'domcontentloaded'});
+  await faq.locator('.menu > a[href$="#get-the-app"]').first().click({timeout:5000});
+  await faq.waitForURL('**/ar/#get-the-app',{waitUntil:'load',timeout:10000});
+  await faq.evaluate(()=>document.fonts.ready);
+  await faq.waitForTimeout(1400);
+  const gap=await faq.evaluate(()=>document.querySelector('#get-the-app .eyebrow').getBoundingClientRect().top-
+    document.querySelector('.top').getBoundingClientRect().bottom);
+  if(gap<0||gap>42)failures.push('Arabic FAQ jump missed the store heading by '+gap+'px');
+}catch(e){failures.push('Arabic FAQ jump: '+e.message.slice(0,250));}
+finally{await faq.close();}
 await browser.close();
 if(failures.length){console.error('VISUAL/INTERACTION QA FAILED\n'+failures.join('\n'));process.exit(1);}
 console.log('PASS: translated navigation, page widths, store jumps and JS on '+paths.length*widths.length+' locale/viewport combinations.');

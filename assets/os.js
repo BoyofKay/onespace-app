@@ -293,18 +293,23 @@
   // Follow the store section only while that jump is still the user's intent.
   var stores = $('#get-the-app');
   function followStoreJump() {
-    if (location.hash !== '#get-the-app' || document.fonts.status !== 'loading') return;
+    if (location.hash !== '#get-the-app') return;
     var destination = stores.getBoundingClientRect().top + window.scrollY;
     var inputs = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
     var cancelled = false;
     function cancel() { cancelled = true; }
     inputs.forEach(function (key) { window.addEventListener(key, cancel, {passive:true}); });
-    document.fonts.ready.then(function () {
+    function realign() {
       inputs.forEach(function (key) { window.removeEventListener(key, cancel); });
       if (cancelled || location.hash !== '#get-the-app') return;
       var current = stores.getBoundingClientRect().top + window.scrollY;
       if (Math.abs(current - destination) > 1) stores.scrollIntoView({block:'start'});
-    });
+    }
+    // On a cross-page visit, the browser can start fetching fonts after our
+    // deferred script runs. Read the ready promise after the initial layout.
+    function afterLoad() { document.fonts.ready.then(realign); }
+    if (document.readyState === 'complete') afterLoad();
+    else window.addEventListener('load', afterLoad, {once:true});
   }
   if (stores && document.fonts) {
     followStoreJump();
