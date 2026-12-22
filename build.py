@@ -181,6 +181,9 @@ def head(page, title, title_ar, desc, desc_ar=''):
              ('guides.html','Explore the guides','استكشف الأدلة')),
         link('index.html#get-the-app','Get the app','حمّل التطبيق')
     ]
+    home = page == 'index.html'
+    if home:
+        menu.insert(0, f'<a class="ob-home" href="#home" aria-current="page">{T(*HOME["home"][:2])}</a>')
     dk = K(desc, desc_ar or desc)
     verify = (f'\n<meta name="google-site-verification" content="{GOOGLE_VERIFY}">' if GOOGLE_VERIFY else '') + \
              (f'\n<meta name="msvalidate.01" content="{BING_VERIFY}">' if BING_VERIFY else '')
@@ -223,7 +226,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <link rel="stylesheet" href="assets/os.css">{analytics}
 <script type="application/ld+json">{site_ld}</script>
 </head>
-<body data-paper-home="{qa.paper_for(page)}">
+<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ''}>
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
@@ -297,6 +300,8 @@ def store_badge(url, event, asset, label, width, height):
 def store_section():
     return f'''<section id="get-the-app" class="store-arrival" aria-labelledby="get-app-title">
   <div class="wrap">
+    {orbit_pose('wave')}
+    <div class="arrival-copy">
     <div class="sec-head center">
       {N('YOUR SPACE, NOW ON YOUR PHONE', 'span', 'eyebrow')}
       <h2 id="get-app-title">{T('Find OneSpace on', 'ستجد OneSpace على')} <span class="serif accent">{T('your favorite phone.', 'هاتفك المفضّل.')}</span></h2>
@@ -313,6 +318,7 @@ def store_section():
       </article>
     </div>
     <p class="store-arrival-note">{N('Choose your store to check availability for your device and region.', 'span')}</p>
+    </div>
   </div>
 </section>'''
 
@@ -692,14 +698,20 @@ def solo_section():
 </div></section>"""
 
 
+def home_device(key, cls=''):
+    """Keep the current English app captures separate from the older demo robot frames."""
+    alt, alt_ar = HOME[key + '-alt'][:2]
+    return (f'<div class="device home-device {cls}"><div class="home-display">'
+            f'<img src="assets/app/en/home/{key}.webp" alt="{escape(alt)}" '
+            f'data-i18n-attr="alt:{K(alt, alt_ar)}" width="709" height="1536" '
+            'loading="lazy" decoding="async"></div></div>')
+
+
 def hero_devices():
-    if not has_shot('today'):
-        return phone(scr_today(True), 'clean', label='OneSpace Today screen for a couple living apart',
-                     label_ar='شاشة اليوم في OneSpace لزوجين متباعدين', themable=False)
     return ('<div class="fan">'
-            + device('counters', 'Counters', 'العدّادات', 'd2')
-            + device('places_map', 'Our places on a map', 'أماكننا على الخريطة', 'd3')
-            + device('calendar', 'Calendar', 'التقويم', 'd1 lg')
+            + home_device('scrapbook', 'd2')
+            + home_device('connect', 'd3')
+            + home_device('library', 'd1 lg')
             + '</div>')
 
 
@@ -1125,6 +1137,12 @@ def page_compare():
 """ + story_case_cards(['sofa-that-both-of-us-chose', 'course-together-across-time-zones']) + value_grid() + cta_band() + foot()
 
 
+def orbit_pose(name):
+    """Each supporting character is decorative. The text and links stand on their own."""
+    return (f'<img class="orbit-pose" src="assets/orbit/{name}.webp" width="512" height="512"'
+            ' loading="lazy" decoding="async" alt="">')
+
+
 def home_story():
     """Homepage only. The in-depth comparison and audience pages have their own copy."""
     def say(key, *args):
@@ -1135,10 +1153,16 @@ def home_story():
                 '<span aria-hidden="true">→</span></a>')
 
     def example(key, icon, href):
-        return (f'<article>{qa.art(icon, 72)}<h3><a href="{href}">{say(key)}</a></h3>'
-                f'{say(key + "-copy", "p")}</article>')
+        return (f'<article><div class="home-symbol">{qa.art(icon, 88)}</div>'
+                f'<div><h3><a href="{href}">{say(key)}</a></h3>'
+                f'{say(key + "-copy", "p")}</div></article>')
 
-    def chapter(key, image, tools):
+    def portrait(name, icon):
+        return (f'<div class="home-portrait"><img alt="" src="assets/orbit/{name}.webp" '
+                f'width="756" height="498" loading="lazy" decoding="async">'
+                f'<div>{qa.art(icon, 76)}</div></div>')
+
+    def chapter(key, tools):
         items = ''.join(
             f'<li><a href="{href}">{qa.art(icon, 32)}{qa.text(T, label)}</a></li>'
             for label, icon, href in qa.TABS[key] if label in tools)
@@ -1151,18 +1175,23 @@ def home_story():
               <ul class="home-tools">{items}</ul>
               {link('features.html#' + key, 'more-' + key)}
             </div>
-            <div class="home-screen">{device(image, *HOME[key + '-alt'][:2])}</div>
+            <div class="home-screen">{home_device(key)}{orbit_pose(key)}</div>
           </div>
         </section>'''
 
-    art = ''.join(qa.art(name, 88) for name in ('plane','memories','letters','event','places','trips'))
+    languages = {'en': 'English', 'ar': 'العربية', 'es': 'Español', 'fr': 'Français', 'de': 'Deutsch'}
+    tracks = ''.join(
+        f'<track kind="subtitles" srclang="{code}" label="{label}" src="/assets/app/video/onespace-{code}.vtt">'
+        for code, label in languages.items())
     return f'''
-<section id="what-is-onespace" class="home-what"><div class="wrap">
+<section id="what-is-onespace" class="home-what" data-paper="today"><div class="wrap">
   <div>
     {say('what', 'h2', 'eyebrow')}
-    <p class="home-example">{say('shared-example')} {say('private-example', 'span', 'serif accent')}</p>
+    <p class="home-example">{say('shared-example')} {say('private-example', 'span', 'home-blue')}</p>
+    {say('definition', 'p')}{say('shared-space', 'p')}
+    <a class="home-link" href="features.html" data-track="hero_features">{N('Explore features')}<span aria-hidden="true">→</span></a>
   </div>
-  <div>{say('definition', 'p')}{say('shared-space', 'p')}</div>
+  {hero_devices()}
 </div></section>
 <section id="different" class="home-difference"><div class="wrap">
   <div class="home-heading"><span id="the-difference"></span>
@@ -1176,31 +1205,34 @@ def home_story():
   </div>
   {link('compare.html', 'why-link')}
 </div></section>
-<section id="promo-video" class="home-promo">
-  <div class="home-poster" data-paper="today">
-    <div aria-hidden="true">{art}</div>
-    <img width="76" height="76" src="assets/mark.svg" loading="lazy" alt="">
-    {say('promo', 'h2')}
-    {say('soon', 'p')}
+<section id="promo-video" class="home-promo" aria-labelledby="promo-title">
+  <div class="film-intro">
+    {say('promo', 'h2', 'home-heading', 'id="promo-title"')}
+    <span class="film-runtime" dir="ltr">00:19</span>
   </div>
+  <video controls playsinline preload="none" width="1920" height="1080" aria-labelledby="promo-title"
+         poster="/assets/app/video/onespace-19.webp" src="/assets/app/video/onespace-19.mp4">
+    {tracks}
+    <a href="/assets/app/video/onespace-19.mp4" download>{say('promo-download')}</a>
+  </video>
 </section>
-{chapter('plan','trip',('calendar','tasks','activities','trips','occasions','reminders'))}
-{chapter('connect','letters',('letters','love','feelings','experiences','checkins','scrapbooks'))}
-{chapter('library','places',('memories','notes','places','contacts','counters','inbox'))}
+{chapter('plan',('calendar','tasks','activities','trips','occasions','reminders'))}
+{chapter('connect',('letters','love','feelings','experiences','checkins','scrapbooks'))}
+{chapter('library',('memories','notes','places','contacts','counters','inbox'))}
 <div class="wrap home-people">
   <section id="couples">
-    {qa.art('together', 76)}
+    {portrait('together', 'together')}
     {say('couples', 'span', 'eyebrow')}
     {say('couples-title','h2')}
     {say('couples-copy','p')}
-    <div>{link('living-together.html', 'together')}{link('long-distance.html', 'apart')}</div>
+    <div class="home-paths">{link('living-together.html', 'together')}{link('long-distance.html', 'apart')}</div>
   </section>
   <section id="solo">
-    {qa.art('notes', 76)}
+    {portrait('solo', 'notes')}
     {say('solo', 'span', 'eyebrow')}
     {say('solo-title','h2')}
     {say('solo-copy','p')}
-    <div>{link('on-my-own.html', 'solo-link')}</div>
+    <div class="home-paths">{link('on-my-own.html', 'solo-link')}</div>
   </section>
 </div>
 <section class="home-collection" id="one-list"><div class="wrap">
@@ -1220,6 +1252,8 @@ def page_index():
     h = head('index.html', title, title_ar, description, description_ar)
     # Keep existing pricing campaigns usable after the homepage notice was removed.
     extra = """<link rel="stylesheet" href="assets/home.css">
+<link rel="stylesheet" href="assets/orbit.css">
+<script src="assets/orbit.js" defer></script>
 <script>
 (function () {
   function legacyPlans() {
@@ -1230,34 +1264,49 @@ def page_index():
 })();
 </script>"""
     h = h.replace('<link rel="stylesheet" href="assets/os.css">', '<link rel="stylesheet" href="assets/os.css">\n' + extra)
-    marquee_items = [('🛒', 'Groceries for Friday · 4 left', 'مشتريات الجمعة · بقي 4'), ('💍', 'Anniversary in 12 days', 'الذكرى بعد 12 يومًا'), ('💌', 'A letter opens on Saturday', 'رسالة تُفتح يوم السبت'),
-                     ('🏔', 'Lina picked Banff', 'اختارت لينا بانف'), ('🤗', 'Omar sent a hug', 'أرسل عمر حضنًا'), ('✈️', 'YYZ → IST · packing 7/12', 'تورونتو ← إسطنبول · التجهيز 7/12'),
+    marquee_items = [('🛒', 'Groceries for Friday · 4 left', 'مشتريات الجمعة · بقي 4'), ('💍', 'Anniversary in 12 days', 'الذكرى بعد 12 يومًا'),
+                     ('🏔', 'Lina picked Banff', 'اختارت لينا بانف'), ('🤗', 'Omar sent a hug', 'أرسل عمر حضنًا'),
                      ('🧾', 'Internet bill due Thursday', 'فاتورة الإنترنت الخميس'), ('📍', 'Santorini added to the bucket list', 'أُضيفت سانتوريني إلى قائمة الأحلام'), ('🎂', 'Gift ideas: 3 shortlisted', 'أفكار هدايا: 3 في القائمة'),
                      ('😊', 'Lina felt great today', 'شعرت لينا اليوم بأنها رائعة'), ('🎬', 'Movie night · Friday 9 PM', 'سهرة فيلم · الجمعة 9 م'), ('☕', 'Our café · 12 visits', 'مقهانا · 12 زيارة')]
     chips = ''.join(f'<span class="chip">{i} {T(e, a)}</span>' for i, e, a in marquee_items)
     app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android, iOS',
               'applicationCategory': 'LifestyleApplication', 'description': description,
               'inLanguage': 'en', 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
-    toasts = [('🤍', 'Lina sent you a hug', 'أرسلت لك لينا حضنًا', 'just now', 'الآن'), ('💌', 'A letter is waiting for you', 'رسالة تنتظرك', 'opens Saturday', 'تُفتح السبت'),
-              ('✅', 'Lina ticked “Buy flowers”', 'أنهت لينا «شراء الورد»', '2 min ago', 'قبل دقيقتين'), ('🏔', 'You both picked Banff', 'اخترتما بانف كلاكما', 'decision saved', 'حُفظ القرار')]
-    toast_data = ''.join(f'<template data-toast><span class="e">{i}</span><div>{T(a, b, "b")}{T(c, d)}</div></template>' for i, a, b, c, d in toasts)
+    def label(key, tag='span', cls=''):
+        return T(*HOME[key][:2], tag, cls)
+
+    alt, alt_ar = HOME['orbit-alt'][:2]
     return h + f"""
-<section class="hero-xl home-intro"><div class="wrap hero-grid">
-  <div>
-    {N(TAGLINE, 'span', 'eyebrow home-tagline', 'dir="auto"')}
-    <h1>{T(*HOME['hook-verb'][:2])} {T(*HOME['hook-space'][:2], 'span', 'serif accent')}</h1>
-    <div class="lead">{T(*HOME['lead'][:2], 'p')}{T(*HOME['invitation'][:2], 'p', 'home-invite')}</div>
-    <div class="cta-row">
-      <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app')}</a>
-      <a class="btn btn-ghost" href="features.html" data-track="hero_features">{N('Explore features')}</a>
+<section class="home-intro ob-frame"><div class="ob-main">
+  <div class="ob-stage">
+    <div class="ob-copy">
+      {N(TAGLINE, 'span', 'home-tagline sr', 'dir="auto"')}
+      <h1>{label('hook-verb')}<br>{label('hook-space', 'span', 'ob-ending')}</h1>
+      <p>{label('lead')} {label('invitation', 'span', 'home-invite')}</p>
+      <div class="ob-links">
+        <a class="ob-download" href="#get-the-app" data-track="hero_get_app">
+          {N('Get the app')}
+          <span class="ob-stores" aria-hidden="true">
+            <svg aria-hidden="true" width="19" height="21" viewBox="0 0 24 26" fill="currentColor"><path d="M17.4.8c.1 1.5-.5 2.8-1.4 3.9-.9 1-2.2 1.9-3.8 1.7-.2-1.3.5-2.8 1.4-3.8C14.5 1.5 16 .8 17.4.8Zm4.3 17.3c-.5 1.6-1.1 2.6-2 3.9-1.2 1.7-2.4 3.1-4.2 3-1.5 0-2-1-3.9-1-1.8 0-2.6.9-4 .9-1.7.2-3.1-1.5-4.2-3.1C.2 17-.3 11.5 2.3 8.7c1.1-1.3 2.7-2.1 4.6-2.1 1.6 0 3.2 1.1 4.3 1.1 1 0 3.2-1.3 5.2-1.2 2.6.2 4 1.3 4.8 2.5a5.3 5.3 0 0 0-2.8 4.6c0 3.2 2.7 4.3 3.3 4.5Z"/></svg>
+            <svg width="22" height="21" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2.85 2.5a1.7 1.7 0 0 0-.33 1v17c0 .38.11.7.28.97l9.77-9.51L2.85 2.5ZM4 1.78c.31-.06.66.01 1.01.19l11.56 6.5-3.12 2.77L4 1.78Zm13.65 7.25 3.07 1.75c1.07.63 1.07 1.86 0 2.46l-3.08 1.71-3.24-2.97 3.25-2.95Zm-1.1 6.53L5 22.02c-.37.19-.71.25-1.07.18l9.52-9.44 3.1 2.8Z"/></svg>
+          </span>
+        </a>
+        <a class="ob-watch" href="#promo-video" data-track="hero_play_video">
+          <i aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.6 19.4 12 7 19.4Z"/></svg></i>
+          {label('watch-video')}
+        </a>
+      </div>
     </div>
-  </div>
-  <div class="stage">
-    {hero_devices()}
-    <div class="toast t1 live" data-toast-slot></div>{toast_data}
-    <div class="toast t2"><span class="e">✈️</span><div>{T('Istanbul in 6 days', 'إسطنبول بعد 6 أيام', 'b')}{T('Packing 7 of 12', 'التجهيز 7 من 12')}</div></div>
+    <picture class="ob-art">
+      <source media="(max-width: 620px)" srcset="/assets/orbit/orbit-small.webp">
+      <img class="ob-mascot" src="assets/orbit/orbit.webp" alt="{escape(alt)}" data-i18n-attr="alt:{K(alt,alt_ar)}"
+           width="1254" height="1254" fetchpriority="high" decoding="async">
+    </picture>
   </div>
 </div></section>
+<dialog id="ob-film" aria-labelledby="promo-title">
+  <button class="ob-dismiss" type="button" autofocus>{label('close', 'span', 'sr')}<span aria-hidden="true">×</span></button>
+</dialog>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{chips}{chips}</div></div>
 {home_story()}
 {store_section()}
@@ -2303,6 +2352,12 @@ def main():
     for i, lang in enumerate(LANGS):
         prefix = '' if lang == 'en' else lang + '/'
         home = '/' + prefix
+        # The film has English titles. Default to translated subtitles on other homepages.
+        if lang != 'en':
+            homepage = ROOT / prefix / 'index.html'
+            markup = homepage.read_text(encoding='utf-8')
+            track = f'srclang="{lang}"'
+            homepage.write_text(markup.replace(track, track + ' default', 1), encoding='utf-8')
         for slug, target, label in [('join', home + '#get-the-app', 'Get the app'),
                                     ('how-it-works', home + 'features/', 'Explore features')]:
             page = redirect(target, ROWS_BY_EN[label][i], lang=lang, keep_hash=False)
@@ -2314,11 +2369,11 @@ def main():
                 (ROOT / 'v4-tutorial.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
-    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
+    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
     for f in list(ROOT.glob('*.html')) + [p for lang in ('ar',)+NEW_LANGS for p in (ROOT/lang).rglob('*.html')] + list(p for p in ROOT.glob('*/index.html') if p.parent.name not in ('ar','es','fr','de')):
         t = f.read_text(encoding='utf-8')
         t = replace_ui_icons(t)
-        u = re.sub(r'assets/(os\.css|home\.css|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
+        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
         f.write_text(u, encoding='utf-8')
     # ChatGPT business profile verification belongs only on the canonical homepage.
     homepage = ROOT / 'index.html'
