@@ -842,7 +842,6 @@ html[lang="ar"] .serif, html[lang="ar"] .promise { font-family:var(--font-ar); f
 .access-notice h3{font-size:22px;line-height:1.35;margin:0 0 10px}
 .access-notice p{font-size:16px;line-height:1.65;color:var(--ink-2);max-width:84ch;margin:0 0 9px}
 .access-notice a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.store-arrival-note{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0;line-height:1.7;}
 @media(max-width:720px){.store-arrival{padding:80px 0 72px}.store-arrival-grid{gap:14px}.store-arrival-card{padding:16px}}
 
 /* Five-language selector; uses the same theme tokens as the public website. */

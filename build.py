@@ -317,7 +317,6 @@ def store_section():
         {store_badge(PLAY_URL, 'store_android_play', 'google-play-en.png', 'Get it on Google Play', 478, 142)}
       </article>
     </div>
-    <p class="store-arrival-note">{N('Choose your store to check availability for your device and region.', 'span')}</p>
     </div>
   </div>
 </section>'''
@@ -1187,7 +1186,7 @@ def home_story():
 <section id="what-is-onespace" class="home-what" data-paper="today"><div class="wrap">
   <div>
     {say('what', 'h2', 'eyebrow')}
-    <p class="home-example">{say('shared-example')} {say('private-example', 'span', 'home-blue')}</p>
+    <p class="home-example">{say('organized')} {say('connected', 'span', 'home-blue')}</p>
     {say('definition', 'p')}{say('shared-space', 'p')}
     <a class="home-link" href="features.html" data-track="hero_features">{N('Explore features')}<span aria-hidden="true">→</span></a>
   </div>
@@ -1195,13 +1194,15 @@ def home_story():
 </div></section>
 <section id="different" class="home-difference"><div class="wrap">
   <div class="home-heading"><span id="the-difference"></span>
-    {say('why', 'span', 'eyebrow')}
-    {say('journey', 'h2')}
+    {say('why', 'h2')}
   </div>
   <div class="home-examples">
-    {example('save', 'places', 'features.html#places')}
-    {example('decide', 'activities', 'decide-together.html')}
-    {example('keep', 'memories', 'memories.html')}
+    {example('smart-share', 'inbox', 'smart-sharing.html')}
+    {example('trip-planner', 'trips', 'trips.html')}
+    {example('occasion-budgets', 'budget', 'occasions.html')}
+    {example('activities-together', 'activities', 'decide-together.html')}
+    {example('two-voices', 'decision', 'decide-together.html#how')}
+    {example('playlist', 'jazz', 'watchlists.html')}
   </div>
   {link('compare.html', 'why-link')}
 </div></section>
@@ -1236,11 +1237,19 @@ def home_story():
   </section>
 </div>
 <section class="home-collection" id="one-list"><div class="wrap">
-  <div class="home-heading">{say('scattered','h2')}</div>
+  <div class="home-heading">
+    <h2>
+      {say('long-chats')}
+      {say('lost-details')}
+      {say('many-apps')}
+      <span class="home-blue" dir="ltr">OneSpace.</span>
+    </h2>
+    {say('one-app', 'p')}
+  </div>
   <div class="home-examples">
     {example('chat', 'message', 'decide-together.html')}
-    {example('watch', 'filmnight', 'watchlists.html')}
     {example('docs', 'documents', 'trips.html')}
+    {example('watch', 'filmnight', 'watchlists.html')}
   </div>
 </div></section>'''
 

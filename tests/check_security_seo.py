@@ -26,7 +26,7 @@ for lang in LANGS:
             }
             assert soup.h1.get_text(' ', strip=True) == hooks[lang], (lang, 'localized personal invitation')
             assert soup.select_one('.home-intro .home-invite').get_text(strip=True), (lang, 'partner invitation')
-            assert len(soup.select('#what-is-onespace .home-example span')) == 2, (lang, 'private and shared example')
+            assert len(soup.select('#what-is-onespace .home-example span')) == 2, (lang, 'organization and connection headline')
         title=soup.title
         assert title and title.get_text(strip=True), (lang,page,'title')
         canonical=soup.find('link',rel='canonical')

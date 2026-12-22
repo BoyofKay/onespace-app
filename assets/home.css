@@ -35,7 +35,8 @@
 .home-what .wrap,.home-feature .wrap,.home-collection .wrap{
   display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:7%;
 }
-.home-what .home-example span{display:block}
+.home-what .home-example span,.home-collection h2 span{display:block}
+.orbit-home main .home-what .home-example{font-size:clamp(31px,4.05vw,61px)}
 .home-what .fan {min-height:0;aspect-ratio:1;width:100%;max-width:560px;isolation:isolate}
 .home-what .fan::before{content:"";position:absolute;inset:3%;border-radius:50%;z-index:-1;
  background:#e9f0ff var(--sheet) 50%/cover;box-shadow:0 0 0 10px white,0 0 0 12px #e0ebff}
@@ -51,23 +52,26 @@
  background:var(--orbit-blue);color:white;min-height:52px}
 .home-what .home-link:hover,.home-feature .home-link:hover{background:#1046c7}
 
-/* Three stops on a weekend away, followed by the short film. */
+/* One row for personal planning and another for collaborating with a partner. */
 .home-difference {background:#edf3ff;position:relative;text-align:center;
  padding:var(--section-gap) 0 clamp(46px,5.5vw,85px);border-radius:var(--panel) var(--panel) 0 0}
 .home-heading {max-width:850px;margin:auto;position:relative}
 #the-difference{position:absolute;inset-block-start:0}
 .home-difference .home-examples{margin:clamp(32px,4vw,60px) auto 0;display:grid;
- grid-template-columns:repeat(3,minmax(0,1fr));gap:5%;position:relative}
+ grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(36px,4.4vw,68px) 5%;position:relative}
 .home-examples article{position:relative}
 .home-symbol{display:grid;place-items:center}
-.home-difference .home-symbol{width:clamp(86px,8.4vw,124px);aspect-ratio:1;margin:0 auto 24px;background:#fff;
+.home-difference .home-symbol{width:clamp(80px,7vw,100px);aspect-ratio:1;margin:0 auto 20px;background:#fff;
  border-radius:30%;transform:rotate(-7deg);box-shadow:0 12px 22px -8px #12368924}
 .home-difference .home-symbol .qa-art{width:72%;height:auto;transform:rotate(7deg)}
-.home-difference article:nth-child(2) .home-symbol{transform:rotate(6deg)}
-.home-difference article:nth-child(2) .qa-art{transform:rotate(-6deg)}
-.home-difference article:not(:last-child)::before{content:"";position:absolute;inset-inline-start:76%;top:14%;
+.home-difference article:nth-child(even) .home-symbol{transform:rotate(6deg)}
+.home-difference article:nth-child(even) .qa-art{transform:rotate(-6deg)}
+.home-difference article:not(:last-child)::before{content:"";position:absolute;inset-inline-start:76%;top:22px;
  width:65%;height:52px;border-top:3px dashed #95b2ee;border-radius:100% 100% 0 0;pointer-events:none}
-.home-difference article:nth-child(2)::before{transform:rotate(180deg)}
+@media(min-width:901px){
+ .home-difference article:nth-child(3n)::before{display:none}
+ .home-difference article:nth-child(even)::before{transform:rotate(180deg)}
+}
 .home-examples h3{font-size:clamp(21px,1.8vw,28px);line-height:1.18;margin:0;font-weight:750;letter-spacing:-.04em}
 .home-examples a,.home-tools a{color:var(--ink);text-decoration:none}
 .home-examples a::after{content:"";position:absolute;inset:0}
@@ -137,7 +141,13 @@
 .home-paths{display:flex;flex-wrap:wrap;gap:0 24px;margin-top:auto;padding-top:24px}
 .home-paths .home-link {margin-top:0;color:white}
 .home-collection {padding:var(--section-gap) 0}
-.home-collection .home-heading{align-self:center}
+.home-collection .home-heading{margin:0;min-width:0;container-type:inline-size}
+.orbit-home main .home-collection h2{font-size:clamp(26px,11.4cqi,64px);line-height:1.09}
+.home-collection h2 .home-blue{margin-top:.26em;font-size:1.12em}
+[dir=rtl] .home-collection h2 .home-blue{text-align:right;letter-spacing:-.055em}
+.orbit-home .home-collection .home-heading p{font-size:clamp(19px,4.5cqi,26px);font-weight:600;letter-spacing:-.025em;color:var(--ink-2);margin:12px 0 0;line-height:1.35}
+[dir=rtl] .orbit-home .home-collection .home-heading p{letter-spacing:normal}
+html:is(:lang(fr),:lang(de)) .orbit-home main .home-collection h2{font-size:clamp(23px,10.2cqi,57px)}
 .home-collection .home-examples article {display:grid;grid-template-columns:62px 1fr;gap:20px;align-items:start;
  padding:24px 0;border-block-end:1px solid #e1e7f3}
 .home-collection .home-examples article:first-child{border-block-start:1px solid #e1e7f3}
@@ -159,7 +169,6 @@
 .orbit-home .store-arrival-card{padding:0;border:0;background:none;flex:0 1 auto;margin:0}
 .orbit-home .store-arrival-card h3{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
 .orbit-home .store-badge img{height:clamp(42px,4vw,62px);width:auto}
-.orbit-home .store-arrival-note{color:#f0f5ff;margin-top:13px;text-align:start;font-size:13px}
 .store-arrival .orbit-pose{position:absolute;inset-inline-end:0;top:0;width:39%;height:auto;transform:rotate(-8deg)}
 [dir=rtl] .store-arrival .orbit-pose{transform:scaleX(-1) rotate(-8deg)}
 .orbit-home footer{background:var(--orbit-ink);padding:clamp(48px,5vw,80px) 0 45px}
