@@ -38,6 +38,30 @@ def _texts(block):
     return [value] if kind == 'p' else list(value)
 
 
+def app_payload():
+    """Read-only FAQ feed for the app. Ship only the bilingual app entries."""
+    def pair(text):
+        return {lang: text[lang] for lang in ('en', 'ar')}
+
+    out = []
+    for group in groups():
+        items = []
+        for item in group['items']:
+            if item.get('where', 'both') not in ('both', 'app'):
+                continue
+            blocks = []
+            for block in item['a']:
+                kind = block[0]
+                if kind not in ('p', 'steps', 'bullets'):
+                    raise ValueError(f'Unsupported FAQ block: {kind}')
+                texts = [pair(t) for t in _texts(block)]
+                blocks.append([kind, texts[0] if kind == 'p' else texts])
+            items.append({**item, 'q': pair(item['q']), 'a': blocks})
+        if items:
+            out.append({'id': group['id'], 'title': pair(group['title']), 'items': items})
+    return {'version': 1, 'groups': out}
+
+
 def register_translations(glossary):
     """Adds ES/FR/DE for every FAQ text to the build glossary (keyed by English)."""
     def add(t):

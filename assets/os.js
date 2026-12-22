@@ -473,6 +473,72 @@
     var empty = $('#faq-empty'); if (empty) empty.hidden = shown > 0;
   });
 
+  // Keep each bookmark paired with its heading. End sections can be too short
+  // to reach the top, so prefer the requested anchor when scrolling bottoms out.
+  (function sectionBookmarks() {
+    var nav = $('.with-toc .toc');
+    if (!nav) return;
+    var layout = nav.parentElement, header = $('.top');
+    var entries = $$('a[href^="#"]', nav).map(function (link) {
+      return { link: link, heading: document.getElementById(link.hash.slice(1)) };
+    }).filter(function (item) { return item.heading; });
+    var offset, previous, queued = false;
+    function measure() {
+      offset = header ? Math.ceil(header.getBoundingClientRect().height) + 20 : 96;
+      layout.style.setProperty('--bookmark-top', offset + 'px');
+      var first = $('.legal h2', layout);
+      if (first) layout.style.setProperty('--first-section',
+        (first.getBoundingClientRect().top - layout.getBoundingClientRect().top) + 'px');
+      schedule();
+    }
+    function highlight() {
+      queued = false;
+      var current = null;
+      var bottom = window.innerHeight + window.scrollY >= root.scrollHeight - 2;
+      entries.forEach(function (item) {
+        if (item.heading.hidden) return;
+        var y = item.heading.getBoundingClientRect().top;
+        if (!current || y <= offset + 2 || (bottom && y < window.innerHeight)) current = item;
+      });
+      if (bottom && location.hash) {
+        var target = entries.find(function (item) { return item.link.hash === location.hash; });
+        if (target && !target.heading.hidden && target.heading.getBoundingClientRect().top >= offset - 2) current = target;
+      }
+      if (current === previous) return;
+      if (previous) previous.link.removeAttribute('aria-current');
+      previous = current;
+      if (!current) return;
+      current.link.setAttribute('aria-current', 'location');
+      if (nav.scrollHeight > nav.clientHeight) {
+        var item = current.link.getBoundingClientRect(), box = nav.getBoundingClientRect();
+        if (item.top < box.top) nav.scrollTop += item.top - box.top;
+        else if (item.bottom > box.bottom) nav.scrollTop += item.bottom - box.bottom;
+      }
+    }
+    function schedule() {
+      if (!queued) { queued = true; requestAnimationFrame(highlight); }
+    }
+    function syncSearch() {
+      entries.forEach(function (item) { item.link.hidden = item.heading.hidden; });
+      nav.hidden = entries.every(function (item) { return item.link.hidden; });
+      schedule();
+    }
+    var input = $('#faq-search');
+    if (input) input.addEventListener('input', syncSearch);
+    window.addEventListener('scroll', schedule, {passive:true});
+    window.addEventListener('hashchange', schedule);
+    window.addEventListener('resize', measure);
+    window.addEventListener('load', measure);
+    layout.addEventListener('toggle', schedule, true);
+    if ('ResizeObserver' in window) {
+      var observer = new ResizeObserver(measure);
+      if (header) observer.observe(header);
+      var revision = $('.legal-revision', layout);
+      if (revision) observer.observe(revision);
+    }
+    measure();
+  })();
+
   // ---------- Copy buttons ----------
   $$('[data-copy]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -704,11 +770,11 @@
     } else clips.forEach(function (v) { v.controls = true; });
   }
 
-  // ---------- Mobile: a Join bar once you scroll, hidden near any join form ----------
+  // ---------- Keep the mobile shortcut clear of the store badges and footer ----------
   var bar = $('[data-sticky-cta]');
   var noBar = /^\/(?:ar\/|es\/|fr\/|de\/)?(?:join|confirm|unsubscribe)(?:\.html|\/)$/.test(location.pathname);
   if (bar && !noBar && 'IntersectionObserver' in window) {
-    var forms = $$('form[data-form="join"], #founding, footer');
+    var forms = $$('form[data-form="join"], #founding, #get-the-app, footer');
     if ($('#founding')) $('a', bar).setAttribute('href', '#founding');
     var scrolled = false;
     var upd = function () { bar.hidden = !(scrolled && !forms.some(function (x) { return x._in; })) || (menu && menu.classList.contains('open')); };

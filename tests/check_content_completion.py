@@ -8,7 +8,7 @@ sys.path.insert(0,str(ROOT/'content'))
 from guide_additions_1 import GUIDE_ADDITIONS_1
 from guide_additions_2 import GUIDE_ADDITIONS_2
 from faq_additions import FAQ_ADDITIONS
-from faq_master import web_groups as _faq_web_groups
+from faq_master import web_groups as _faq_web_groups, groups as _faq_groups
 from tutorial_additions import TUTORIAL_ADDITIONS
 from tutorial_journeys import JOURNEY_TUTORIAL_ADDITIONS
 assert sum(map(len,FAQ_ADDITIONS.values()))==18  # 12 + 6 closed-tester answers (26 Nov 2026)
@@ -22,6 +22,24 @@ def _expected_faq_total():
     return total
 EXPECTED_FAQ=_expected_faq_total()
 
+# The live app feed must match the offline FAQ in source order. Only bilingual
+# app entries belong here. A future format change needs a new versioned URL.
+def _bilingual(value):
+    if isinstance(value, list):
+        return [_bilingual(v) for v in value]
+    if isinstance(value, dict):
+        return {k:_bilingual(v) for k,v in value.items() if k not in ('es','fr','de')}
+    return value
+
+app_groups=[]
+for group in _faq_groups():
+    items=[item for item in group['items'] if item.get('where','both') in ('app','both')]
+    if items:
+        app_groups.append(_bilingual({**group, 'items':items}))
+feed=json.loads((ROOT/'assets/app-faq-v1.json').read_text(encoding='utf8'))
+assert feed=={'version':1,'groups':app_groups}
+
+
 assert sum(map(len,TUTORIAL_ADDITIONS.values()))==12
 assert len(JOURNEY_TUTORIAL_ADDITIONS['journey'])==2
 ALL_GUIDES=GUIDE_ADDITIONS_1+GUIDE_ADDITIONS_2
@@ -32,13 +50,34 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
     tutorials=BeautifulSoup((ROOT/prefix/'tutorials.html').read_text(encoding='utf8'),'html.parser')
     listing=BeautifulSoup((ROOT/prefix/'guides.html').read_text(encoding='utf8'),'html.parser')
     assert len(faq.select('details[data-faq]'))==EXPECTED_FAQ,(lang,'FAQ count')
-    # Check the published links, wording and legal notices together. Benefits
-    # and pricing are advance notice until the subscription rollout.
+    # Keep the published subscription policy, shared FAQ and download links aligned.
     home=BeautifulSoup((ROOT/prefix/'index.html').read_text(encoding='utf8'),'html.parser')
     terms=BeautifulSoup((ROOT/prefix/'terms/index.html').read_text(encoding='utf8'),'html.parser')
     privacy=BeautifulSoup((ROOT/prefix/'privacy/index.html').read_text(encoding='utf8'),'html.parser')
     deletion=BeautifulSoup((ROOT/prefix/'delete-account/index.html').read_text(encoding='utf8'),'html.parser')
     assert home.select_one('#plans a')['href']==f'/{prefix}faq/#subscriptions',lang
+    for event,asset,url in (
+            ('store_android_play',f'google-play-{lang}.png','https://play.google.com/store/apps/details?id=live.onespace.app'),
+            ('store_iphone_appstore',f'app-store-{lang}.svg','https://apps.apple.com/app/id6848156579')):
+        badge=home.select_one(f'#get-the-app a.store-badge[data-track="{event}"]')
+        assert badge and badge.get('href')==url,(lang,event)
+        assert badge.img.get('src')=='/assets/badges/'+asset,(lang,event)
+        assert badge.img.get('alt') and (ROOT/'assets/badges'/asset).is_file(),(lang,asset)
+    for doc in (faq,privacy,terms):
+        sections=doc.select('.with-toc h2[id]')
+        bookmarks=doc.select('nav.toc a')
+        assert sections and len(bookmarks)==len(sections),lang
+        for link,heading in zip(bookmarks,sections):
+            assert link['href']=='#'+heading['id'],(lang,link)
+            assert link.get_text(strip=True)==heading.get_text(strip=True),(lang,link)
+    if lang=='en':
+        text=' '.join(d.get_text(' ',strip=True).lower() for d in (home,faq,terms,privacy))
+        for phrase in ('planned us price','free to use today','we’ll announce','we will announce',
+                       'when subscriptions launch','plan to introduce subscriptions'):
+            assert phrase not in text,phrase
+        assert 'random installation id' in privacy.get_text(' ',strip=True).lower()
+        assert 'announcements are off by default' in faq.get_text(' ',strip=True).lower()
+
     assert faq.select_one('#subscriptions-price summary'),lang
     subscriptions=next(group for group in _faq_web_groups() if group['id']=='subscriptions')
     assert len(subscriptions['items'])==7
