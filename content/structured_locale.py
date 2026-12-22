@@ -12,7 +12,18 @@ def localize_structured(soup, locale, canonical):
         if not isinstance(data, dict):
             continue
         kind = data.get('@type')
-        if kind == 'FAQPage':
+        if '@graph' in data:
+            slogan = soup.select_one('header .brand-tagline')
+            for item in data['@graph']:
+                if item.get('@type') == 'Organization' and slogan:
+                    item['slogan'] = slogan.get_text(strip=True)
+            script.string = json.dumps(data, ensure_ascii=False)
+        elif kind == 'MobileApplication':
+            data['description'] = soup.find('meta', attrs={'name': 'description'})['content']
+            data['inLanguage'] = locale
+            data['url'] = canonical
+            script.string = json.dumps(data, ensure_ascii=False)
+        elif kind == 'FAQPage':
             cards = soup.select('details[data-faq]')
             questions = data.get('mainEntity')
             if not isinstance(questions, list) or len(cards) != len(questions):

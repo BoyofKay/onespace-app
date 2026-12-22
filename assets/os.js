@@ -604,7 +604,7 @@
   // ---------- Share with your partner ----------
   $$('[data-share]').forEach(function (a) {
     var url = location.origin + '/join/';
-    var text = tr('share.text', 'I want us to try OneSpace — a private app just for the two of us: plans, little gestures and memories in one place.') + ' ' + url;
+    var text = tr('share.text', 'All You Need. OneSpace. Organize your life on your own or with a partner.') + ' ' + url;
     var kind = a.getAttribute('data-share');
     if (kind === 'whatsapp') a.href = 'https://wa.me/?text=' + encodeURIComponent(text);
     if (kind === 'email') a.href = 'mailto:?subject=' + encodeURIComponent('OneSpace') + '&body=' + encodeURIComponent(text);
@@ -663,6 +663,37 @@
   // ---------- Clips: play only while on screen ----------
   var clips = $$('video[data-autoplay]');
   if (clips.length) {
+    // Main-screen frame ranges (inclusive, 30 fps) in the existing demo clips.
+    // Leave secondary page titles and controls alone. Refresh when replacing the clips.
+    var brandFrames = {
+      en_counters: [[0, 23], [346, 436]], ar_counters: [[0, 28], [368, 454]],
+      en_letters: [[0, 26], [269, 338]], ar_letters: [[0, 15], [221, 284]],
+      en_love: [[0, 19], [368, 421]], ar_love: [[0, 20], [309, 396]],
+      en_places: [[0, 15], [687, 775]], ar_places: [[0, 19], [703, 789]],
+      en_plan: [[0, 15], [287, 311], [524, 585]], ar_plan: [[0, 18], [293, 318], [534, 593]],
+      en_themes: [[0, 48], [686, 958]], ar_themes: [[0, 28], [568, 776]],
+      en_trip: [[0, 22], [397, 455]], ar_trip: [[0, 15], [398, 457]]
+    };
+    clips.forEach(function (video) {
+      var ranges = brandFrames[video.getAttribute('src').split('/').pop().replace('.mp4', '')];
+      if (!ranges) return; // The tour and quick-add clips keep the header throughout.
+      var label = video.nextElementSibling;
+      if (!label || !label.classList.contains('capture-tagline')) return;
+      function update(seconds) {
+        if (!video.hasAttribute('data-frame-shown')) video.setAttribute('data-frame-shown', '');
+        var frame = Math.round(seconds * 30);
+        var visible = ranges.some(function (range) { return range[0] <= frame && frame <= range[1]; });
+        if (label.hidden === visible) label.hidden = !visible;
+      }
+      if (video.requestVideoFrameCallback) {
+        video.requestVideoFrameCallback(function tick(now, info) {
+          update(info.mediaTime);
+          video.requestVideoFrameCallback(tick);
+        });
+      } else {
+        video.addEventListener('timeupdate', function () { update(video.currentTime); });
+      }
+    });
     if ('IntersectionObserver' in window && !reduce) {
       var vio = new IntersectionObserver(function (es) { es.forEach(function (e) {
         var v = e.target;

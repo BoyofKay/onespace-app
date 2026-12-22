@@ -4,8 +4,6 @@ product automation claims and preserves the original OneSpace identity.
 """
 CURATED = {
   "es": {
-    "The private home for the life": "Un espacio privado para",
-    "you share.": "todo lo que comparten.",
     "Love is easy.": "Amarse es fácil.",
     "Logistics aren’t.": "Organizar el día a día, no siempre.",
     "Ready when you two are.": "Empiecen cuando estén listos.",
@@ -60,8 +58,6 @@ CURATED = {
     "Four simple steps.": "Cuatro pasos sencillos."
   },
   "fr": {
-    "The private home for the life": "Un espace privé pour",
-    "you share.": "votre vie à deux.",
     "Love is easy.": "L’amour, c’est beau.",
     "Logistics aren’t.": "Tout organiser, c’est moins simple.",
     "Ready when you two are.": "Commencez quand vous le souhaitez, tous les deux.",
@@ -116,8 +112,6 @@ CURATED = {
     "Four simple steps.": "Quatre étapes simples."
   },
   "de": {
-    "The private home for the life": "Ein privater Ort für",
-    "you share.": "euer gemeinsames Leben.",
     "Love is easy.": "Liebe ist schön.",
     "Logistics aren’t.": "Den Alltag zu organisieren, ist nicht immer einfach.",
     "Ready when you two are.": "Legt los, wenn ihr beide bereit seid.",
@@ -175,7 +169,6 @@ CURATED = {
 
 # Founder onboarding and repeated footer text, editorial pass.
 CURATED["es"].update({
-  "Two of us. One Space. A private home for the life you share — near or far.": "Dos personas, un espacio. Todo lo que comparten, estén cerca o lejos.",
   "OneSpace is in an early test. The first 250 couples — 500 people — become Founder Members: free, first in line, and with a say in what we build.": "OneSpace está en fase de pruebas. Las primeras 250 parejas (500 personas) serán miembros fundadores: acceso anticipado gratuito y la oportunidad de aportar ideas para el futuro de la app.",
   "Join the Founding 500.": "Únete a los primeros 500 miembros fundadores.",
   "Nothing after a few minutes? Check spam or Promotions, then try again.": "¿No llegó el correo? Revisa las carpetas de spam y Promociones antes de volver a intentarlo.",
@@ -183,7 +176,6 @@ CURATED["es"].update({
   ". Confirm your email and your couple gets its Founder number — then you can invite your partner.": ". Confirma tu dirección y recibirán un número de miembro fundador compartido. Después podrás invitar a tu pareja."
 })
 CURATED["fr"].update({
-  "Two of us. One Space. A private home for the life you share — near or far.": "Deux personnes, un espace. Tout ce que vous partagez, de près comme de loin.",
   "OneSpace is in an early test. The first 250 couples — 500 people — become Founder Members: free, first in line, and with a say in what we build.": "OneSpace est en phase de test. Les 250 premiers couples (500 personnes) deviendront membres fondateurs : accès anticipé gratuit et possibilité de contribuer aux prochaines fonctionnalités.",
   "Join the Founding 500.": "Rejoignez les 500 premiers membres fondateurs.",
   "Nothing after a few minutes? Check spam or Promotions, then try again.": "Vous n’avez pas reçu l’e-mail ? Vérifiez les courriers indésirables et l’onglet Promotions avant de réessayer.",
@@ -191,7 +183,6 @@ CURATED["fr"].update({
   ". Confirm your email and your couple gets its Founder number — then you can invite your partner.": ". Confirmez votre adresse pour obtenir votre numéro fondateur commun. Vous pourrez ensuite inviter votre partenaire."
 })
 CURATED["de"].update({
-  "Two of us. One Space. A private home for the life you share — near or far.": "Zwei Menschen, ein gemeinsamer Ort. Für euer Leben – egal, wie weit ihr voneinander entfernt seid.",
   "OneSpace is in an early test. The first 250 couples — 500 people — become Founder Members: free, first in line, and with a say in what we build.": "OneSpace befindet sich in der Testphase. Die ersten 250 Paare (500 Personen) werden Gründungsmitglieder: mit kostenlosem Frühzugang und der Möglichkeit, neue Funktionen mitzugestalten.",
   "Join the Founding 500.": "Gehört zu den ersten 500 Gründungsmitgliedern.",
   "Nothing after a few minutes? Check spam or Promotions, then try again.": "Keine E-Mail angekommen? Schaut in euren Spam- oder Werbeordner und versucht es dann erneut.",
@@ -264,8 +255,6 @@ CURATED["es"].update({
   "Open Me and pick English or العربية — each of you chooses separately.": "En «Yo», selecciona English o العربية. Cada persona puede elegir el idioma de su app.",
   "Open Me → Your data and account.": "Entra en «Yo» → «Tus datos y cuenta».",
   "Open A little love from Our space or Connect.": "Abre «Un poquito de cariño» desde «Nuestro espacio» o «Conectar».",
-  "Two of us, One Space": "Dos personas, un espacio",
-  "Two of us. One Space.": "Dos personas. Un espacio.",
   "Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.": "Su relación no es contenido para redes. Lo que comparten en OneSpace queda entre ustedes: sin muro público, seguidores ni anuncios, y sin vender sus datos.",
   "“Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.”": "«Su relación no es contenido para redes. Lo que comparten en OneSpace es privado: sin muro público, seguidores ni anuncios. Sus datos nunca se venden».",
   "No app store listing is live yet. These buttons lead to the existing Founder waitlist, not a download.": "La app todavía no se puede descargar desde las tiendas. Estos botones te llevan al registro de miembros fundadores.",
@@ -312,8 +301,6 @@ CURATED["fr"].update({
   "Open Me and pick English or العربية — each of you chooses separately.": "Dans « Moi », choisissez English ou العربية. Chaque partenaire règle la langue de son application.",
   "Open Me → Your data and account.": "Ouvrez « Moi » → « Vos données et votre compte ».",
   "Open A little love from Our space or Connect.": "Ouvrez « Une petite attention » depuis « Notre espace » ou « Échanger ».",
-  "Two of us, One Space": "Deux personnes, un espace",
-  "Two of us. One Space.": "Deux personnes. Un espace.",
   "Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.": "Votre relation n’est pas un contenu à publier. Ce que vous partagez dans OneSpace reste entre vous : ni fil public, ni abonnés, ni publicité, et aucune vente de données.",
   "“Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.”": "« Votre relation n’est pas un contenu à publier. Ce que vous partagez dans OneSpace reste entre vous : ni fil public, ni abonnés, ni publicité. Vos données ne sont jamais vendues. »",
   "No app store listing is live yet. These buttons lead to the existing Founder waitlist, not a download.": "L’application n’est pas encore téléchargeable sur les stores. Ces boutons permettent de s’inscrire parmi les membres fondateurs.",
@@ -360,8 +347,6 @@ CURATED["de"].update({
   "Open Me and pick English or العربية — each of you chooses separately.": "Unter „Ich“ wählt ihr English oder العربية. Beide können die App-Sprache selbst festlegen.",
   "Open Me → Your data and account.": "Öffne „Ich“ → „Deine Daten und dein Konto“.",
   "Open A little love from Our space or Connect.": "Öffnet „Eine kleine Liebesgeste“ über „Unser Bereich“ oder „Verbinden“.",
-  "Two of us, One Space": "Zwei Menschen, ein Raum",
-  "Two of us. One Space.": "Zwei Menschen. Ein Raum.",
   "Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.": "Eure Beziehung ist kein Social-Media-Content. Was ihr in OneSpace teilt, bleibt zwischen euch: kein öffentlicher Feed, keine Follower, keine Werbung und kein Verkauf eurer Daten.",
   "“Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.”": "„Eure Beziehung ist kein Social-Media-Content. Was ihr in OneSpace teilt, bleibt privat: kein öffentlicher Feed, keine Follower, keine Werbung. Eure Daten werden niemals verkauft.“",
   "No app store listing is live yet. These buttons lead to the existing Founder waitlist, not a download.": "OneSpace ist noch nicht öffentlich in den App-Stores verfügbar. Über diese Buttons meldet ihr euch für den Frühzugang an.",

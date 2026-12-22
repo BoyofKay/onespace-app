@@ -25,21 +25,21 @@ FORM_MESSAGES = {
 SITE_MESSAGES = {
   "es": {
     "kit.copied": "Copiado",
-    "share.text": "Me gustaría que probáramos OneSpace: un espacio privado para nuestros planes, gestos de cariño y recuerdos.",
+    "share.text": "All You Need. OneSpace. Organiza tu día, toma decisiones y guarda recuerdos por tu cuenta o en pareja.",
     "founders.invite-copied": "Enlace copiado",
     "password.show": "Mostrar contraseña",
     "password.hide": "Ocultar contraseña"
   },
   "fr": {
     "kit.copied": "Copié",
-    "share.text": "J’aimerais qu’on essaie OneSpace : un espace privé pour nos projets, nos petites attentions et nos souvenirs.",
+    "share.text": "All You Need. OneSpace. Organisez vos journées, vos décisions et vos souvenirs, seul ou à deux.",
     "founders.invite-copied": "Lien copié",
     "password.show": "Afficher le mot de passe",
     "password.hide": "Masquer le mot de passe"
   },
   "de": {
     "kit.copied": "Kopiert",
-    "share.text": "Ich würde gern OneSpace mit dir ausprobieren: einen privaten Ort für unsere Pläne, kleinen Liebesgesten und Erinnerungen.",
+    "share.text": "All You Need. OneSpace. Plane, entscheide und bewahre Erinnerungen auf, allein oder zu zweit.",
     "founders.invite-copied": "Link kopiert",
     "password.show": "Passwort anzeigen",
     "password.hide": "Passwort verbergen"
@@ -165,6 +165,8 @@ for _locale_index, _locale in enumerate(('es','fr','de'), 2):
 _NOV22 = nov22_editorial(solo_guide_rows())
 for _locale in NEW_LANGS:
     GLOSSARY[_locale].update(_NOV22[_locale])
+    GLOSSARY[_locale]["All You Need."] = "All You Need."
+    GLOSSARY[_locale]["OneSpace."] = "OneSpace."
 
 def eligible(raw):
     s = str(raw).strip()
@@ -177,7 +179,7 @@ def content_nodes(soup):
     for node in list(soup.find_all(string=True)):
         if isinstance(node, (Doctype, Comment, ProcessingInstruction, CData)):
             continue  # Never translate the HTML doctype into visible text (e.g. 'HTML').
-        if any(p.name in INERT for p in node.parents):
+        if any(p.name in INERT and not (p.name == 'pre' and p.get('id', '').startswith('c-')) for p in node.parents):
             continue
         # The product wordmark is deliberately in English in every locale.
         if any('brand-name' in p.get('class', []) for p in node.parents):
