@@ -101,6 +101,7 @@ from tutorial_journeys import JOURNEY_TUTORIAL_ADDITIONS, JOURNEY_LABEL
 from guide_additions_1 import GUIDE_ADDITIONS_1
 from guide_additions_2 import GUIDE_ADDITIONS_2
 from structured_locale import localize_structured
+from why_story import WHY
 for _locale in NEW_LANGS:
     GLOSSARY[_locale].update(CURATED[_locale])
     GLOSSARY[_locale].update(MENU_EDITORIAL[_locale])
@@ -187,7 +188,7 @@ def content_nodes(soup):
         # Social icons and named social networks are visual identity marks.
         if any('footer-social-item' in p.get('class', []) for p in node.parents):
             continue
-        if eligible(node):
+        if eligible(node) or node.parent.get('data-i18n', '').startswith('why.'):
             yield node
 
 def catalog_for_pages(pages, root):
@@ -254,7 +255,14 @@ def localize_html(src, name, locale, translated):
         if privacy_no_collect is None:
             raise RuntimeError('Privacy policy noncollection clause missing')
     missing=set()
+    # Translate the interactive page independently, including its short, repeated
+    # labels. Keep the standard glossary for the shared header, footer and badges.
+    why_meta = {}
+    index = LANGS.index(locale)
+    if name == 'compare.html':
+        why_meta = {WHY[k][0]: WHY[k][index] for k in ('title', 'description')}
     def tr(s):
+        if s in why_meta: return why_meta[s]
         if not eligible(s): return s
         result=GLOSSARY.get(locale,{}).get(s) or translated.get(s)
         if result is None or not isinstance(result,str) or not result.strip():
@@ -264,7 +272,8 @@ def localize_html(src, name, locale, translated):
     for node in content_nodes(soup):
         text=str(node)
         stripped=text.strip()
-        result=tr(stripped)
+        token = node.parent.get('data-i18n', '')
+        result = WHY[token[4:]][index] if token.startswith('why.') else tr(stripped)
         if result != stripped:
             start=len(text)-len(text.lstrip())
             end=len(text)-len(text.rstrip())
@@ -273,7 +282,11 @@ def localize_html(src, name, locale, translated):
         if el.name not in INERT:
             for key in ATTRS:
                 if el.has_attr(key) and eligible(el[key]):
-                    el[key]=tr(el[key])
+                    token = el.get('data-i18n-attr', '')
+                    if token.startswith(key + ':why.'):
+                        el[key] = WHY[token.split(':why.', 1)[1]][index]
+                    else:
+                        el[key]=tr(el[key])
     for m in soup.find_all('meta'):
         if m.get('name')=='description':
             m['content']=tr(m.get('content',''))

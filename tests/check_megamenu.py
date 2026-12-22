@@ -55,6 +55,21 @@ for locale in ('en','ar','es','fr','de'):
     assert len(marks)==1 and marks[0].get('src','').split('?')[0].endswith('assets/mark.svg'), locale
     comparison=BeautifulSoup((ROOT/prefix/'compare/index.html').read_text(encoding='utf8'),'html.parser')
     assert len(comparison.select('#the-difference .difference-row'))==4, (locale,'Why OneSpace comparison')
+    assert len(comparison.select('main h1')) == 1, locale
+    for target in ('why', 'the-difference', 'compare-tools-title', 'movie', 'get-the-app'):
+        assert len(comparison.select('main #' + target)) == 1, (locale, target)
+    modes = comparison.select('button[data-mode]')
+    assert [button['aria-controls'] for button in modes] == ['own', 'together', 'apart'], locale
+    for button in modes:
+        panel = comparison.find(id=button['aria-controls'])
+        assert panel.has_attr('hidden') == (button['aria-pressed'] == 'false'), locale
+    assert len(comparison.select('#own button[data-desk]')) == 3, locale
+    assert comparison.select_one('#together button#reserve'), locale
+    assert comparison.select_one('#apart button#time'), locale
+    assert len(comparison.select('#movie .choices button')) == 3, locale
+    assert comparison.select_one('#view-sharing')['href'] == comparison.select_one('dialog#sharing img')['src'], locale
+    assert len(comparison.select('#get-the-app a.store-badge img')) == 2, locale
+    assert comparison.select_one('script[src^="/assets/why.js?v="][defer]'), locale
     assert soup.select_one('main #different h2'),(locale,'homepage differentiators')
     highlights = soup.select('main #different .home-examples article')
     destinations = ['smart-sharing/', 'trips/', 'occasions/', 'decide-together/', 'decide-together/#how', 'watchlists/']
