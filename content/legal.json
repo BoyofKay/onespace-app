@@ -32,9 +32,9 @@
   ],
   [
    "How long we keep it",
-   "<p>We keep your data while your account exists. When you delete your account, nothing is deleted for 7 days and you can cancel at any time in that period. After that, your account, your Only me items, files, devices and settings are permanently deleted, together with everything shared with your current partner; your partner keeps their own Only me items. If either of you leaves the shared space, removes the other or deletes it, everything shared in it is permanently deleted for both of you and cannot be restored; each person keeps their own Only me items. Error reports are deleted after 60 days. Usage statistics are deleted after 180 days, or with your account.</p><p>Removed items: when you remove something, you can restore it for 30 days; a shared item can be restored by either of you. After 30 days it is deleted for good, with its photos, files and change history. Older versions of an item are kept for one year, and the latest 5 versions of every item are always kept. A short note that an item was changed or removed (never its content) stays in the change log for up to one year. Our encrypted backups can still hold a deleted item for up to 14 days; after that it is gone.</p>",
+   "<p>We keep your data while your account exists. When you delete your account, nothing is deleted for 7 days and you can cancel at any time in that period. After that, your account, your Only me items, files, devices and settings are permanently deleted, together with everything shared with your current partner; your partner keeps their own Only me items. If either of you leaves the shared space, removes the other or deletes it, everything shared in it is permanently deleted for both of you and cannot be restored; each person keeps their own Only me items. Error reports are deleted after 60 days. Usage statistics are deleted after 180 days, or with your account.</p><p>Removed items: when you remove something, you can restore it for 30 days; a shared item can be restored by either of you. After 30 days it is deleted for good, with its photos, files and change history. Older versions of an item are kept for one year, and the latest 5 versions of every item are always kept. A short note that an item was changed or removed (never its content) stays in the change log for up to one year. Our hosting provider’s daily database backups can still hold a deleted item for up to 7 days. They do not include uploaded files.</p>",
    "مدة الاحتفاظ",
-   "<p>نحتفظ ببياناتك ما دام حسابك موجودًا. عند حذف حسابك لا يُحذف شيء لمدة 7 أيام، ويمكنك الإلغاء في أي وقت خلالها. بعد ذلك يُحذف نهائيًا حسابك وعناصر «أنا فقط» وملفاتك وأجهزتك وإعداداتك، ومعها كل ما تشاركته مع شريكك الحالي؛ ويحتفظ شريكك بعناصر «أنا فقط» الخاصة به. وإذا غادر أحدكما المساحة المشتركة أو أزال الآخر أو حذفها، يُحذف كل ما فيها نهائيًا لكليكما ولا يمكن استعادته؛ ويحتفظ كل شخص بعناصر «أنا فقط» الخاصة به. وتُحذف تقارير الأخطاء بعد 60 يومًا. وتُحذف إحصاءات الاستخدام بعد 180 يومًا أو مع حسابك.</p><p>العناصر المحذوفة: عندما تحذف شيئًا يمكنك استعادته خلال 30 يومًا، ويمكن لأيٍّ منكما استعادة العنصر المشترك. بعد 30 يومًا يُحذف نهائيًا مع صوره وملفاته وسجل تغييراته. تُحفظ النسخ الأقدم من العنصر لمدة سنة، وتُحفظ دائمًا آخر 5 نسخ من كل عنصر. وتبقى في سجل التغييرات ملاحظة قصيرة بأن العنصر عُدّل أو حُذف (دون محتواه) لمدة تصل إلى سنة. وقد تبقى نسخة من العنصر المحذوف في نسخنا الاحتياطية المشفّرة لمدة تصل إلى 14 يومًا، ثم تختفي.</p>"
+   "<p>نحتفظ ببياناتك ما دام حسابك موجودًا. عند حذف حسابك لا يُحذف شيء لمدة 7 أيام، ويمكنك الإلغاء في أي وقت خلالها. بعد ذلك يُحذف نهائيًا حسابك وعناصر «أنا فقط» وملفاتك وأجهزتك وإعداداتك، ومعها كل ما تشاركته مع شريكك الحالي؛ ويحتفظ شريكك بعناصر «أنا فقط» الخاصة به. وإذا غادر أحدكما المساحة المشتركة أو أزال الآخر أو حذفها، يُحذف كل ما فيها نهائيًا لكليكما ولا يمكن استعادته؛ ويحتفظ كل شخص بعناصر «أنا فقط» الخاصة به. وتُحذف تقارير الأخطاء بعد 60 يومًا. وتُحذف إحصاءات الاستخدام بعد 180 يومًا أو مع حسابك.</p><p>العناصر المحذوفة: عندما تحذف شيئًا يمكنك استعادته خلال 30 يومًا، ويمكن لأيٍّ منكما استعادة العنصر المشترك. بعد 30 يومًا يُحذف نهائيًا مع صوره وملفاته وسجل تغييراته. تُحفظ النسخ الأقدم من العنصر لمدة سنة، وتُحفظ دائمًا آخر 5 نسخ من كل عنصر. وتبقى في سجل التغييرات ملاحظة قصيرة بأن العنصر عُدّل أو حُذف (دون محتواه) لمدة تصل إلى سنة. وقد تبقى نسخة من العنصر المحذوف في النسخ الاحتياطية اليومية لقاعدة البيانات لدى مزوّد الاستضافة لمدة تصل إلى 7 أيام. لا تشمل هذه النسخ الملفات المرفوعة.</p>"
   ],
   [
    "Your rights and choices",
@@ -59,6 +59,12 @@
    "<p>If we change this policy in a way that matters, we will tell you in the app before it applies.</p>",
    "التغييرات",
    "<p>إذا غيّرنا هذه السياسة تغييرًا مهمًا فسنخبرك في التطبيق قبل تطبيقه.</p>"
+  ],
+  [
+   "Free access and subscription data",
+   "<p>When subscriptions launch, we use your account ID, sign-up date, verified Founder status, access dates and any linked partnership to determine who can create new items. A linked partner may see that you cover their access and when it ends. This does not reveal your private items or payment details.</p><p>If you subscribe, Google Play or the App Store handles payment. We exchange purchase identifiers and subscription status with the store to verify and restore access, track renewals and resolve billing issues. We keep access records with your account. We never receive your full card number. The store keeps its own transaction records under its privacy policy.</p>",
+   "بيانات الاستخدام المجاني والاشتراك",
+   "<p>عند إطلاق الاشتراكات، نستخدم معرّف حسابك وتاريخ إنشائه وحالة عضويتك التأسيسية المؤكدة وتواريخ السماح بالاستخدام وارتباطك بشريك لتحديد من يحق له إنشاء عناصر جديدة. قد يعرف شريكك المرتبط بحسابك أنك توفر له الاشتراك ومتى تنتهي استفادته منه، دون الاطلاع على عناصرك الخاصة أو بيانات الدفع.</p><p>إذا اشتركت، يتولى Google Play أو App Store معالجة الدفع. نتبادل مع المتجر معرّفات الشراء وحالة الاشتراك للتحقق من حق الاستخدام واستعادته ومتابعة التجديد وحل مشكلات الفوترة. نحتفظ بسجلات الاشتراك مع حسابك. لا نتلقى رقم بطاقتك الكامل. يحتفظ المتجر بسجلات المعاملات وفق سياسة الخصوصية الخاصة به.</p>"
   ]
  ],
  "privacy_intro": [
@@ -91,16 +97,16 @@
    "<p>لا تستخدم OneSpace للمضايقة أو التهديد أو التجسس على أحد، أو لحفظ مواد غير قانونية، أو لاختراق حسابات أخرى أو الخدمة. قد نوقف الحسابات المخالفة.</p>"
   ],
   [
-   "Test version",
-   "<p>OneSpace is in an early test with a small group of people. Features may change and something may break. Please keep your own copy of anything important and tell us about problems.</p>",
-   "نسخة تجريبية",
-   "<p>OneSpace في تجربة مبكرة مع مجموعة صغيرة. قد تتغير الميزات وقد يتعطل شيء. احتفظ بنسخة من كل ما هو مهم، وأخبرنا بأي مشكلة.</p>"
+   "Changes to the service",
+   "<p>We keep improving OneSpace, so features may change. Please keep your own copy of anything important and tell us about problems.</p>",
+   "التغييرات على الخدمة",
+   "<p>نطوّر OneSpace باستمرار، لذا قد تتغير الميزات. احتفظ بنسخة من كل ما هو مهم، وأخبرنا بأي مشكلة.</p>"
   ],
   [
    "Ending",
-   "<p>You can download your data and delete your account at any time (Me → Your data and account). We may end the test or the service with notice by email.</p>",
+   "<p>You can download your data and delete your account at any time (Me → Your data and account). We may end the service with notice by email.</p>",
    "الإنهاء",
-   "<p>يمكنك تنزيل بياناتك وحذف حسابك في أي وقت («أنا» ← «بياناتك وحسابك»). قد ننهي التجربة أو الخدمة بإشعار عبر البريد.</p>"
+   "<p>يمكنك تنزيل بياناتك وحذف حسابك في أي وقت من «أنا» ← «بياناتك وحسابك». قد ننهي الخدمة بإشعار عبر البريد الإلكتروني.</p>"
   ],
   [
    "Liability",
@@ -113,6 +119,30 @@
    "<p>How we handle data is explained in the <a href=\"privacy.html\">privacy policy</a>.</p>",
    "الخصوصية",
    "<p>طريقة تعاملنا مع البيانات موضحة في <a href=\"privacy.html\">سياسة الخصوصية</a>.</p>"
+  ],
+  [
+   "Subscriptions and free access",
+   "<p>OneSpace is free to use today. We’ll announce the launch date before subscriptions begin. No existing account will be charged automatically.</p><p>At launch, the standard free period is 30 days. Verified Founder Members get one full year instead. The period starts on the day you create your account or the day subscriptions launch, whichever is later.</p><p>Future offers may differ. A new offer won’t shorten your current free period. Check Me → Subscription for your date. No card is required and the free period never turns into a paid plan automatically.</p>",
+   "الاشتراكات والاستخدام المجاني",
+   "<p>استخدام OneSpace مجاني حاليًا. سنعلن موعد بدء الاشتراكات مسبقًا. لن نفرض أي رسوم تلقائيًا على الحسابات الحالية.</p><p>المدة المجانية العادية عند الإطلاق 30 يومًا. ويحصل الأعضاء المؤسسون الذين تأكدت عضويتهم على عام كامل بدلًا منها. تبدأ المدة من تاريخ إنشاء حسابك أو تاريخ إطلاق الاشتراكات، أيهما يأتي لاحقًا.</p><p>قد تختلف العروض لاحقًا. بمجرد بدء مدتك المجانية يظل تاريخ انتهائها ثابتًا. تجده في «أنا» ← «الاشتراك». لا تحتاج إلى بطاقة دفع، ولا تتحول المدة المجانية تلقائيًا إلى اشتراك مدفوع.</p>"
+  ],
+  [
+   "Access with a partner",
+   "<p>One paid subscription or Founder year covers you and your linked partner. The standard free period is individual. Your private items stay private. If you unlink, the subscription or Founder year stays with its owner. Each account then uses its own remaining access.</p>",
+   "الاستفادة مع شريكك",
+   "<p>يشملك الاشتراك المدفوع أو عام العضوية التأسيسية أنت وشريكك المرتبط بحسابك. المدة المجانية العادية فردية. تظل عناصرك الخاصة لك وحدك. إذا ألغيتما الربط، يبقى الاشتراك أو العام المجاني لصاحبه، ويعود كل حساب إلى مدته المتبقية.</p>"
+  ],
+  [
+   "Price, renewal and cancellation",
+   "<p>The planned US price is $3.99 per month or $29.99 per year. The annual plan is paid in full once a year. Google Play or the App Store shows the price in your region, applicable taxes and renewal terms before you confirm. The store’s offer applies.</p><p>Only a purchase you confirm starts a paid subscription. It renews automatically each month or year until you cancel. To stop renewal, open Me → Subscription and manage your plan in the store that billed you. Cancel before the renewal deadline shown there. Access normally continues through the paid period.</p><p>Deleting your OneSpace account or uninstalling the app does not cancel a store subscription. Cancel it separately in Google Play or the App Store.</p><p>For refunds, use the store that billed you. Store policies and your rights under applicable law apply.</p><p>Sign in to the same OneSpace account and the store account used for the purchase. Open Me → Subscription → Restore purchases. If access is still missing, contact support before buying again.</p>",
+   "السعر والتجديد والإلغاء",
+   "<p>الأسعار المقررة في الولايات المتحدة هي 3.99 دولار شهريًا أو 29.99 دولار سنويًا تُدفع دفعة واحدة. يعرض Google Play أو App Store السعر في منطقتك والضرائب المطبقة وشروط التجديد قبل التأكيد. ويسري العرض الظاهر في المتجر.</p><p>يبدأ الاشتراك المدفوع عند تأكيد الشراء فقط. ويتجدد تلقائيًا كل شهر أو سنة حتى تلغيه. لإيقاف التجديد، افتح «أنا» ← «الاشتراك» وأدِر اشتراكك في المتجر الذي حصّل الرسوم. ألغِه قبل الموعد المحدد هناك. عادةً يستمر استخدامك حتى نهاية المدة المدفوعة.</p><p>حذف حسابك في OneSpace أو إزالة التطبيق لا يلغي اشتراك المتجر. ألغِ الاشتراك بشكل منفصل من Google Play أو App Store.</p><p>لطلب استرداد المبلغ، راجع المتجر الذي حصّل الرسوم. تسري سياسة المتجر وحقوقك بموجب القانون المعمول به.</p><p>سجّل الدخول بحساب OneSpace نفسه وحساب المتجر الذي استخدمته للشراء. افتح «أنا» ← «الاشتراك» ← «استعادة المشتريات». إن لم يُستعد اشتراكك، تواصل مع الدعم قبل الشراء مرة أخرى.</p>"
+  ],
+  [
+   "When access ends",
+   "<p>You can still view, edit, complete and delete existing items wherever you have permission. You need an active plan or free access to create new items. Expiry alone deletes nothing. You can still download account data, get help and delete your account. Photos and files are excluded from the download. Normal retention rules still apply.</p>",
+   "عند انتهاء المدة",
+   "<p>يمكنك الاستمرار في عرض عناصرك الحالية وتعديلها وإكمالها وحذفها وفق صلاحياتك. تحتاج إلى اشتراك أو مدة مجانية سارية لإنشاء عناصر جديدة. لا يُحذف شيء لمجرد انتهاء المدة. يمكنك أيضًا تنزيل بيانات حسابك وطلب المساعدة وحذف حسابك. لا يشمل التنزيل الصور والملفات. وتظل قواعد الاحتفاظ المعتادة سارية.</p>"
   ]
  ],
  "terms_intro": [

@@ -32,6 +32,26 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
     tutorials=BeautifulSoup((ROOT/prefix/'tutorials.html').read_text(encoding='utf8'),'html.parser')
     listing=BeautifulSoup((ROOT/prefix/'guides.html').read_text(encoding='utf8'),'html.parser')
     assert len(faq.select('details[data-faq]'))==EXPECTED_FAQ,(lang,'FAQ count')
+    # Check the published links, wording and legal notices together. Benefits
+    # and pricing are advance notice until the subscription rollout.
+    home=BeautifulSoup((ROOT/prefix/'index.html').read_text(encoding='utf8'),'html.parser')
+    terms=BeautifulSoup((ROOT/prefix/'terms/index.html').read_text(encoding='utf8'),'html.parser')
+    privacy=BeautifulSoup((ROOT/prefix/'privacy/index.html').read_text(encoding='utf8'),'html.parser')
+    deletion=BeautifulSoup((ROOT/prefix/'delete-account/index.html').read_text(encoding='utf8'),'html.parser')
+    assert home.select_one('#plans a')['href']==f'/{prefix}faq/#subscriptions',lang
+    assert faq.select_one('#subscriptions-price summary'),lang
+    subscriptions=next(group for group in _faq_web_groups() if group['id']=='subscriptions')
+    assert len(subscriptions['items'])==7
+    for item in subscriptions['items']:
+        question=faq.select_one('#subscriptions-'+item['id'])
+        for number,(kind,answer) in enumerate(item['a']):
+            assert kind=='p' and answer[lang] in question.get_text(' ',strip=True),(lang,item['id'])
+            doc=privacy if item['id']=='data' else terms
+            assert answer[lang] in doc.select_one('.legal').get_text(' ',strip=True),(lang,item['id'])
+            if item['id']=='price':
+                assert answer[lang] in home.select_one('#plans').get_text(' ',strip=True),lang
+            if item['id']=='cancel' and number==1:
+                assert answer[lang] in deletion.select_one('.legal').get_text(' ',strip=True),lang
     faq_schema=[json.loads(s.string) for s in faq.select('script[type="application/ld+json"]')
                 if s.string and json.loads(s.string).get('@type')=='FAQPage']
     assert len(faq_schema)==1,(lang,'FAQ schema')
@@ -75,4 +95,4 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
         assert schema['inLanguage']==lang,(lang,guide['slug'],'article wrong language')
         assert schema['headline']==page.h1.get_text(' ',strip=True),(lang,guide['slug'],'article wrong headline')
         assert schema['mainEntityOfPage']=='https://onespace.live/'+prefix+guide['slug'].replace('.html','/'),(lang,guide['slug'],'canonical JSON-LD')
-print('PASS: 56 FAQs, 30 step-by-step tutorials with full journeys, 13 guides, all five locales.')
+print(f'PASS: {EXPECTED_FAQ} FAQs, subscription disclosures, 30 step-by-step tutorials, 13 guides, all five locales.')

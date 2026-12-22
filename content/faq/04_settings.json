@@ -71,11 +71,11 @@
     [
      "p",
      {
-      "en": "Each of you sets work and sleep hours in Me → Settings → Schedule & days off. Times show in each phone’s own time zone.",
-      "ar": "يحدد كل منكما ساعات العمل والنوم في أنا ← الإعدادات ← الجدول وأيام الإجازة، وتظهر الأوقات بتوقيت كل هاتف.",
-      "es": "Cada uno fija sus horas de trabajo y sueño en Yo → Ajustes → Horario y días libres. Las horas se muestran en la zona de cada teléfono.",
-      "fr": "Chacun règle ses heures de travail et de sommeil dans Moi → Réglages → Horaires et congés. Les heures s’affichent dans le fuseau de chaque téléphone.",
-      "de": "Jeder legt Arbeits- und Schlafzeiten unter Ich → Einstellungen → Zeitplan & freie Tage fest. Zeiten erscheinen in der Zeitzone des jeweiligen Telefons."
+      "en": "Each of you can set work and sleep hours in Me → Settings → Daily schedule → Working hours & sleep. Times appear in each phone’s own time zone.",
+      "ar": "يمكن لكل منكما ضبط ساعات العمل والنوم في «أنا» ← «الإعدادات» ← «الجدول اليومي» ← «ساعات العمل والنوم». تظهر الأوقات حسب المنطقة الزمنية لكل هاتف.",
+      "es": "Configura tus horarios de trabajo y sueño en Yo → Ajustes → Rutina diaria → Trabajo y descanso. Cada teléfono muestra su hora local.",
+      "fr": "Réglez vos heures de travail et de sommeil dans Moi → Réglages → Horaires quotidiens → Travail et sommeil. Chaque téléphone affiche son heure locale.",
+      "de": "Lege Arbeits- und Schlafzeiten unter Ich → Einstellungen → Tagesablauf → Arbeit und Schlaf fest. Jedes Telefon zeigt seine Ortszeit an."
      }
     ],
     [
@@ -104,11 +104,11 @@
     [
      "p",
      {
-      "en": "Me → Language and currency. Each of you chooses English or Arabic and your preferred currency.",
-      "ar": "أنا ← اللغة والعملة. يختار كل منكما العربية أو الإنجليزية وعملته المفضلة.",
-      "es": "Yo → Idioma y moneda. Cada uno elige inglés o árabe y su moneda preferida.",
-      "fr": "Moi → Langue et devise. Chacun choisit l’anglais ou l’arabe et sa devise préférée.",
-      "de": "Ich → Sprache und Währung. Jeder wählt Englisch oder Arabisch und seine bevorzugte Währung."
+      "en": "Open Me → Settings → Language and currency. Each of you can choose English or Arabic and a preferred currency.",
+      "ar": "افتح «أنا» ← «الإعدادات» ← «اللغة والعملة». يمكن لكل منكما اختيار العربية أو الإنجليزية والعملة المفضلة لديه.",
+      "es": "Abre Yo → Ajustes → Idioma y moneda. Cada persona elige inglés o árabe y su moneda.",
+      "fr": "Ouvrez Moi → Réglages → Langue et devise. Chacun peut choisir l’anglais ou l’arabe et sa devise.",
+      "de": "Öffne Ich → Einstellungen → Sprache und Währung. Ihr könnt jeweils Englisch oder Arabisch und eure Währung wählen."
      }
     ],
     [
@@ -137,11 +137,11 @@
     [
      "p",
      {
-      "en": "Yes. Me → Settings → Appearance & themes: choose a color theme, light or dark, and a background.",
-      "ar": "نعم. أنا ← الإعدادات ← المظهر والسمات: اختر سمة لونية وفاتحًا أو داكنًا وخلفية.",
-      "es": "Sí. Yo → Ajustes → Apariencia y temas: elige un tema de color, claro u oscuro, y un fondo.",
-      "fr": "Oui. Moi → Réglages → Apparence et thèmes : choisissez un thème, clair ou sombre, et un fond.",
-      "de": "Ja. Ich → Einstellungen → Darstellung & Themen: Wähle ein Farbthema, hell oder dunkel und einen Hintergrund."
+      "en": "Open Me → Appearance. Choose Illustrated or Patterned backgrounds. For display, choose Light, Dark or Automatic to follow your phone.",
+      "ar": "افتح «أنا» ← «المظهر». اختر «رسومات» أو «نقوش» للخلفيات. اختر العرض الفاتح أو الداكن أو التلقائي لمطابقة إعداد الهاتف.",
+      "es": "Abre Yo → Apariencia. Elige fondos ilustrados o con patrones y modo claro, oscuro o automático según el teléfono.",
+      "fr": "Ouvrez Moi → Apparence. Choisissez un fond illustré ou à motifs et le mode clair, sombre ou automatique selon le téléphone.",
+      "de": "Öffne Ich → Darstellung. Wähle illustrierte oder gemusterte Hintergründe und den hellen, dunklen oder automatischen Modus passend zum Telefon."
      }
     ]
    ]
@@ -160,11 +160,11 @@
     [
      "p",
      {
-      "en": "Yes: Me → Settings → Show in my phone calendar. Your events, trips, occasions and special dates appear in a separate “OneSpace” calendar.",
-      "ar": "نعم: أنا ← الإعدادات ← عرض في تقويم هاتفي. تظهر مواعيدك ورحلاتك ومناسباتك وتواريخك الخاصة في تقويم منفصل باسم «OneSpace».",
-      "es": "Sí: Yo → Ajustes → Mostrar en el calendario del teléfono. Tus eventos, viajes, ocasiones y fechas especiales aparecen en un calendario «OneSpace» aparte.",
-      "fr": "Oui : Moi → Réglages → Afficher dans l’agenda du téléphone. Vos événements, voyages, occasions et dates spéciales apparaissent dans un agenda « OneSpace » distinct.",
-      "de": "Ja: Ich → Einstellungen → Im Telefonkalender anzeigen. Termine, Reisen, Anlässe und besondere Daten erscheinen in einem eigenen „OneSpace“-Kalender."
+      "en": "Yes. Open Me → Settings → Daily schedule → Show in my phone calendar. Events, trips, occasions and special dates appear in a separate OneSpace calendar.",
+      "ar": "نعم. افتح «أنا» ← «الإعدادات» ← «الجدول اليومي» ← «عرض في تقويم هاتفي». تظهر الأحداث والرحلات والمناسبات والتواريخ المميزة في تقويم مستقل باسم OneSpace.",
+      "es": "Sí. Abre Yo → Ajustes → Rutina diaria → Mostrar en el calendario del teléfono. Tus eventos, viajes, ocasiones y fechas especiales se muestran en un calendario separado de OneSpace.",
+      "fr": "Oui. Ouvrez Moi → Réglages → Horaires quotidiens → Afficher dans le calendrier du téléphone. Événements, voyages, occasions et dates spéciales figurent dans un calendrier OneSpace séparé.",
+      "de": "Ja. Öffne Ich → Einstellungen → Tagesablauf → Im Telefonkalender anzeigen. Termine, Reisen, Anlässe und besondere Daten erscheinen in einem eigenen OneSpace-Kalender."
      }
     ],
     [
@@ -193,8 +193,8 @@
     [
      "p",
      {
-      "en": "OneSpace is designed for phones and stays in portrait. It runs on supported tablets in portrait too.",
-      "ar": "صُمّم OneSpace للهواتف ويبقى بالوضع العمودي، ويعمل على الأجهزة اللوحية المدعومة بالوضع العمودي أيضًا.",
+      "en": "OneSpace works in portrait on phones and supported tablets. Wider screens can show two panels side by side and move the navigation tabs to the side.",
+      "ar": "يعمل OneSpace بالوضع الرأسي على الهواتف والأجهزة اللوحية المدعومة. على الشاشات الواسعة، قد تظهر لوحتان متجاورتان وتنتقل تبويبات التنقل إلى جانب الشاشة.",
       "es": "OneSpace está pensado para móviles y se queda en vertical. También funciona en tabletas compatibles en vertical.",
       "fr": "OneSpace est conçu pour les téléphones et reste en portrait. Il fonctionne aussi sur les tablettes compatibles en portrait.",
       "de": "OneSpace ist für Telefone gemacht und bleibt im Hochformat. Auf unterstützten Tablets läuft es ebenfalls im Hochformat."
