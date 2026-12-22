@@ -121,7 +121,7 @@ def main():
 
     # Localization must preserve the REAL English website design and functionality.
     # No replacement mini-landing pages are permitted: every original feature
-    # page, screenshot, preview tab, appearance control and form must survive.
+    # page, screenshot, interactive control and form must survive.
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for locale in ("es", "fr", "de"):
         for en in EN_PAGES:
@@ -172,9 +172,6 @@ def main():
     if not (ROOT / "robots.txt").exists() or not (ROOT / "sitemap.xml").exists():
         errors.append("Missing SEO files")
     index = (ROOT / "index.html").read_text(encoding="utf-8")
-    for marker in ('id="get-the-app"', 'id="the-difference"', 'data-views="tabs"', 'data-theme-pick='):
-        if marker not in index:
-            errors.append(f"Missing interactive UI on the homepage: {marker}")
     # 17 Dec 2026 (owner): the Founder sign-up is off the website; the badge stays in the app.
     # /join/ and join.html (all languages) only redirect to the store buttons on the home page.
     for lang in ("", "ar/", "es/", "fr/", "de/"):
@@ -195,10 +192,6 @@ def main():
             errors.append(f"{rel}: Founder sign-up must not appear on the website")
     if 'href="/compare/"' not in index:
         errors.append("Why OneSpace must be reachable from the main navigation")
-    # Preserve the original interactive marketing experiences and real app media.
-    for marker in ('data-theme-scope', 'data-theme-pick=', 'id="connect-care-showcase"'):
-        if marker not in index:
-            errors.append(f"Missing preserved experience or test-labelled prototype: {marker}")
     if 'id="reviews-preview"' in index or 'data-review-preview="test-only"' in index:
         errors.append("Unverified testimonials and app ratings must stay hidden until launch")
     if '<meta itemprop="ratingValue"' in index or '"aggregateRating"' in index:
@@ -231,23 +224,23 @@ def main():
         hero = re.search(r'<a [^>]*data-track="hero_features"[^>]*>', home)
         if not hero or f'href="{destination}"' not in hero.group():
             errors.append(f"{prefix}index.html: missing localized Features button")
-        if sorted(re.findall(r'data-theme-pick="([^"]+)"', home)) != ["dark", "light"]:
-            errors.append(f"{prefix}index.html: expected light and dark appearance choices")
-        if home.count('data-view-of="tabs"') != 4:
-            errors.append(f"{prefix}index.html: expected four preview panels")
-        for tab in ("today", "plan", "connect", "library"):
-            if f'data-view="{tab}"' not in home or f'data-view-name="{tab}"' not in home:
-                errors.append(f"{prefix}index.html: missing {tab} preview button or panel")
+        # The home page tells the product story. The four-tab directory lives on Features.
+        sections = ('what-is-onespace', 'different', 'promo-video', 'plan', 'connect',
+                    'library', 'couples', 'solo', 'one-list', 'get-the-app')
+        positions = [home.find(f'id="{key}"') for key in sections]
+        if -1 in positions or positions != sorted(positions):
+            errors.append(f"{prefix}index.html: missing or misordered home sections: {dict(zip(sections, positions))}")
+        for marker in ('data-theme-scope', 'data-theme-pick=', 'data-paper-pick=',
+                       'data-views="tabs"', 'data-view-of="tabs"', 'class="watch-clips"',
+                       'id="smart-details"', 'id="on-your-own"', 'id="tour"'):
+            if marker in home:
+                errors.append(f"{prefix}index.html: obsolete homepage component: {marker}")
     if 'data-testimonial-carousel' in index or 'class="store-rating-row"' in index:
         errors.append("Hidden testimonial and store-rating prototypes must not render publicly")
     if index.count('class="footer-social-item"') != 5:
         errors.append("All five noninteractive footer social placeholders are required")
     if 'href="#"' in index.split('<div class="footer-social">')[-1].split('</div>', 1)[0]:
         errors.append("Social placeholders must not have fake links")
-    for marker in ('id="smart-details"', 'assets/app/en/notifications.webp',
-                   'Illustrative layout'):
-        if marker not in index:
-            errors.append(f"Missing smart feature or test disclaimer: {marker}")
     if not (ROOT / 'assets/app/en/checkins.png').is_file():
         errors.append("Genuine demo couple check-in screenshot must exist")
     if ('/assets/badges/app-store-en.svg' not in index or
@@ -265,8 +258,6 @@ def main():
         errors.append("Key feature headlines must use established brand serif accent")
     if features.count('id="connect"') != 1:
         errors.append("Features page must have one Connect section, not duplicate Connect & Care")
-    if 'class="watch-clips"' not in index and 'watch-clips' not in index:
-        errors.append("Real screenshot/clip showcase must not use the old scrolling strip")
     if "iOS coming soon” refers to the app release" in index:
         errors.append("Do not repeat the awkward iOS-registration clarification")
     if 'class="review-brand-icon"' in index:
@@ -289,8 +280,6 @@ def main():
             errors.append(f"{locale}: Android store card must link to the Google Play listing")
         if "store_iphone_appstore" not in page or APP_STORE_URL not in page:
             errors.append(f"{locale}: iPhone store card must link to the App Store listing")
-        if 'data-theme-pick=' not in page:
-            errors.append(f"{locale}: appearance selector missing")
     # Android is published on Google Play (16 Dec 2026); only that exact listing may be linked.
     for url in re.findall(r'href="(https://play\.google\.com/store/apps/[^"]*)"', index):
         if url != PLAY_URL:

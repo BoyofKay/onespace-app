@@ -1,0 +1,103 @@
+/* Homepage sections use the same type, illustrations and app controls as Features. */
+.home-intro .lead { max-width: 36em; margin-block: 18px 24px; }
+.home-intro .cta-row { margin-top: 0; }
+:is(.home-what,.home-difference,.home-feature,.home-people,.home-collection,.home-promo) h2 {
+  font-size: var(--os-section); font-weight: 700; line-height: 1.18; margin: 0;
+  letter-spacing: -.04em; text-wrap: balance;
+}
+.home-heading { text-align: center; max-width: 780px; margin: auto; }
+:is(.home-feature,.home-people,.home-heading) .eyebrow { margin-bottom: 14px; }
+:is(.home-what,.home-feature,.home-people,.home-examples) p {
+  font-size: 17px; line-height: 1.72; margin: 16px 0 0; color: var(--ink-2);
+}
+.home-what { padding: clamp(58px,7vw,106px) 0; }
+.home-what .wrap { display: grid; grid-template-columns: 2fr 3fr; gap: 6%; align-items: center; max-width: 1100px; }
+.home-what p { margin: 0; font-size: var(--os-lead); }
+.home-link {
+  display: inline-flex; align-items: center; gap: 9px; font-weight: 700; color: #1550cf;
+  text-decoration: none; font-size: 15px; min-height: 44px;
+}
+.home-link:hover, .home-examples a:hover, .home-tools a:hover { text-decoration: underline; }
+.home-link span[aria-hidden] { font-size: 1.2em; }
+[dir=rtl] .home-link span[aria-hidden] { transform: scaleX(-1); }
+.home-difference,.home-collection { padding: clamp(54px,6vw,92px) 0; text-align: center; }
+.home-difference { background-color: #f4f7ff; }
+.home-examples {
+  margin: 38px auto 0; display: grid; grid-template-columns: repeat(3,1fr);
+  max-width: 1120px; gap: clamp(18px,4vw,60px); text-align: start;
+}
+.home-examples article { min-width: 0; }
+.home-examples h3 { font-size: clamp(19px,1.65vw,23px); line-height: 1.28; margin: 12px 0 0; letter-spacing: -.025em; }
+.home-examples a,.home-tools a { color: inherit; text-decoration: none; }
+.home-examples p { margin-top: 9px; font-size: 16px; }
+.home-difference .home-link { margin-top: 25px; }
+.home-promo { padding: clamp(30px,5vw,76px) 0; }
+.home-poster {
+  width: min(92%,880px); margin: 0 auto; border-radius: 28px; position: relative; overflow: hidden;
+  aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; flex-direction: column;
+  background: #111932; color: white; text-align: center; isolation:isolate;
+}
+.home-poster::before {
+  content:""; position:absolute; inset:0; z-index:-2; background:url("space/illustrated-today-dark.webp") center/cover;
+  opacity:.32;
+}
+.home-poster>img {
+  padding: 12px; width: clamp(42px,7vw,80px); height: auto; background: #fff;
+  border-radius: 27%; margin-bottom: clamp(10px,2vw,24px);
+}
+.home-poster h2 { font-size: clamp(20px,4vw,52px); color: white; max-width: 76%; }
+.home-poster p { margin: 10px 0 0; color: #dbe6ff; font-size: clamp(13px,1.5vw,18px); }
+.home-poster .qa-art { position: absolute; width: 10%; height: auto; z-index:-1; }
+.home-poster .qa-art:nth-child(1) { top: 10%; left: 15%; transform: rotate(-14deg); }
+.home-poster .qa-art:nth-child(2) { top: 8%; right: 15%; transform: rotate(16deg); }
+.home-poster .qa-art:nth-child(3) { top: 41%; left: 4%; transform: rotate(12deg); }
+.home-poster .qa-art:nth-child(4) { top: 42%; right: 4%; transform: rotate(-12deg); }
+.home-poster .qa-art:nth-child(5) { bottom: 8%; left: 18%; transform: rotate(10deg); }
+.home-poster .qa-art:nth-child(6) { bottom: 8%; right: 16%; transform: rotate(12deg); }
+.home-feature { padding: clamp(42px,5vw,68px) 0; }
+.home-feature .wrap {
+  max-width: 1080px; display: grid; gap: 8%; grid-template-columns: 1.18fr 1fr; align-items: center;
+}
+.home-feature#connect .wrap { grid-template-columns: 1fr 1.18fr; }
+.home-feature#connect .home-screen { grid-area: 1 / 1; }
+.home-screen { display: grid; place-items: center; }
+.home-screen .device { width: min(100%,222px); border-radius: 35px; }
+.home-tools { padding: 0; list-style: none; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: 5px 18px; margin: 21px 0 15px; }
+.home-tools a { display:inline-flex; gap:10px; align-items:center; min-height:44px; font-size:15px; font-weight:650; }
+.home-tools .qa-art { width:36px; height:36px; }
+.home-people { display:grid; grid-template-columns:1fr 1fr; gap:22px; padding-top:clamp(50px,6vw,90px); }
+.home-people section {
+  padding:clamp(24px,3.5vw,52px); border-radius:26px; display:flex; align-items:flex-start; flex-direction:column;
+  background:#fff6ec;
+}
+.home-people #solo { background:#eef4ff; }
+.home-people .qa-art { margin-bottom:15px; }
+.home-people h2 { font-size:clamp(26px,2.45vw,34px); }
+.home-people section>div { display:flex; flex-wrap:wrap; gap:2px 24px; margin-top:auto; padding-top:20px; }
+.home-collection .home-examples { border-top:1px solid var(--line); padding-top:32px; }
+.home-collection .qa-art { width:57px; height:57px; }
+:is(.home-what,.home-difference,.home-feature,.home-people section,.home-collection,.home-promo,#the-difference) { scroll-margin-top:78px; }
+[dir=rtl] main :is(.home-feature,.home-people,.home-heading,.home-what,.home-promo,.home-examples) :is(h2,h3) {letter-spacing:0;line-height:1.38}
+@media(min-width:961px) {
+  /* Leave enough scroll range to land the heading just below the fixed navigation. */
+  #get-the-app { min-height: calc(100svh - 300px); }
+}
+@media(max-width:840px) {
+  .home-what .wrap,.home-people,.home-examples { grid-template-columns:1fr; gap:22px; }
+  .home-examples article { display:grid;grid-template-columns:62px 1fr; gap:6px 16px; }
+  .home-examples .qa-art { width:100%;height:auto;grid-row:1/3; }
+  .home-examples h3,.home-examples p { margin:0; }
+  .home-feature .wrap,.home-feature#connect .wrap { gap:28px;grid-template-columns:1fr; }
+  .home-feature#connect .home-screen { grid-area:auto; }
+  .home-feature .wrap,.home-people,.home-examples,.home-what .wrap { max-width:620px; }
+  .home-feature .home-screen .device { width:min(100%,204px); }
+}
+@media(max-width:520px) {
+  .home-tools { gap:5px 10px; }
+  .home-tools a { gap:6px; font-size:14px; overflow-wrap:anywhere; }
+  .home-tools .qa-art { width:29px; height:29px; }
+  .home-examples article { grid-template-columns:46px 1fr; gap:6px 12px; }
+  .home-poster>img { padding:7px; }
+  .home-poster { border-radius:16px; }
+  .home-poster p { margin-top:5px; }
+}

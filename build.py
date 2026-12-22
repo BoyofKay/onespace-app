@@ -42,6 +42,10 @@ faq_master.register_translations(_GLOSSARY)
 import qa_design as qa
 from website_art import replace_ui_icons
 qa.register(_GLOSSARY)
+from home_story import HOME
+for _row in HOME.values():
+    for _idx, _lang in enumerate(('es','fr','de'), 2):
+        _GLOSSARY[_lang][_row[0]] = _row[_idx]
 from launch_enrichment import STORY_UI, FAQ_MORE, GUIDE_MORE
 from journeys_apart_01 import JOURNEYS as J_APART_1
 from journeys_apart_02 import JOURNEYS as J_APART_2
@@ -291,13 +295,6 @@ def store_badge(url, event, asset, label, width, height):
 
 
 def store_section():
-    groups = {group['id']: group for group in faq_master.web_groups()}
-
-    def plan_paragraph(section, item_id):
-        item = next(i for i in groups[section]['items'] if i['id'] == item_id)
-        body = item['a'][0][1]
-        return T(body['en'], body['ar'], 'p')
-
     return f'''<section id="get-the-app" class="store-arrival" aria-labelledby="get-app-title">
   <div class="wrap">
     <div class="sec-head center">
@@ -316,12 +313,6 @@ def store_section():
       </article>
     </div>
     <p class="store-arrival-note">{N('Choose your store to check availability for your device and region.', 'span')}</p>
-    <aside id="plans" class="access-notice" aria-labelledby="plans-title">
-      {T('Subscriptions and free access', 'الاشتراكات والاستخدام المجاني', 'h3', attrs='id="plans-title"')}
-      {plan_paragraph('start', 'free')}
-      {plan_paragraph('subscriptions', 'price')}
-      <a href="faq.html#subscriptions">{N('See plans and pricing')}</a>
-    </aside>
   </div>
 </section>'''
 
@@ -1134,10 +1125,108 @@ def page_compare():
 """ + story_case_cards(['sofa-that-both-of-us-chose', 'course-together-across-time-zones']) + value_grid() + cta_band() + foot()
 
 
+def home_story():
+    """Homepage only. The in-depth comparison and audience pages have their own copy."""
+    def say(key, *args):
+        return T(*HOME[key][:2], *args)
+
+    def link(route, key):
+        return (f'<a class="home-link" href="{route}">{say(key)}'
+                '<span aria-hidden="true">→</span></a>')
+
+    def example(key, icon, href):
+        return (f'<article>{qa.art(icon, 72)}<h3><a href="{href}">{say(key)}</a></h3>'
+                f'{say(key + "-copy", "p")}</article>')
+
+    def chapter(key, image, tools):
+        items = ''.join(
+            f'<li><a href="{href}">{qa.art(icon, 32)}{qa.text(T, label)}</a></li>'
+            for label, icon, href in qa.TABS[key] if label in tools)
+        return f'''<section class="home-feature qa-chapter" data-paper="{key}" id="{key}">
+          <div class="wrap">
+            <div class="home-text">
+              {qa.text(T, key, 'span', 'eyebrow')}
+              {say(key + '-heading', 'h2')}
+              {say(key + '-copy', 'p')}
+              <ul class="home-tools">{items}</ul>
+              {link('features.html#' + key, 'more-' + key)}
+            </div>
+            <div class="home-screen">{device(image, *HOME[key + '-alt'][:2])}</div>
+          </div>
+        </section>'''
+
+    art = ''.join(qa.art(name, 88) for name in ('plane','memories','letters','event','places','trips'))
+    return f'''
+<section id="what-is-onespace" class="home-what"><div class="wrap">
+  {say('what', 'h2')}
+  {say('definition', 'p')}
+</div></section>
+<section id="different" class="home-difference"><div class="wrap">
+  <div class="home-heading"><span id="the-difference"></span>
+    {say('why', 'span', 'eyebrow')}
+    {say('journey', 'h2')}
+  </div>
+  <div class="home-examples">
+    {example('save', 'places', 'features.html#places')}
+    {example('decide', 'activities', 'decide-together.html')}
+    {example('keep', 'memories', 'memories.html')}
+  </div>
+  {link('compare.html', 'why-link')}
+</div></section>
+<section id="promo-video" class="home-promo">
+  <div class="home-poster" data-paper="today">
+    <div aria-hidden="true">{art}</div>
+    <img width="76" height="76" src="assets/mark.svg" loading="lazy" alt="">
+    {say('promo', 'h2')}
+    {say('soon', 'p')}
+  </div>
+</section>
+{chapter('plan','trip',('calendar','tasks','activities','trips','occasions','reminders'))}
+{chapter('connect','letters',('letters','love','feelings','experiences','checkins','scrapbooks'))}
+{chapter('library','places',('memories','notes','places','contacts','counters','inbox'))}
+<div class="wrap home-people">
+  <section id="couples">
+    {qa.art('together', 76)}
+    {say('couples', 'span', 'eyebrow')}
+    {say('couples-title','h2')}
+    {say('couples-copy','p')}
+    <div>{link('living-together.html', 'together')}{link('long-distance.html', 'apart')}</div>
+  </section>
+  <section id="solo">
+    {qa.art('notes', 76)}
+    {say('solo', 'span', 'eyebrow')}
+    {say('solo-title','h2')}
+    {say('solo-copy','p')}
+    <div>{link('on-my-own.html', 'solo-link')}</div>
+  </section>
+</div>
+<section class="home-collection" id="one-list"><div class="wrap">
+  <div class="home-heading">{say('scattered','h2')}</div>
+  <div class="home-examples">
+    {example('chat', 'message', 'decide-together.html')}
+    {example('watch', 'filmnight', 'watchlists.html')}
+    {example('docs', 'documents', 'trips.html')}
+  </div>
+</div></section>'''
+
+
+
 def page_index():
-    title = 'OneSpace — Plans, decisions and memories'
-    description = 'All You Need. OneSpace. Organize your day, compare options, plan trips and keep memories in your own private space or share plans with a partner.'
-    h = head('index.html', title, _nov_ar(title), description, _nov_ar(description))
+    title, title_ar = HOME['title'][:2]
+    description, description_ar = HOME['description'][:2]
+    h = head('index.html', title, title_ar, description, description_ar)
+    # Keep existing pricing campaigns usable after the homepage notice was removed.
+    extra = """<link rel="stylesheet" href="assets/home.css">
+<script>
+(function () {
+  function legacyPlans() {
+    if (location.hash === '#plans') location.replace('faq/' + location.search + '#subscriptions');
+  }
+  legacyPlans();
+  window.addEventListener('hashchange', legacyPlans);
+})();
+</script>"""
+    h = h.replace('<link rel="stylesheet" href="assets/os.css">', '<link rel="stylesheet" href="assets/os.css">\n' + extra)
     opening, closing = TAGLINE.split('. ', 1)
     opening_ar, closing_ar = _nov_ar(TAGLINE).split('. ', 1)
     marquee_items = [('🛒', 'Groceries for Friday · 4 left', 'مشتريات الجمعة · بقي 4'), ('💍', 'Anniversary in 12 days', 'الذكرى بعد 12 يومًا'), ('💌', 'A letter opens on Saturday', 'رسالة تُفتح يوم السبت'),
@@ -1148,23 +1237,19 @@ def page_index():
     app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android, iOS',
               'applicationCategory': 'LifestyleApplication', 'description': description,
               'inLanguage': 'en', 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
-    rot = ''.join(f'<span class="{"on" if i == 0 else ""}">{T(e, a)}</span>' for i, (e, a) in enumerate([
-        (x, _nov_ar(x)) for x in ('people on their own', 'couples living together', 'couples 5,700 km apart', 'couples planning a wedding', 'busy weeks')]))
     toasts = [('🤍', 'Lina sent you a hug', 'أرسلت لك لينا حضنًا', 'just now', 'الآن'), ('💌', 'A letter is waiting for you', 'رسالة تنتظرك', 'opens Saturday', 'تُفتح السبت'),
               ('✅', 'Lina ticked “Buy flowers”', 'أنهت لينا «شراء الورد»', '2 min ago', 'قبل دقيقتين'), ('🏔', 'You both picked Banff', 'اخترتما بانف كلاكما', 'decision saved', 'حُفظ القرار')]
     toast_data = ''.join(f'<template data-toast><span class="e">{i}</span><div>{T(a, b, "b")}{T(c, d)}</div></template>' for i, a, b, c, d in toasts)
     return h + f"""
-<section class="hero-xl"><div class="wrap hero-grid">
+<section class="hero-xl home-intro"><div class="wrap hero-grid">
   <div>
-    {N('Plans, decisions and memories', 'span', 'eyebrow')}
+    {T(*HOME['eyebrow'][:2], 'span', 'eyebrow')}
     <h1>{T(opening + '.', opening_ar + '.')} <span class="serif accent">{T(closing, closing_ar)}</span></h1>
-    <p class="lead">{N('Plan your week, compare options and keep the stories behind your photos. Use your own private space or share plans with a partner. Made for')} <b class="rotator" style="color:var(--teal)">{rot}</b></p>
+    {T(*HOME['lead'][:2], 'p', 'lead')}
     <div class="cta-row">
       <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app')}</a>
       <a class="btn btn-ghost" href="features.html" data-track="hero_features">{N('Explore features')}</a>
     </div>
-    <div class="avatars" style="max-width:360px;margin-top:30px"><span class="av o">O</span><span class="av-line"></span><span class="av l">L</span></div>
-    <div class="trust">{N('Private by design')}{T('No ads, no data selling', 'بلا إعلانات ولا بيع للبيانات')}{T('English & العربية', 'العربية والإنجليزية')}</div>
   </div>
   <div class="stage">
     {hero_devices()}
@@ -1173,71 +1258,7 @@ def page_index():
   </div>
 </div></section>
 <div class="marquee" aria-hidden="true"><div class="marquee-track">{chips}{chips}</div></div>
-{solo_section()}
-{differentiation_section()}
-{watch_section()}
-{connect_care_preview()}
-
-<section><div class="wrap">
-  <div class="sec-head center">{T('Sound familiar?', 'هل يبدو هذا مألوفًا؟', 'span', 'eyebrow')}<h2>{T('Love is easy.', 'الحب جميل…')} <span class="serif accent">{T('Logistics aren’t.', 'لكن التفاصيل محتاجة تنظيم.')}</span></h2>
-  {T('Every couple has these conversations. OneSpace quietly takes care of them, so your chats can be about you again.', 'كل زوجين يمرّان بهذه المحادثات. يتولاها OneSpace بهدوء، لتعود محادثاتكما عنكما من جديد.', 'p', 'lead')}</div>
-  <div class="pains">
-    {pain('Did you book the dentist? 🦷', 'هل حجزت موعد طبيب الأسنان؟ 🦷', 'I thought YOU were doing it 😅', 'ظننت أنكِ ستحجزينه 😅', 'Reminders that belong to someone — and show up in their Today.', 'تذكيرات لها صاحب — وتظهر في «اليوم» لديه.', shot='lists')}
-    {pain('What was that restaurant we loved in Lisbon?', 'ما اسم المطعم الذي أحببناه في لشبونة؟', 'No idea… it had blue chairs?', 'لا أذكر… كانت كراسيه زرقاء؟', 'Our places: every spot you loved, pinned on your own map.', 'أماكننا: كل مكان أحببتماه، على خريطتكما الخاصة.', shot='places')}
-    {pain('Sorry, did I wake you? 🙈', 'آسفة، هل أيقظتك؟ 🙈', 'It’s 3 a.m. here…', 'الساعة 3 فجرًا هنا…', 'Two clocks and two weathers on Today — know before you call.', 'ساعتان وطقسان في «اليوم» — اعرف قبل أن تتصل.', shot='clocks')}
-    {pain('Which sofa did we say? The grey one?', 'أي أريكة اتفقنا عليها؟ الرمادية؟', 'I sent you 14 links last week…', 'أرسلت لكِ 14 رابطًا الأسبوع الماضي…', 'Activities: options side by side, both your picks, one decision.', 'الأنشطة: خيارات جنبًا إلى جنب، واختيار كل منكما، وقرار واحد.', shot='options')}
-    {pain('Is it our anniversary this month?!', 'هل ذكرانا هذا الشهر؟!', '…it was last Tuesday 💔', '…كانت الثلاثاء الماضي 💔', 'Counters and occasions that remind you weeks before — with gift ideas.', 'عدّادات ومناسبات تذكّرك قبلها بأسابيع — مع أفكار هدايا.', shot='counter')}
-    {pain('Who has the passports?', 'من معه الجوازات؟', 'Me? I thought they were in your bag', 'أنا؟ ظننتها في حقيبتك', 'Trips with a shared packing list — who brings what, ticked off.', 'رحلات بقائمة تجهيز مشتركة — من يحضر ماذا، مع علامة الإنجاز.', shot='trip')}
-  </div>
-</div></section>
-
-{value_grid()}
-
-<section class="tint"><div class="wrap">
-  <div class="sec-head center">{T('Everything for two', 'كل شيء لاثنين', 'span', 'eyebrow')}<h2>{T('One app instead of', 'تطبيق واحد بدل')} <span class="serif accent">{T('ten chats, three lists and a lost calendar.', 'عشر محادثات وثلاث قوائم وتقويم ضائع.')}</span></h2></div>
-  <div class="bento">
-    <div class="bx b-2 b-tall peach reveal"><div class="ico i-coral">⏳</div>{T('Counters that understand dates', 'عدّادات تفهم التواريخ', 'h3')}{T('The day itself and its anniversary — with progress all the way there.', 'اليوم نفسه وذكراه — مع تقدّم حتى الوصول.', 'p')}
-      <div class="viz"><div class="big-count">164 <small>{T('days', 'يومًا')}</small></div>{T('until our 6th anniversary', 'حتى ذكرانا السادسة', 'p')}<div class="bar"><i style="--w:58%"></i></div>
-      <div style="height:16px"></div><div class="big-count" style="font-size:38px">8 <small>{T('years since we met', 'سنوات منذ التقينا')}</small></div></div></div>
-    <div class="bx b-2 reveal"><div class="ico i-rose">💌</div>{T('Letters that wait', 'رسائل تنتظر', 'h3')}{T('Write today, sealed until a birthday, a landing or a hard day.', 'اكتب اليوم، مغلقة حتى عيد ميلاد أو يوم وصول أو يوم صعب.', 'p')}<div class="viz"><div class="envelope"><span class="seal">♥</span></div></div></div>
-    <div class="bx b-2 mint reveal"><div class="ico i-teal">📍</div>{T('Our places, on a map', 'أماكننا على خريطة', 'h3')}{T('Been there and bucket list. Share straight from Google Maps.', 'ما زرتماه وقائمة الأحلام. شارك مباشرة من خرائط Google.', 'p')}
-      <div class="viz"><div class="mini-map"><span class="pin" style="left:28%;top:50%">❤️</span><span class="pin" style="left:58%;top:40%;animation-delay:.3s">❤️</span><span class="pin" style="left:78%;top:78%;animation-delay:.6s">🧭</span><span class="pin" style="left:42%;top:86%;animation-delay:.9s">🧭</span></div></div></div>
-    <div class="bx b-2 sun reveal"><div class="ico i-gold">🧳</div>{T('Trips, packed together', 'رحلات نجهّزها معًا', 'h3')}<div class="viz"><ul class="check-list">
-      <li class="d">{T('Passports — Lina', 'الجوازات — لينا')}</li><li class="d">{T('Hotel booking — Omar', 'حجز الفندق — عمر')}</li><li>{T('Travel adapter — Omar', 'محوّل الكهرباء — عمر')}</li></ul></div></div>
-    <div class="bx b-2 lilac reveal"><div class="ico i-violet">🌤</div>{T('A one-minute check-in', 'تواصل يومي في دقيقة', 'h3')}{T('How was today, really? Pick a face, add one honest line.', 'كيف كان يومك حقًا؟ اختر وجهًا وأضف سطرًا صادقًا.', 'p')}<div class="viz"><div class="faces"><span>😞</span><span>😕</span><span>🙂</span><span class="on">😊</span><span>🤩</span></div></div></div>
-    <div class="bx b-4 ink reveal"><div class="ico" style="background:rgba(255,255,255,.1)">🌙</div>{T('Arabic and English, side by side', 'العربية والإنجليزية جنبًا إلى جنب', 'h3')}{T('Each of you picks your language. Every screen works right to left.', 'يختار كل منكما لغته. وكل شاشة تعمل من اليمين لليسار.', 'p')}
-      <div class="viz lang-pair"><div>🤗 <b style="color:#fff">Lina sent you a hug</b><br><span style="color:#B9C3D8">“Sending you a big, warm hug.”</span></div><div dir="rtl" style="font-family:var(--font-ar)">🤗 <b style="color:#fff">أرسل لكِ عمر حضنًا</b><br><span style="color:#B9C3D8">«أرسل لكِ حضنًا كبيرًا ودافئًا.»</span></div></div></div>
-    <div class="bx b-2 reveal"><div class="ico i-green">🎁</div>{T('Surprises stay secret', 'المفاجآت تبقى سرًا', 'h3')}{T('Mark a gift or an occasion “Only me”. Your partner never sees it.', 'اجعل الهدية أو المناسبة «أنا فقط». لن يراها شريكك أبدًا.', 'p')}<div class="viz"><span class="chip">🔒 {T('Only me', 'أنا فقط')}</span> <span class="chip">💰 $370 {T('left', 'متبقٍ')}</span></div></div>
-  </div>
-  <p class="center" style="margin-top:28px"><a class="btn btn-ghost" href="features.html">{T('See every feature →', 'شاهد كل المزايا ←')}</a></p>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head center">{N('However you live', 'span', 'eyebrow')}<h2>{N('Together, apart or on your own,')} <span class="serif accent">{N('it fits your life.')}</span></h2>
-  <div class="seg" role="tablist" data-views="live" style="margin-top:18px"><button type="button" role="tab" data-view="apart" aria-selected="true">🌍 {T('Living apart', 'متباعدان')}</button><button type="button" role="tab" data-view="together" aria-selected="false">🏡 {T('Living together', 'معًا')}</button><button type="button" role="tab" data-view="solo" aria-selected="false">🙋 {N('On my own')}</button></div></div>
-  <div data-view-of="live" data-view-name="apart">{cities_panel()}</div>
-  <div data-view-of="live" data-view-name="together" hidden>{home_panel()}</div>
-  <div data-view-of="live" data-view-name="solo" hidden>{solo_panel()}</div>
-</div></section>
-
-{qa.tour(T)}
-{qa.appearance(T)}
-{smart_utilities()}
-<section class="warm"><div class="wrap">
-  <p class="promise reveal">{T('“Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.”', '«علاقتكما ليست محتوى. لا يُعرض شيء تضعانه في OneSpace إلا لكما — بلا منشورات ولا متابعين ولا إعلانات، ولا يُباع أبدًا.»')}</p>
-  <p class="center muted" style="margin-top:14px">— {T('Our promise', 'وعدنا')}</p>
-  <div class="numbers">
-    <div class="reveal"><b>2</b>{T('people per space', 'شخصان لكل مساحة')}</div><div class="reveal"><b>4</b>{T('simple tabs', 'تبويبات بسيطة')}</div>
-    <div class="reveal"><b>2</b>{qa.text(T, 'display')}</div><div class="reveal"><b>2</b>{T('languages', 'لغتان')}</div><div class="reveal"><b>0</b>{T('ads, ever', 'إعلانات، أبدًا')}</div>
-  </div>
-</div></section>
-
-<section><div class="wrap">
-  <div class="sec-head" style="display:flex;justify-content:space-between;align-items:end;max-width:none;gap:20px;flex-wrap:wrap"><div>{N('Guides', 'span', 'eyebrow')}{T('Ideas worth stealing.', 'أفكار تستحق التجربة.', 'h2', '', 'style="margin-top:10px"')}</div><a class="btn btn-ghost" href="guides.html">{T('All guides →', 'كل الأدلة ←')}</a></div>
-  <div class="grid g3">{guide_cards()}</div>
-</div></section>
-
-{ai_review_preview() if False else ''}
+{home_story()}
 {store_section()}
 
 <script type="application/ld+json">{json.dumps(app_ld)}</script>
@@ -2120,7 +2141,7 @@ def arabic_page(html, name):
 
 def llms_txt():
     lines = ['# OneSpace', '', '> ' + TAGLINE, '', '> ' + _nov_ar(TAGLINE), '',
-             'OneSpace is a personal organizer for plans, decisions and memories. Use it on your own or share a separate space with a partner. '
+             HOME['description'][0] + ' ' +
              'The app supports English and Arabic. The website also supports Spanish, French and German.', '',
              'Android — ' + PLAY_URL, 'iPhone — ' + APP_STORE_URL, '',
              '## Main pages']
@@ -2292,11 +2313,11 @@ def main():
                 (ROOT / 'v4-tutorial.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
-    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
+    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
     for f in list(ROOT.glob('*.html')) + [p for lang in ('ar',)+NEW_LANGS for p in (ROOT/lang).rglob('*.html')] + list(p for p in ROOT.glob('*/index.html') if p.parent.name not in ('ar','es','fr','de')):
         t = f.read_text(encoding='utf-8')
         t = replace_ui_icons(t)
-        u = re.sub(r'assets/(os\.css|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
+        u = re.sub(r'assets/(os\.css|home\.css|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
         f.write_text(u, encoding='utf-8')
     # ChatGPT business profile verification belongs only on the canonical homepage.
     homepage = ROOT / 'index.html'
