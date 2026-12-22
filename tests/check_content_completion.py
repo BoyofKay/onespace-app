@@ -55,6 +55,16 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
     terms=BeautifulSoup((ROOT/prefix/'terms/index.html').read_text(encoding='utf8'),'html.parser')
     privacy=BeautifulSoup((ROOT/prefix/'privacy/index.html').read_text(encoding='utf8'),'html.parser')
     deletion=BeautifulSoup((ROOT/prefix/'delete-account/index.html').read_text(encoding='utf8'),'html.parser')
+    # Rollout dates are internal. Publish only what a new customer needs to know.
+    retired = {
+        'en': 'if you already had an account',
+        'ar': 'قبل بدء الاشتراكات',
+        'es': 'cuando se introdujeron las suscripciones',
+        'fr': 'au lancement des abonnements',
+        'de': 'bei einführung der abos',
+    }
+    for doc in (faq, terms, privacy, deletion):
+        assert retired[lang] not in doc.get_text(' ', strip=True).lower(), lang
     assert home.select_one('#plans a')['href']==f'/{prefix}faq/#subscriptions',lang
     for event,asset,url in (
             ('store_android_play',f'google-play-{lang}.png','https://play.google.com/store/apps/details?id=live.onespace.app'),

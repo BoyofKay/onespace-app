@@ -714,9 +714,13 @@ def snip(name, alt, alt_ar):
         return ''
     en = f'assets/app/en/snip/{name}.webp'
     ar = f'assets/app/ar/snip/{name}.webp' if has_shot(f'snip/{name}', 'ar') else en
+    # Reserve each screenshot crop before lazy loading. Otherwise the changing
+    # height moves the store section while the browser scrolls to its anchor.
+    height = {'lists': 336, 'places': 328, 'clocks': 416, 'options': 520,
+              'counter': 440, 'trip': 432}[name]
     k = K(alt, alt_ar)
     return (f'<div class="snip"><img src="{en}" data-en-src="{en}" data-ar-src="{ar}" alt="{escape(alt)}" '
-            f'data-i18n-attr="alt:{k}" loading="lazy" decoding="async"></div>')
+            f'data-i18n-attr="alt:{k}" width="720" height="{height}" loading="lazy" decoding="async"></div>')
 
 
 def pain(them, them_ar, me, me_ar, ans, ans_ar, who='Lina', who_ar='لينا', shot=''):
@@ -2210,7 +2214,7 @@ def page_share_kit():
 
 def page_confirm():
     h = head('confirm.html', 'Confirm your email — OneSpace Founders', 'تأكيد بريدك — مؤسسو OneSpace',
-             'Confirm your email to join the OneSpace Founding 500.', _nov_ar('Confirm your email to join the OneSpace Founding 500.'))
+             'Confirm your email to check your OneSpace Founder status.', _nov_ar('Confirm your email to check your OneSpace Founder status.'))
     h = h.replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
     return h + f"""
 <section class="page-hero"><div class="narrow center" data-confirm>
@@ -2220,10 +2224,10 @@ def page_confirm():
     {N('Welcome to the Founding 500!', 'h1')}
     <div class="founder-badge"><span>{N('Founder Member')}</span><b>{T('Founding 500', 'المؤسسون الـ500')}</b></div>
     <p class="lead" data-role-first>{N('Your email is confirmed — you’re one of the Founding 500. We sent the details to your inbox.')}</p>
-    <p class="lead" data-role-partner hidden>{N('You have joined your partner — you’re both Founder Members.')}</p>
+    <p class="lead" data-role-partner hidden>{N('Your email is confirmed. You’ve joined your partner on OneSpace.')}</p>
     <div class="panel" data-invite hidden style="text-align:start;margin-top:20px">
       {T('Now invite your partner', 'الآن ادعُ شريكك', 'h3')}
-      {N('Have a partner? Send them this link and they join the Founding 500 with you:', 'p', 'muted')}
+      {N('Share this link so your partner can get OneSpace. Founder membership is available only while enrollment is open and places remain.', 'p', 'muted')}
       <input class="invite-url" readonly data-invite-url value="">
       <div class="cta-row" style="margin-top:12px"><a class="btn btn-primary" data-invite-wa href="#" target="_blank" rel="noopener">{T('Send on WhatsApp', 'أرسل عبر واتساب')}</a>
       <button class="btn btn-ghost" type="button" data-invite-copy>{T('Copy link', 'انسخ الرابط')}</button></div>
@@ -2232,14 +2236,15 @@ def page_confirm():
   </div>
   <div class="cf-state" data-state="waitlist" hidden>
     <div style="font-size:46px">🕊</div>{N('You’re on the waitlist', 'h1')}
-    {N('Your email is confirmed. All 500 Founder places are taken, so we’ll invite you as soon as more places open.', 'p', 'lead')}</div>
+    {N('Your email is confirmed. No Founder places are available right now. You can still use OneSpace.', 'p', 'lead')}
+    <a class="btn btn-primary" href="./#get-the-app">{N('Get the app')}</a></div>
   <div class="cf-state" data-state="expired" hidden>
     <div style="font-size:46px">⌛</div>{T('This link has expired', 'انتهت صلاحية هذا الرابط', 'h1')}
-    {T('Links last 7 days. Sign up again with the same email and we’ll send a fresh one.', 'تصلح الروابط 7 أيام. سجّل مجددًا بالبريد نفسه وسنرسل رابطًا جديدًا.', 'p', 'lead')}
+    {N('Confirmation links last 7 days. For help, email support@onespace.live.', 'p', 'lead')}
     <a class="btn btn-primary" href="./#get-the-app">{N('Get the app')}</a></div>
   <div class="cf-state" data-state="invalid" hidden>
     <div style="font-size:46px">🔗</div>{T('We couldn’t use this link', 'لم نتمكن من استخدام هذا الرابط', 'h1')}
-    {T('Open the newest email from founders@onespace.live, or sign up again.', 'افتح أحدث رسالة من founders@onespace.live، أو سجّل مجددًا.', 'p', 'lead')}
+    {N('Open the latest email from founders@onespace.live. For help, email support@onespace.live.', 'p', 'lead')}
     <a class="btn btn-primary" href="./#get-the-app">{N('Get the app')}</a></div>
 </div></section>""" + foot()
 
@@ -2250,7 +2255,7 @@ def page_unsubscribe():
     return h + f"""
 <section class="page-hero"><div class="narrow center" data-unsub>
   <div class="cf-state" data-state="ask"><div style="font-size:46px">✉️</div>{T('Stop Founder emails?', 'إيقاف رسائل المؤسسين؟', 'h1')}
-    {N('You will stop receiving OneSpace launch updates and invitations. You stay a Founder Member.', 'p', 'lead')}
+    {N('You’ll stop receiving OneSpace updates and invitations. Your Founder status won’t change.', 'p', 'lead')}
     <button class="btn btn-primary" type="button" data-unsub-go>{T('Unsubscribe', 'إلغاء الاشتراك')}</button></div>
   <div class="cf-state" data-state="done" hidden><div style="font-size:46px">✅</div>{T('You’re unsubscribed', 'تم إلغاء اشتراكك', 'h1')}
     {T('No more emails from us. Changed your mind? Sign up again with the same email.', 'لن نراسلك بعد الآن. غيّرت رأيك؟ سجّل مجددًا بالبريد نفسه.', 'p', 'lead')}</div>
@@ -2270,10 +2275,13 @@ def page_404():
 
 
 def redirect(target, title):
+    # Keep the invite and campaign query before a fixed destination fragment.
+    path, _, fragment = target.partition('#')
+    suffix = f"'#{fragment}'" if fragment else 'location.hash'
     return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title} — OneSpace</title>
 <meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}">
 <meta http-equiv="refresh" content="0; url={target}"></head>
-<body><p>This page moved to <a href="{target}">{target}</a>.</p><script>location.replace('{target}'+location.search+location.hash)</script></body></html>
+<body><p>This page moved to <a href="{target}">{target}</a>.</p><script>location.replace('{path}'+location.search+{suffix})</script></body></html>
 '''
 
 

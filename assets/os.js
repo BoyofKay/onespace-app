@@ -291,6 +291,28 @@
   }
   var y = $('#year'); if (y) y.textContent = new Date().getFullYear();
 
+  // A late web font can rewrap the long homepage during a native anchor jump.
+  // Follow the store section only while that jump is still the user's intent.
+  var stores = $('#get-the-app');
+  function followStoreJump() {
+    if (location.hash !== '#get-the-app' || document.fonts.status !== 'loading') return;
+    var destination = stores.getBoundingClientRect().top + window.scrollY;
+    var inputs = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
+    var cancelled = false;
+    function cancel() { cancelled = true; }
+    inputs.forEach(function (key) { window.addEventListener(key, cancel, {passive:true}); });
+    document.fonts.ready.then(function () {
+      inputs.forEach(function (key) { window.removeEventListener(key, cancel); });
+      if (cancelled || location.hash !== '#get-the-app') return;
+      var current = stores.getBoundingClientRect().top + window.scrollY;
+      if (Math.abs(current - destination) > 1) stores.scrollIntoView({block:'start'});
+    });
+  }
+  if (stores && document.fonts) {
+    followStoreJump();
+    window.addEventListener('hashchange', followStoreJump);
+  }
+
   // ---------- Theme switcher (phones) ----------
   $$('[data-theme-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
@@ -698,7 +720,7 @@
         if (b.role !== 'partner' && !b.couple_full && b.invite_url) {
           var box = $('[data-invite]', cf), url = b.invite_url;
           box.hidden = false; $('[data-invite-url]', box).value = url;
-          var msg = (lang === 'ar' ? 'انضم إليّ في OneSpace كعضو مؤسس: ' : 'Join me on OneSpace as a Founder Member: ') + url;
+          var msg = tr('share.text', 'All You Need. OneSpace. Organize your life on your own or with a partner.') + ' ' + url;
           $('[data-invite-wa]', box).href = 'https://wa.me/?text=' + encodeURIComponent(msg);
           $('[data-invite-wa]', box).addEventListener('click', function () { track('founders/invite-whatsapp'); });
           $('[data-invite-copy]', box).addEventListener('click', function () {
