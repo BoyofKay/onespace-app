@@ -29,13 +29,22 @@ async def main():
         await page.wait_for_timeout(1100)
         await page.locator('[data-views="tabs"] [data-view]').nth(2).click()
         await page.wait_for_timeout(1100)
-        # The homepage is deliberately not a duplicate signup form.
-        await page.locator('a[href="/join/"]:visible').first.click()
-        await page.wait_for_url('**/join/')
+        # Founder sign-up was retired. The plan link can deploy a few minutes
+        # after this job starts, so check the generated link in static CI too.
+        plans = page.locator('#plans a[href="/faq/#subscriptions"]')
+        if await plans.count():
+            await plans.click()
+            await page.wait_for_url('**/faq/#subscriptions')
+            await page.locator('#subscriptions-price summary').click()
+            await page.wait_for_timeout(1100)
+        else:
+            print('Pricing notice is not deployed yet. Checking support from the home page.')
+        await page.locator('footer a[href="/support/"]').first.click()
+        await page.wait_for_url('**/support/')
         await page.wait_for_timeout(1100)
         assert (await page.evaluate("sessionStorage.getItem('os-utm')")).find('onespace-check') >= 0
         assert await page.evaluate("sessionStorage.getItem('os-landing')") == '/'
-        form = page.locator('form[data-form="join"]')
+        form = page.locator('form[data-form="support"]')
         await form.locator('input[name="email"]').fill(TEST_EMAIL)  # never submitted
         await page.wait_for_timeout(1500)
         await page.goto(SITE + 'how-it-works/?utm_source=onespace-check', wait_until='load')

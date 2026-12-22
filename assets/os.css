@@ -809,6 +809,11 @@ html[lang="ar"] .serif, html[lang="ar"] .promise { font-family:var(--font-ar); f
 .store-arrival-card>p{font-size:14px;line-height:1.8;color:var(--ink-2);margin:14px 0 22px;flex:1;}
 .store-arrival-card>.btn{margin-top:auto;}
 .store-arrival-card .store-disclaimer{display:block;margin-top:16px;font-size:12px;color:var(--muted);line-height:1.5;}
+.access-notice{max-width:960px;margin:32px auto 0;padding-top:24px;border-top:1px solid var(--line);scroll-margin-top:100px}
+.access-notice h3{font-size:22px;line-height:1.35;margin:0 0 10px}
+.access-notice p{font-size:16px;line-height:1.65;color:var(--ink-2);max-width:84ch;margin:0 0 9px}
+.access-notice a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+#subscriptions.faq-group{scroll-margin-top:100px}
 .store-arrival-note{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0;line-height:1.7;}
 @media(max-width:720px){.store-arrival{padding:65px 0 72px}.store-arrival-grid{grid-template-columns:1fr;gap:14px}.store-arrival-card{padding:26px}.store-arrival-head h3{font-size:25px}}
 

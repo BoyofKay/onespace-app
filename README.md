@@ -59,9 +59,9 @@ Not indexed: `confirm.html`, `unsubscribe.html`. `v4.html` and `v4-tutorial.html
 
 ## Rules for content
 - Only the fictional demo couple appears in screens. Never publish real screenshots or personal data.
-- Global audience: no country-specific places, currencies, holidays or platforms.
+- Use regional prices only as labeled examples. The store determines the price shown to each customer.
 - Don't advertise retired or hidden features: automatic love gestures (D1), voice commands (D55). CI blocks the phrases.
-- Founder benefits are not defined yet — "announced before any pricing". No invented testimonials or numbers.
+- The current release remains free until the announced subscription rollout. At launch, verified Founder Members get one year instead of the standard free period. Do not reopen Founder registration. No invented testimonials or numbers.
 
 ## Workflows
 `site-check` (every PR) · `indexnow` (after publishing) · `analytics-check` and `founders-e2e` (manual live checks) · `app-screens` (screenshot robot, runs the app on an emulator).

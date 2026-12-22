@@ -291,7 +291,7 @@ def foot():
     <span>{T('No ads. No data selling. Ever.', 'بلا إعلانات. بلا بيع للبيانات. أبدًا.')}</span>
   </div>
 </div></footer>
-<div class="sticky-cta" data-sticky-cta hidden><span>{N('OneSpace · free on Google Play and the App Store')}</span><a class="btn btn-primary btn-sm" href="./#get-the-app" data-track="sticky_get_app">{N('Get the app')}</a></div>
+<div class="sticky-cta" data-sticky-cta hidden><span>{N('OneSpace for Android and iPhone')}</span><a class="btn btn-primary btn-sm" href="./#get-the-app" data-track="sticky_get_app">{N('Get the app')}</a></div>
 <script src="assets/ar.js" defer></script>
 <script src="assets/os.js" defer></script>
 </body>
@@ -343,14 +343,20 @@ def store_section():
         {N('Opens the official OneSpace listing on the App Store.', 'small', 'store-disclaimer')}
       </article>
     </div>
+    <aside id="plans" class="access-notice" aria-labelledby="plans-title">
+      {T('Subscriptions and free access', 'الاشتراكات والاستخدام المجاني', 'h3', attrs='id="plans-title"')}
+      {N('The current app is free to use. We plan to introduce subscriptions with 30 days free at launch, or one year for verified Founder Members. There’s no automatic charge when that time ends.', 'p')}
+      {T('The planned US price is $3.99 per month or $29.99 per year. The annual plan is paid in full once a year. Google Play or the App Store shows the price in your region, applicable taxes and renewal terms before you confirm. The store’s offer applies.', 'الأسعار المقررة في الولايات المتحدة هي 3.99 دولار شهريًا أو 29.99 دولار سنويًا تُدفع دفعة واحدة. يعرض Google Play أو App Store السعر في منطقتك والضرائب المطبقة وشروط التجديد قبل التأكيد. ويسري العرض الظاهر في المتجر.', 'p')}
+      <a href="faq.html#subscriptions">{N('See plans and pricing')}</a>
+    </aside>
     <p class="store-arrival-note">{N('Both buttons open the official OneSpace store listings.', 'span')}</p>
   </div>
 </section>'''
 
 
 def cta_band(h2='Ready when you are.', h2_ar=_nov_ar('Ready when you are.'),
-             lead='OneSpace is free on Google Play and the App Store. Start on your own, or invite your partner when you are ready.',
-             lead_ar=_nov_ar('OneSpace is free on Google Play and the App Store. Start on your own, or invite your partner when you are ready.')):
+             lead='Start on your own, or invite your partner when you’re ready.',
+             lead_ar=_nov_ar('Start on your own, or invite your partner when you’re ready.')):
     return f'''<section><div class="wrap"><div class="band reveal"><div class="cta-band">
   <div>{T(h2, h2_ar, 'h2')}{T(lead, lead_ar, 'p', 'lead')}</div>
   <div class="cta-row" style="justify-content:flex-end">
@@ -1269,7 +1275,7 @@ def page_index():
     <h1>{T(opening + '.', opening_ar + '.')} <span class="serif accent">{T(closing, closing_ar)}</span></h1>
     <p class="lead">{N('Plan your week, compare options and keep the stories behind your photos. Use your own private space or share plans with a partner. Made for')} <b class="rotator" style="color:var(--teal)">{rot}</b></p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app — free')}</a>
+      <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app')}</a>
       <a class="btn btn-ghost" href="how-it-works.html" data-track="hero_demo">▶ {T('Try the demo', 'جرّب العرض')}</a>
     </div>
     <div class="avatars" style="max-width:360px;margin-top:30px"><span class="av o">O</span><span class="av-line"></span><span class="av l">L</span></div>
@@ -2030,43 +2036,6 @@ def page_whats_new():
 </div></section>''' + availability() + foot()
 
 
-FAQ = [
-    ('Getting started', 'البدء', [
-        ('What is OneSpace?', 'ما هو OneSpace؟', 'A private app for your everyday life — on your own or with your partner: a calendar, lists, reminders, trips, occasions, places, counters and memories in one place, plus letters and little gestures for couples.', _nov_ar('A private app for your everyday life — on your own or with your partner: a calendar, lists, reminders, trips, occasions, places, counters and memories in one place, plus letters and little gestures for couples.')),
-        ('Can I use OneSpace without a partner?', _nov_ar('Can I use OneSpace without a partner?'), 'Yes. Your account has its own private space, whether or not you have a partner. Use lists, reminders, trips, notes and memories on your own. If you later invite someone, your private records stay yours; only content shared in the current relationship is visible to that partner.', _nov_ar('Yes. Your account has its own private space, whether or not you have a partner. Use lists, reminders, trips, notes and memories on your own. If you later invite someone, your private records stay yours; only content shared in the current relationship is visible to that partner.')),
-        ('How do I get it?', 'كيف أحصل عليه؟', 'OneSpace is in a closed test on Android through Google Play. <a href="join.html">Join the Founding 500</a>, confirm your email, and we will invite people in small groups. iPhone is coming next through TestFlight.', _nov_ar('OneSpace is in a closed test on Android through Google Play.') + ' <a href="join.html">انضم إلى المؤسسين الـ500</a>' + _nov_ar(', confirm your email, and we will invite people in small groups. iPhone is coming next through TestFlight.')),
-        ('How do I invite my partner?', 'كيف أدعو شريكي؟', 'From Today, tap Invite my partner and enter their email. Only the account with that verified email can join. Your partner can open the invitation in OneSpace or use its code or QR code, then accept or decline. The invitation expires after 48 hours.', _nov_ar('From Today, tap Invite my partner and enter their email. Only the account with that verified email can join. Your partner can open the invitation in OneSpace or use its code or QR code, then accept or decline. The invitation expires after 48 hours.')),
-        ('Is it free?', 'هل هو مجاني؟', 'Yes, during the early test. If that ever changes, we will tell you clearly and in advance.', 'نعم، خلال التجربة المبكرة. وإذا تغيّر ذلك سنخبرك بوضوح ومسبقًا.'),
-    ]),
-    ('Founder Members', 'الأعضاء المؤسسون', [
-        ('What is the Founding 500?', 'ما هم المؤسسون الـ500؟', 'The first 500 people who join and confirm their email — on their own or as a couple — become Founder Members. You get the app first, a direct line to the team and a say in what we build.', _nov_ar('The first 500 people who join and confirm their email — on their own or as a couple — become Founder Members. You get the app first, a direct line to the team and a say in what we build.')),
-        ('Do we both need to sign up?', 'هل يجب أن نسجّل كلانا؟', 'No. You can register on your own. If you want to invite your partner to the Founder program, send them the link from your confirmation page. They must register and confirm their own email; Founder status follows available places and the order of confirmation.', _nov_ar('No. You can register on your own. If you want to invite your partner to the Founder program, send them the link from your confirmation page. They must register and confirm their own email; Founder status follows available places and the order of confirmation.')),
-        ('When does my Founder membership start?', _nov_ar('When does my Founder membership start?'), 'As soon as you click the link in the confirmation email from founders@onespace.live. Places go in the order emails are confirmed.', _nov_ar('As soon as you click the link in the confirmation email from founders@onespace.live. Places go in the order emails are confirmed.')),
-        ('The confirmation email didn’t arrive.', 'لم تصل رسالة التأكيد.', 'Check spam or Promotions for founders@onespace.live. Still nothing after 10 minutes? Sign up again with the same email and we will send a fresh link.', 'تفقّد البريد العشوائي أو العروض بحثًا عن founders@onespace.live. لم يصل شيء بعد 10 دقائق؟ سجّل مجددًا بالبريد نفسه وسنرسل رابطًا جديدًا.'),
-        ('What do Founder Members get?', 'ماذا يحصل الأعضاء المؤسسون؟', 'Early access, a direct line to the team and a say in what we build. Founder benefits will be announced before any pricing is introduced.', 'وصول مبكر، وخط مباشر مع الفريق، ورأي فيما نبنيه. وسنعلن مزايا المؤسسين قبل تقديم أي أسعار.'),
-        ('Can I stop the emails?', 'هل يمكنني إيقاف الرسائل؟', 'Yes — every email has an Unsubscribe link, and you stay a Founder Member.', _nov_ar('Yes — every email has an Unsubscribe link, and you stay a Founder Member.')),
-    ]),
-    ('Using OneSpace', 'استخدام OneSpace', [
-        ('Does it work for couples who live together?', 'هل يناسب الأزواج الذين يعيشون معًا؟', 'Yes. Choose “Together” and Today focuses on your home and shared plans. Distance-only messages are never sent.', 'نعم. اختر «معًا» فيركز «اليوم» على البيت والخطط المشتركة. ولا تُرسل رسائل البعد أبدًا.'),
-        ('Can I keep something from my partner?', 'هل يمكنني إخفاء شيء عن شريكي؟', 'Yes — mark items “Only me”. They stay private to you, always — for example a surprise gift or occasion.', _nov_ar('Yes — mark items “Only me”. They stay private to you, always — for example a surprise gift or occasion.')),
-        ('Does it sync with my phone calendar?', 'هل يتزامن مع تقويم هاتفي؟', 'You can send OneSpace events one way to your phone calendar (Google, Samsung or iPhone calendar). Changes in your phone calendar do not come back.', 'يمكنك إرسال مواعيد OneSpace في اتجاه واحد إلى تقويم هاتفك (Google أو Samsung أو iPhone). التغييرات في تقويم هاتفك لا تعود إلى التطبيق.'),
-        ('Can I write my own love notes?', 'هل يمكنني كتابة رسائل الحب بنفسي؟', 'Yes. Every gesture can carry your own words, and you can set a private reminder to send a little love.', 'نعم. كل لمسة يمكن أن تحمل كلماتك، ويمكنك ضبط تذكير خاص لإرسال لمسة حب.'),
-        ('Which languages are supported?', 'ما اللغات المدعومة؟', 'English and Arabic (right to left). Each of you picks your own.', 'الإنجليزية والعربية (من اليمين لليسار). يختار كل منكما لغته.'),
-    ]),
-    ('Privacy & account', 'الخصوصية والحساب', [
-        ('Who can see my space?', _nov_ar('Who can see my space?'), 'Only you — and your partner, for the things you share. Photos and documents are stored privately and opened with short-lived links.', _nov_ar('Only you — and your partner, for the things you share. Photos and documents are stored privately and opened with short-lived links.')),
-        ('Do you sell data or show ads?', 'هل تبيعون البيانات أو تعرضون إعلانات؟', 'No, never.', 'لا، أبدًا.'),
-        ('How do I download or delete my data?', _nov_ar('How do I download or delete my data?'), 'In the app: Me → Your data and account. Account deletion has a 7-day period to change your mind. Locked out? Use <a href="delete-account.html">this form</a>.', _nov_ar('In the app: Me → Your data and account. Account deletion has a 7-day period to change your mind. Locked out? Use') + ' <a href="delete-account.html">هذا النموذج</a>.'),
-        ('What happens if we break up?', 'ماذا يحدث إذا انفصلنا؟', 'In Me → Profile → My Space, the owner can remove the partner or delete the shared space, and the invited partner can leave it. After explicit confirmation, all shared content and attachments are permanently deleted for both people. Each retains their own private content. Nothing from that relationship is carried to a future shared space.', _nov_ar('In Me → Profile → My Space, the owner can remove the partner or delete the shared space, and the invited partner can leave it. After explicit confirmation, all shared content and attachments are permanently deleted for both people. Each retains their own private content. Nothing from that relationship is carried to a future shared space.')),
-    ]),
-    ('Help', 'المساعدة', [
-        ('I can’t sign in.', 'لا أستطيع تسجيل الدخول.', 'Use “Forgot password” on the sign-in screen, or <a href="support.html?topic=signin#contact">contact us</a> — no account needed.', 'استخدم «نسيت كلمة المرور» في شاشة الدخول، أو <a href="support.html?topic=signin#contact">تواصل معنا</a> — دون حساب.'),
-        ('How do I report a bug?', 'كيف أبلغ عن خلل؟', 'In the app: Me → Help and support → Report a technical issue (it can add a screenshot and the details we need). Or use the <a href="support.html?topic=issue#contact">website form</a>.', 'في التطبيق: «أنا» ← «المساعدة والدعم» ← «الإبلاغ عن مشكلة تقنية» (يمكنه إرفاق لقطة شاشة والتفاصيل التي نحتاجها). أو استخدم <a href="support.html?topic=issue#contact">نموذج الموقع</a>.'),
-        ('Is there an iPhone app?', 'هل يوجد تطبيق iPhone؟', 'It is being prepared for TestFlight. Join early access and choose iPhone — we will invite you when it is ready.', 'يجري تجهيزه عبر TestFlight. انضم مبكرًا واختر iPhone — وسندعوك عند جاهزيته.'),
-    ]),
-]
-
-
 def page_faq():
     from bs4 import BeautifulSoup
     h = head('faq.html', 'OneSpace FAQ', 'الأسئلة الشائعة — OneSpace',
@@ -2139,6 +2108,7 @@ def page_delete():
     ek = K('you@example.com', 'you@example.com')
     return h + page_hero('Delete your account', 'حذف حسابك', 'Delete your account and data', 'احذف حسابك وبياناتك', 'You are always in control. Here is exactly what happens.', 'أنت المتحكم دائمًا. إليك ما يحدث بالضبط.') + f'''
 <section style="padding-top:20px"><div class="narrow legal">
+  {T('Deleting your OneSpace account or uninstalling the app does not cancel a store subscription. Cancel it separately in Google Play or the App Store.', 'حذف حسابك في OneSpace أو إزالة التطبيق لا يلغي اشتراك المتجر. ألغِ الاشتراك بشكل منفصل من Google Play أو App Store.', 'p')}
   {T('In the app (fastest)', 'من التطبيق (الأسرع)', 'h2')}
   <ol><li>{T('Open <b>Me → Your data and account</b>.', 'افتح <b>أنا ← بياناتك وحسابك</b>.')}</li><li>{N('Optional: <b>Download my data</b> first (photos and files are not included).')}</li><li>{T('Tap <b>Delete my account</b> and confirm.', 'انقر <b>حذف حسابي</b> وأكّد.')}</li></ol>
   {T('What is deleted', 'ما الذي يُحذف', 'h2')}
