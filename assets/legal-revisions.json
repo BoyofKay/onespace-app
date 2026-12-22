@@ -4,55 +4,55 @@
   "privacy": {
     "en": {
       "date": "2026-12-22",
-      "version": "1.4",
-      "content_hash": "7041d893cf94d74b5c50fc790e8b6c4215e219a83dd7fa9e8221d1fd62ea5013"
+      "version": "1.5",
+      "content_hash": "076d9220da6cd7f2096e26dec1bd484051c9651457274d569b5178ad92146dc4"
     },
     "ar": {
       "date": "2026-12-22",
-      "version": "1.4",
-      "content_hash": "bd6f3b62b3cd5606bb010c2bf503202ee004db9ee8160cb222b6910a16c124c9"
+      "version": "1.5",
+      "content_hash": "857c13f44842596d2a1959e9b73d4b6527fde68dc17d8d372a62d9a66e6a28e2"
     },
     "es": {
       "date": "2026-12-22",
-      "version": "1.7",
-      "content_hash": "13e5d033ed2166d03c215b7b9efc1bb03a87a0fa22adaa9f459f9de8178c47e5"
+      "version": "1.8",
+      "content_hash": "0442c8075002e81ca0b3f025eb6a793100ed6ec00ce2a74971528f455e59dbd2"
     },
     "fr": {
       "date": "2026-12-22",
-      "version": "1.6",
-      "content_hash": "591bcdf4e13633aafc65457c8fbf16dbe732715f05bb1e7211c4a39c1c756bf0"
+      "version": "1.7",
+      "content_hash": "62bf6be25319baf1f6da506f542863f8715042276aabe6a48b06cf19dd62b849"
     },
     "de": {
       "date": "2026-12-22",
-      "version": "1.6",
-      "content_hash": "97a93ec9b502209b4840295fb63704f08fc2f24b97234ca86908d20b0b2da406"
+      "version": "1.7",
+      "content_hash": "5350169b4c1093220b8ac80fc81cf1c533e861e0cb4c5bd81c14f0b07821419b"
     }
   },
   "terms": {
     "en": {
       "date": "2026-12-22",
-      "version": "1.3",
-      "content_hash": "d6bcac37648bdfc93f5d6aedbdbd3e7c91cbae601a69073c40f57a9268052c82"
+      "version": "1.4",
+      "content_hash": "7521d5e158f71f55c3953a9a456e6299716e0bc30863de25cbeaf4ae09a11036"
     },
     "ar": {
       "date": "2026-12-22",
-      "version": "1.3",
-      "content_hash": "62b140ddf5096d9deeac1785d62a53cb62e4c60942a363d4702a8062db301b88"
+      "version": "1.4",
+      "content_hash": "8d0bd897fa83f8febe9d695166f46f6c96e46924eee1846b32a378f59bfcb369"
     },
     "es": {
       "date": "2026-12-22",
-      "version": "1.5",
-      "content_hash": "41ee89d6c69624c221b8c75507b0db63ea07bd4e6f1e42360fe257120ecec306"
+      "version": "1.6",
+      "content_hash": "891b5111bdb45ee316367ba55708543cf5bcb167c715e82f2d79943899f38b7d"
     },
     "fr": {
       "date": "2026-12-22",
-      "version": "1.4",
-      "content_hash": "53cc2f3231f761cb06489f8c7d392319b77b5d64cfd1f30cd550832bb53dc9aa"
+      "version": "1.5",
+      "content_hash": "e79a510c6ab926bcd0f26935d2fda8fa96b2ea93d822eef8e4110ec8c7057db8"
     },
     "de": {
       "date": "2026-12-22",
-      "version": "1.4",
-      "content_hash": "c3edeae0aa01762d47fad5cf21ccba208b06ce5d97c063a16bc3b901ba20de1f"
+      "version": "1.5",
+      "content_hash": "79733382c03a4057393d40671433ca76a3133c1998942826dc76e375a84be312"
     }
   },
   "delete-account": {

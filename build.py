@@ -310,46 +310,45 @@ def page_hero(eyebrow, eyebrow_ar, h1, h1_ar, lead, lead_ar, crumbs=True, extra=
 
 
 
+def store_badge(url, event, asset, label, width, height):
+    """Use the approved, unmodified store artwork in each page's language."""
+    return (f'<a href="{url}" class="store-badge" target="_blank" rel="noopener" data-track="{event}">'
+            f'<img src="assets/badges/{asset}" alt="{label}" '
+            f'data-i18n-attr="alt:{K(label, _nov_ar(label))}" width="{width}" height="{height}" loading="lazy"></a>')
+
+
 def store_section():
-    """Both stores are live: Google Play (16 Dec 2026) and the App Store (17 Dec 2026)."""
+    groups = {group['id']: group for group in faq_master.web_groups()}
+
+    def plan_paragraph(section, item_id):
+        item = next(i for i in groups[section]['items'] if i['id'] == item_id)
+        body = item['a'][0][1]
+        return T(body['en'], body['ar'], 'p')
+
     return f'''<section id="get-the-app" class="store-arrival" aria-labelledby="get-app-title">
   <div class="wrap">
     <div class="sec-head center">
       {N('YOUR SPACE, NOW ON YOUR PHONE', 'span', 'eyebrow')}
       <h2 id="get-app-title">{T('Find OneSpace on', 'ستجد OneSpace على')} <span class="serif accent">{T('your favorite phone.', 'هاتفك المفضّل.')}</span></h2>
-      {N('OneSpace is now on Google Play and the App Store. Download it and start on your own, or invite your partner when you are ready.', 'p', 'lead')}
+      {N('Start on your own, or invite your partner when you’re ready.', 'p', 'lead')}
     </div>
     <div class="store-arrival-grid">
-      <article class="store-arrival-card android">
-        <div class="store-arrival-head">
-          <span class="store-emblem store-platform-google" aria-hidden="true"><svg class="store-platform-symbol" viewBox="0 0 48 48" focusable="false"><path d="M8 4.5v39l21-19.5z" fill="#34A853"/><path d="M8 4.5 32 17 29 24z" fill="#4285F4"/><path d="m29 24 3-7 11 5.8a3.5 3.5 0 0 1 0 6.2L32 31z" fill="#FBBC04"/><path d="m8 43.5 24-12.5-3-7z" fill="#EA4335"/></svg></span>
-          <div>{N('ANDROID · AVAILABLE NOW', 'span', 'store-eyebrow')}
-            <h3>Google Play</h3></div>
-        </div>
-        <span class="store-status"><span aria-hidden="true">●</span>{N('Available on Google Play')}</span>
-        {N('Download OneSpace from Google Play and start on your own, or invite your partner when you are ready.', 'p')}
-        <a href="{PLAY_URL}" class="btn btn-primary" target="_blank" rel="noopener" data-track="store_android_play">{N('Get it on Google Play →')}</a>
-        {N('Opens the official OneSpace listing on Google Play.', 'small', 'store-disclaimer')}
-      </article>
       <article class="store-arrival-card iphone">
-        <div class="store-arrival-head">
-          <span class="store-emblem apple" aria-hidden="true"><svg class="store-platform-symbol" viewBox="0 0 48 48" focusable="false"><rect x="2" y="2" width="44" height="44" rx="10" fill="#1677ED"/><path d="M18.2 11.5 34 37.6M31.4 11.5 15.2 37.6M10.6 29.3h26.9" stroke="#fff" stroke-width="4.7" stroke-linecap="round"/><path d="m18.2 11.5 2.3 3.9" stroke="#fff" stroke-width="4.7" stroke-linecap="round"/></svg></span>
-          <div>{N('IPHONE · AVAILABLE NOW', 'span', 'store-eyebrow')}
-            <h3>App Store</h3></div>
-        </div>
-        <span class="store-status"><span aria-hidden="true">●</span>{N('Available on the App Store')}</span>
-        {N('Download OneSpace from the App Store. Your account and your space are the same on Android and iPhone.', 'p')}
-        <a href="{APP_STORE_URL}" class="btn btn-primary" target="_blank" rel="noopener" data-track="store_iphone_appstore">{N('Download on the App Store →')}</a>
-        {N('Opens the official OneSpace listing on the App Store.', 'small', 'store-disclaimer')}
+        <h3>iPhone</h3>
+        {store_badge(APP_STORE_URL, 'store_iphone_appstore', 'app-store-en.svg', 'Download on the App Store', 120, 40)}
+      </article>
+      <article class="store-arrival-card android">
+        <h3>Android</h3>
+        {store_badge(PLAY_URL, 'store_android_play', 'google-play-en.png', 'Get it on Google Play', 478, 142)}
       </article>
     </div>
+    <p class="store-arrival-note">{N('Choose your store to check availability for your device and region.', 'span')}</p>
     <aside id="plans" class="access-notice" aria-labelledby="plans-title">
       {T('Subscriptions and free access', 'الاشتراكات والاستخدام المجاني', 'h3', attrs='id="plans-title"')}
-      {N('The current app is free to use. We plan to introduce subscriptions with 30 days free at launch, or one year for verified Founder Members. There’s no automatic charge when that time ends.', 'p')}
-      {T('The planned US price is $3.99 per month or $29.99 per year. The annual plan is paid in full once a year. Google Play or the App Store shows the price in your region, applicable taxes and renewal terms before you confirm. The store’s offer applies.', 'الأسعار المقررة في الولايات المتحدة هي 3.99 دولار شهريًا أو 29.99 دولار سنويًا تُدفع دفعة واحدة. يعرض Google Play أو App Store السعر في منطقتك والضرائب المطبقة وشروط التجديد قبل التأكيد. ويسري العرض الظاهر في المتجر.', 'p')}
+      {plan_paragraph('start', 'free')}
+      {plan_paragraph('subscriptions', 'price')}
       <a href="faq.html#subscriptions">{N('See plans and pricing')}</a>
     </aside>
-    <p class="store-arrival-note">{N('Both buttons open the official OneSpace store listings.', 'span')}</p>
   </div>
 </section>'''
 
@@ -2036,13 +2035,21 @@ def page_whats_new():
 </div></section>''' + availability() + foot()
 
 
+def section_bookmarks(links):
+    label = K('On this page', 'في هذه الصفحة')
+    return (f'<nav class="toc" aria-label="On this page" data-i18n-attr="aria-label:{label}">'
+            + ''.join(links) + '</nav>')
+
+
 def page_faq():
     from bs4 import BeautifulSoup
     h = head('faq.html', 'OneSpace FAQ', 'الأسئلة الشائعة — OneSpace',
              'Answers about OneSpace: getting started, inviting your partner, privacy, calendar sync, languages, export, deletion and help.',
              'إجابات عن OneSpace: البدء ودعوة الشريك والخصوصية ومزامنة التقويم واللغات والتصدير والحذف والمساعدة.')
     body = ''
+    toc = []
     for g in faq_master.web_groups():
+        toc.append(f'<a href="#{g["id"]}">{T(g["title"]["en"], g["title"]["ar"])}</a>')
         items = ''.join(f'<details data-faq id="{g["id"]}-{i["id"]}">{T(i["q"]["en"], i["q"]["ar"], "summary")}'
                         f'<div>{faq_master.answer_html(i, T)}</div></details>' for i in g['items'])
         body += f'<h2 class="faq-group" id="{g["id"]}" data-i18n="{_i18n_key(g["title"]["en"], g["title"]["ar"])}">{g["title"]["en"]}</h2><div>{items}</div>'
@@ -2054,7 +2061,7 @@ def page_faq():
     return h + page_hero('FAQ', 'الأسئلة الشائعة', 'Questions, answered.', 'أسئلة وأجوبتها.', 'Can’t find it? <a href="support.html">Contact us</a> — even without an account.',
                          'لم تجد ما تبحث عنه؟ <a href="support.html">تواصل معنا</a> — حتى دون حساب.',
                          extra=f'<div style="max-width:560px;margin-top:24px"><label class="sr" for="faq-search">Search</label><input id="faq-search" class="search" type="search" placeholder="Search questions…" data-i18n-attr="placeholder:{sk}"></div>') + f'''
-<section style="padding-top:10px"><div class="narrow">{body}<p id="faq-empty" hidden>{T('No matching questions. Try another word or <a href="support.html">ask us</a>.', 'لا توجد أسئلة مطابقة. جرّب كلمة أخرى أو <a href="support.html">اسألنا</a>.')}</p></div></section>
+<section style="padding-top:10px"><div class="wrap with-toc">{section_bookmarks(toc)}<div class="faq-sections">{body}<p id="faq-empty" hidden>{T('No matching questions. Try another word or <a href="support.html">ask us</a>.', 'لا توجد أسئلة مطابقة. جرّب كلمة أخرى أو <a href="support.html">اسألنا</a>.')}</p></div></div></section>
 <script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>
 ''' + cta_band() + foot()
 
@@ -2140,8 +2147,8 @@ def legal_page(page, kind):
         body.append(f'<h2 id="s{i + 1}">{T(t, t_ar)}</h2>{T(html_en, html_ar, "div")}')
     updated = (T('Last updated: 17 November 2026', 'آخر تحديث: 17 نوفمبر 2026', 'p', 'muted') if kind == 'privacy'
                else T('Last updated: 16 November 2026', 'آخر تحديث: 16 نوفمبر 2026', 'p', 'muted'))
-    return h + hero + f'''<section style="padding-top:20px"><div class="wrap with-toc">
-  <nav class="toc" aria-label="On this page">{''.join(toc)}</nav>
+    return h + hero + f'''<section style="padding-top:20px"><div class="wrap with-toc with-revision">
+  {section_bookmarks(toc)}
   <div class="legal">{updated}{''.join(body)}</div>
 </div></section>''' + foot()
 
@@ -2303,6 +2310,8 @@ def arabic_page(html, name):
             attr, k = pair.split(':')
             if k in AR:
                 el[attr] = AR[k]
+    for badge in soup.select('.store-badge img'):
+        badge['src'] = badge['src'].replace('-en.', '-ar.')
     for el in soup.find_all(attrs={'data-ar-src': True}):
         el['src'] = el['data-ar-src']
         if el.get('data-ar-poster'):
@@ -2446,6 +2455,8 @@ def refresh_legal_revisions():
 
 
 def main():
+    (ROOT / 'assets' / 'app-faq-v1.json').write_text(
+        json.dumps(faq_master.app_payload(), ensure_ascii=False, indent=1) + '\n', encoding='utf-8')
     for name, (fn, _, _) in PAGES.items():
         (ROOT / name).write_text(fn(), encoding='utf-8')
     (ROOT / '404.html').write_text(page_404(), encoding='utf-8')

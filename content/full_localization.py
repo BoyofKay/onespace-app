@@ -330,6 +330,8 @@ def localize_html(src, name, locale, translated):
                 hint['style']='font-size:12px;margin-top:6px'
                 hint.string=MAIL_LANGUAGE_HINT[locale]
                 chooser.insert_after(hint)
+    for badge in soup.select('.store-badge img'):
+        badge['src'] = badge['src'].replace('-en.', f'-{locale}.')
     # Browser dynamic feedback uses the same localized language as the visible form.
     bootstrap=soup.new_tag('script')
     bootstrap.string=('window.ONESPACE_FORM_MESSAGES='+json.dumps(FORM_MESSAGES[locale],ensure_ascii=False)+';'

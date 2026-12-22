@@ -129,8 +129,9 @@ def main():
             if not doc.lstrip().lower().startswith("<!doctype html>"):
                 errors.append(f"{localized}: HTML5 doctype lost or translated into visible text")
             if en == "index.html":
-                if "store-platform-symbol" not in doc:
-                    errors.append(f"{localized}: store platform icons missing")
+                if (f"/assets/badges/google-play-{locale}.png" not in doc or
+                        f"/assets/badges/app-store-{locale}.svg" not in doc):
+                    errors.append(f"{localized}: approved localized store badges missing")
                 if "nav-join" not in doc:
                     errors.append(f"{localized}: compact navigation CTA missing")
                 if locale == "de" and "Ihre Beziehung ist nicht zufrieden" in doc:
@@ -154,7 +155,7 @@ def main():
         if len(data) < 1300:
             errors.append(f"{lang}: translation catalogue too small ({len(data)} strings)")
     css = (ROOT / "assets" / "os.css").read_text(encoding="utf-8")
-    for marker in ("scrollbar-color:var(--teal)", "store-platform-symbol", ".top .actions .nav-join"):
+    for marker in ("scrollbar-color:var(--teal)", ".store-badge img", ".top .actions .nav-join"):
         if marker not in css:
             errors.append(f"Localized visual polish missing from CSS: {marker}")
     if not (ROOT / "robots.txt").exists() or not (ROOT / "sitemap.xml").exists():
@@ -221,8 +222,9 @@ def main():
             errors.append(f"Missing smart feature or test disclaimer: {marker}")
     if not (ROOT / 'assets/app/en/checkins.png').is_file():
         errors.append("Genuine demo couple check-in screenshot must exist")
-    if 'OneSpace is now on Google Play and the App Store' not in index or 'app-id=6848156579' not in index:
-        errors.append("Store section must say both apps are live, with the iPhone Smart App Banner")
+    if ('/assets/badges/app-store-en.svg' not in index or
+            '/assets/badges/google-play-en.png' not in index or 'app-id=6848156579' not in index):
+        errors.append("Both approved store badges and the iPhone Smart App Banner are required")
     # Feedback follow-through: no unrelated map in Smart Sharing, no double Connect,
     # the editorial headings use the existing signature coral italic, and demo themes
     # live within the wizard shell rather than a second detached module.
