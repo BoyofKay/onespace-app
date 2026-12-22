@@ -1,0 +1,305 @@
+/* Why OneSpace shares the homepage navigation. Scope the examples to this page. */
+.orbit-why {background:white}
+.orbit-why .top .menu>a[aria-current=page]:not(.menu-cta) {background:var(--orbit-blue);color:white;font-weight:600}
+.orbit-why .sticky-cta {display:none}
+.orbit-why footer {background:var(--orbit-ink)}
+.orbit-why .foot > div {min-width:0;overflow-wrap:anywhere}
+@media(max-width:620px) {
+  .orbit-why .foot > div:first-child {grid-column:1/-1}
+}
+.why-page {
+  --blue:var(--orbit-blue); --navy:var(--orbit-ink); --ink:#0a1020; --soft:#414e66; --pale:#edf3ff;
+  --warm:#ff9b34; --rim:var(--orbit-rim); --cr:var(--orbit-round);
+  color:var(--ink); line-height:1.24; background:#fff;
+}
+.why-page [id] {scroll-margin-top:var(--orbit-bar)}
+/* Keep the heading and its label clear of the sticky bar as webfonts settle. */
+.why-page #compare-tools-title {scroll-margin-top:calc(var(--orbit-bar) + 44px)}
+.why-page [hidden] {display:none!important}
+.why-page :is(h1,h2,h3,p,blockquote,section) {margin:0;padding:0}
+.why-page :is(h1,h2,h3) {color:inherit}
+.why-page :is(img,svg) {display:block;max-width:100%;height:auto}
+.why-page :is(button,a) {font:inherit;border:none;color:inherit;cursor:pointer;background:none;text-decoration:none;transition:background-color .2s,color .2s,transform .2s}
+.why-page button {padding:0}
+.why-page :is(b,strong) {font-weight:inherit}
+.why-page :focus-visible {outline:3px solid var(--warm);outline-offset:4px}
+.why-page i {font-style:normal;display:inline-block}
+.why-page em {font-style:normal;color:var(--warm)}
+.why-page .wrap {width:min(1190px,87.5%);margin-inline:auto}
+.why-page .rim {background:var(--blue);padding-inline:var(--rim);color:white}
+.why-page .why-stage {max-width:1820px;margin:auto;background:var(--navy)}
+.why-page :is(.why-btn,.try-movie,.why-links,.more,.modes,.label,.badges,.sampletop,.line,.dimensions,.tickethead) {display:flex;align-items:center}
+.why-page .why-btn:hover,.why-page .try-movie:hover,.why-page .more:hover {transform:translateY(-2px)}
+.why-page .why-btn:hover {background:#1148cf}
+.why-page .why-art {display:block;width:96%;justify-self:end}
+.why-page .why-row.difference-row:nth-child(n) {border-inline:0;border-block-start:1px solid #dae1ed;padding:25px 0}
+.why-page .why-row img {object-fit:contain}
+.why-page .related {display:flex;align-items:baseline;flex-wrap:wrap;gap:14px 24px}
+.why-page .story-link {font-size:15px;color:var(--soft);font-weight:600}
+.why-page .story-link:hover {color:var(--blue)}
+.why-page .line bdi, .why-page .dimensions bdi {flex:none}
+.why-page .sampletop img {flex-shrink:0}
+.why-page .choices button {min-width:0;overflow-wrap:anywhere}
+.why-page .why-copy, .why-page .cinema, .why-page .safe>div, .why-page .movie-side {min-width:0}
+.why-page .why-intro h1, .why-page h2, .why-page h3 {overflow-wrap:break-word}
+.why-page .label:before {flex-shrink:0}
+.why-page .closing .badges .store-badge {flex-shrink:1;min-width:0;line-height:0}
+.why-page .closing .badges .store-badge img {object-fit:contain}
+.why-page .modes button {text-align:center}
+.why-page .why-stage .why-intro .why-links a {line-height:1.2}
+
+.why-page .why-btn {border-radius:99px;color:white;background:var(--blue);font-size:16px;font-weight:700;min-height:53px;padding:12px 23px;gap:13px;justify-content:center;width:fit-content;text-align:center;letter-spacing:-.02em}
+.why-page .rim {padding-bottom:var(--rim);border-radius:0 0 calc(var(--cr) + var(--rim)) calc(var(--cr) + var(--rim))}
+.why-page .why-stage {border-radius:0 0 var(--cr) var(--cr);position:relative;overflow:hidden;display:grid;grid-template-columns:47% 53%;align-items:center;isolation:isolate;container-type:inline-size}
+.why-page .why-stage:before {content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(55% 90% at 80% 72%,#0d2254 0%,transparent 82%)}
+.why-page .why-intro {padding:4cqi 0 5.3cqi;padding-inline-start:6.2cqi;position:relative;z-index:1}
+.why-page .label {font-size:clamp(13px,1vw,16px);letter-spacing:.068em;text-transform:uppercase;font-weight:800;gap:10px;color:#104aca;line-height:1.4;margin-bottom:20px}
+.why-page .label:before {content:"";width:16px;height:18px;background:var(--warm);clip-path:polygon(50% 0,64% 35%,100% 50%,64% 65%,50% 100%,36% 65%,0 50%,36% 35%)}
+.why-page .why-stage .label, .why-page #movie .label {color:#b5cdff}
+.why-page h1, .why-page h2, .why-page h3 {letter-spacing:-.06em;font-weight:800;line-height:1.03;text-wrap:balance}
+.why-page h1 {font-size:5.98cqi;letter-spacing:-.067em;line-height:1}
+.why-page h1>span {display:block}
+.why-page p {font-size:clamp(16px,1.3vw,21px);letter-spacing:-.012em;line-height:1.6;color:var(--soft);max-width:48ch;margin:1em 0 0;text-wrap:pretty}
+.why-page .why-intro p {font-size:clamp(17px,1.48cqi,25px);color:#cfdaef;max-width:38ch;line-height:1.5;margin-top:1.28em}
+.why-page .why-links {margin-top:2.6cqi;gap:1.8cqi;flex-wrap:wrap}
+.why-page .why-links .why-btn {font-size:clamp(15px,1.22cqi,22px);padding-block:1.15em;padding-inline:1.42em}
+.why-page .try-movie {font-size:clamp(14px,1.1cqi,19px);font-weight:600;gap:10px}
+.why-page .try-movie b {display:grid;place-items:center;width:30px;height:30px;border:1px solid #ffffff42;background:#ffffff10;border-radius:100%}
+.why-page .try-movie b:before {content:"";border-left:8px solid;border-block:5px solid transparent;margin-left:3px}
+.why-page .why-art {position:relative;align-self:end;margin:1.5cqi -0.5cqi -1.3cqi 0}
+.why-page .why-art img {width:100%}
+.why-page h2 {font-size:clamp(40px,4.45vw,72px)}
+.why-page h2 strong {color:var(--blue)}
+.why-page .stories {padding:clamp(36px,3.3vw,62px) 0 clamp(70px,7.5vw,125px)}
+.why-page .modes {width:fit-content;max-width:100%;margin:0 auto clamp(44px,4.4vw,78px);background:#ecf2ff;border-radius:80px;padding:6px;gap:4px}
+.why-page .modes button {padding:14px clamp(22px,2.15vw,36px);font-size:clamp(15px,1.24vw,18px);font-weight:650;letter-spacing:-.025em;border-radius:90px;color:#364664}
+.why-page .modes button:hover {color:var(--blue)}
+.why-page .modes [aria-pressed=true], .why-page .modes [aria-pressed=true]:hover {background:var(--blue);color:#fff;box-shadow:0 4px 10px #155bf534}
+.why-page .chapter, .why-page .safe, .why-page .movie-grid, .why-page .closing {display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center}
+.why-page .chapter {animation:arrive .32s ease-out}
+@keyframes arrive{from{opacity:.3;transform:translateY(6px)}
+to{opacity:1;transform:translateY(0)}}
+.why-page .why-copy h2 {font-size:clamp(38px,4.05vw,63px)}
+.why-page .more {margin-top:26px;gap:10px;font-size:clamp(16px,1.25vw,20px);font-weight:700;color:#0b4dd8;width:fit-content}
+.why-page .more i {font-size:1.25em}
+.why-page .board {border-radius:var(--cr);position:relative;isolation:isolate;display:grid;align-items:end;padding:clamp(104px,11.4vw,166px) 0 7%;background:var(--paper);min-width:0}
+.why-page .sky {--paper:#e6efff;--pattern:url(space/illustrated-plan.webp)}
+.why-page .sand {--paper:#fff1d6;--pattern:url(space/illustrated-library.webp)}
+.why-page .rose {--paper:#ffe9ef;--pattern:url(space/illustrated-connect.webp)}
+.why-page .board:before {content:"";position:absolute;inset:0;background:var(--pattern) center/cover;mix-blend-mode:multiply;opacity:.9;border-radius:inherit;z-index:-1}
+.why-page .art {background-image:url(orbit/pip-scenes.webp);background-size:200% 200%;background-repeat:no-repeat;aspect-ratio:1}
+.why-page .board .art, .why-page .board .prop {position:absolute;inset-inline-end:5%;width:39%;top:-4%;z-index:-1;transform:rotate(10deg)}
+.why-page .board .letter {background-position:100% 0;top:-3%;width:37%;inset-inline-end:8%}
+.why-page .board .love {width:29%;top:2%;inset-inline-end:10%;transform:rotate(-8deg)}
+.why-page .sample, .why-page .ticket {background:white;color:var(--ink);box-shadow:0 18px 40px -12px #16326c22,0 3px 10px -3px #142a5010;border-radius:24px;position:relative}
+.why-page .sample {width:87%;margin:auto;padding:clamp(17px,2vw,28px);font-size:clamp(14px,1.14vw,17px);font-weight:600}
+.why-page .sampletop, .why-page .line, .why-page .dimensions {justify-content:space-between;gap:10px}
+.why-page .sampletop {font-size:clamp(20px,1.8vw,27px);font-weight:800;letter-spacing:-.045em}
+.why-page .sampletop img {width:40px;height:40px;object-fit:contain}
+.why-page .dimensions {color:#5a6479;font-weight:500;margin-top:11px;font-size:.93em}
+.why-page .dimensions bdi {color:var(--ink);font-weight:700}
+.why-page .deskset {display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:21px 0 15px}
+.why-page .deskset button {border:2px solid transparent;border-radius:15px;background:#f5f7fb;padding:10px 0 14px;display:grid;justify-items:center;gap:4px;font-weight:500}
+.why-page .deskset button[aria-pressed=true], .why-page .deskset button:hover {background:#edf3ff;border-color:var(--blue)}
+.why-page .deskset svg {width:78%;max-width:86px;margin:3px auto 9px}
+.why-page .deskset b {font-size:1.06em;font-weight:750}
+.why-page .deskset small {color:var(--soft);font-size:.92em}
+.why-page .outcome {color:#134ac5;min-height:2.5em;font-weight:650;font-size:.94em;display:flex;align-items:center;justify-content:center;text-align:center}
+.why-page .balance {margin:20px 0 12px;color:var(--soft)}
+.why-page .balance bdi {font-size:1.76em;color:#001336;font-weight:800}
+.why-page .meter {background:#ecf1fe;height:10px;border-radius:10px;margin-bottom:10px}
+.why-page .meter div {width:65%;background:var(--blue);height:100%;border-radius:inherit;transition:width .35s}
+.why-page .line {border-bottom:1px solid #e3e8f3;padding:15px 0;font-weight:500}
+.why-page .sample .why-btn {width:100%;margin-top:20px;font-size:1em;min-height:46px}
+.why-page .mail blockquote {font-family:Georgia,serif;color:#39192a;font-style:italic;font-size:clamp(20px,1.7vw,27px);line-height:1.4;min-height:105px;display:grid;align-items:center}
+.why-page .why-seal {width:105px;height:105px;object-fit:contain;margin:0 auto}
+.why-page .mail p {font-size:.96em;margin-bottom:7px;color:#b22052}
+.why-page #movie {background:var(--navy);border-radius:var(--cr);color:white;overflow:hidden}
+.why-page .movie-grid {padding:clamp(58px,5vw,86px) 0 clamp(58px,6.2vw,106px);position:relative;isolation:isolate}
+.why-page #movie p {color:#c7d4ee}
+.why-page #movie h2 strong {color:#ffb25d}
+.why-page #movie .more {color:#9ebfff}
+.why-page .movie-side {position:relative;max-width:480px;width:100%;justify-self:center}
+.why-page .movie-side:before {content:"";z-index:-1;position:absolute;aspect-ratio:1;width:124%;border:1px solid #15305d;border-radius:50%;box-shadow:0 0 0 42px #09132b,0 0 0 43px #11244b,0 0 0 86px #071025,0 0 0 87px #0f2246;left:50%;top:50%;transform:translate(-50%,-50%);background:#0a1939}
+.why-page .popcorn {background-position:0 100%;width:68%;margin:-5% auto -11%}
+.why-page .ticket {padding:25px 28px}
+.why-page .tickethead {gap:17px}
+.why-page .tickethead img {width:59px}
+.why-page .tickethead small {font-size:12px;line-height:1.45;letter-spacing:.075em;text-transform:uppercase;font-weight:800;color:#214dba}
+.why-page .tickethead h3 {font-size:clamp(21px,1.74vw,28px);letter-spacing:-.04em;margin-top:5px}
+.why-page .ticketline {border-top:2px dashed #dce3ef;margin:19px 0;position:relative}
+.why-page .ticketline:after, .why-page .ticketline:before {position:absolute;content:"";width:25px;aspect-ratio:1;background:#0a1939;border-radius:50%;top:-13px;left:-41px}
+.why-page .ticketline:after {right:-41px;left:auto}
+.why-page #movie .pick {font-size:15px;color:#555f71;margin:0}
+.why-page .pick b {color:#0c5f45;font-weight:700}
+.why-page .choices {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:14px}
+.why-page .choices button {font-weight:650;min-height:46px;border:1px solid #d9dfe9;border-radius:14px;font-size:clamp(14px,1.13vw,17px);letter-spacing:-.025em}
+.why-page .choices button:hover {background:#f0f5ff}
+.why-page .choices button[aria-pressed=true] {background:var(--blue);border-color:var(--blue);color:white}
+.why-page #result {font-size:15px;font-weight:600;line-height:1.4;color:#385072;min-height:1.4em;margin-top:16px}
+.why-page #result.yes {color:#08764c}
+.why-page .comparison {padding:clamp(70px,8.5vw,145px) 0}
+.why-page .comparison h2 {max-width:15em}
+.why-page .why-list {margin-top:52px}
+.why-page .why-row {display:grid;align-items:center;grid-template-columns:80px 32% 1fr 34px;gap:3%;padding:25px 0;border-block-start:1px solid #dae1ed}
+.why-page .why-row:last-child {border-block-end:1px solid #dae1ed}
+.why-page .why-row img {width:100%;max-width:74px}
+.why-page .why-row h3 {font-size:clamp(23px,1.9vw,31px);line-height:1.16;letter-spacing:-.043em}
+.why-page .why-row p {margin:0;font-size:clamp(16px,1.21vw,20px)}
+.why-page .why-row i {font-size:26px;color:var(--blue);text-align:end}
+.why-page .why-row:hover h3 {color:var(--blue)}
+.why-page .why-privacy {background:var(--pale);border-radius:var(--cr) var(--cr) 0 0}
+.why-page .safe {grid-template-columns:34% 1fr;gap:9%;padding:clamp(54px,6.4vw,96px) 0}
+.why-page .plane {background-position:100% 100%;width:95%;justify-self:center}
+.why-page .safe h2 {font-size:clamp(37px,4.1vw,65px)}
+.why-page #get-the-app {background:var(--blue);color:white;overflow:hidden}
+.why-page .closing {padding-top:68px;grid-template-columns:1.4fr 1fr}
+.why-page .closing>div {padding-bottom:65px}
+.why-page .hello {width:min(100%,420px);justify-self:end;align-self:end;margin-bottom:-14%}
+.why-page .badges {margin-top:31px;gap:16px}
+.why-page .badges img {height:clamp(46px,4vw,66px);width:auto}
+html[dir=rtl] .why-page :is(h1,h2,h3,.why-btn,p,.sampletop,.modes button,.label,.choices button,.tickethead small) {letter-spacing:normal;line-height:1.34}
+html[dir=rtl] .why-page h1 {font-size:6.45cqi;line-height:1.14}
+html[dir=rtl] .why-page p {line-height:1.75}
+html[dir=rtl] .why-page .why-intro p {max-width:32em}
+html[dir=rtl] .why-page :is(.why-art,.why-stage:before,.plane,.hello,i) {transform:scaleX(-1)}
+html[dir=rtl] .why-page .mail blockquote {font-family:var(--font-ar); font-style:normal}
+@media(max-width:1100px){
+.why-page .why-intro {padding-inline-start:4cqi}
+.why-page .why-stage {grid-template-columns:49% 51%}
+.why-page .why-intro p {font-size:1.8cqi}
+.why-page .why-links {gap:14px}
+.why-page .why-links .why-btn {font-size:14px;padding:14px 17px;min-height:48px}
+.why-page .try-movie {font-size:13px;gap:6px}
+.why-page .try-movie b {width:24px;height:24px}
+.why-page .chapter, .why-page .movie-grid {gap:4%}
+.why-page .wrap {width:90%}
+.why-page .sample {width:90%}
+.why-page .why-row {grid-template-columns:68px 29% 1fr 26px}
+.why-page .board .art {top:0}
+}
+@media(max-width:810px){
+.why-page .wrap {width:min(88%,590px)}
+.why-page .why-stage {grid-template-columns:100%;text-align:center}
+.why-page .why-intro {padding:clamp(30px,6cqi,50px) 4cqi 0}
+.why-page .why-intro p {font-size:clamp(16px,3.6cqi,21px);margin:19px auto 0;max-width:35em;padding:0 2cqi}
+.why-page .why-stage .label, .why-page .why-links {justify-content:center}
+.why-page .why-links {margin-top:23px;gap:20px}
+.why-page .why-links .why-btn {font-size:15px}
+.why-page .why-stage .label {font-size:12px;margin-bottom:15px}
+.why-page .why-art {width:min(85%,510px);justify-self:center;margin:20px auto -3%}
+.why-page h1 {font-size:min(11.95cqi,81px)}
+html[dir=rtl] .why-page h1 {font-size:min(13.9cqi,82px)}
+.why-page .chapter, .why-page .movie-grid, .why-page .safe {grid-template-columns:100%;gap:42px}
+.why-page .why-copy h2, .why-page .cinema h2, .why-page .safe h2, .why-page h2 {font-size:clamp(36px,8.4vw,56px)}
+.why-page .label {font-size:12px;margin-bottom:14px}
+.why-page .more {margin-top:18px}
+.why-page .modes {margin-bottom:36px}
+.why-page .modes button {padding:13px 22px}
+.why-page .board {padding-top:25%;max-width:510px;width:100%;margin:auto}
+.why-page .board .art {top:-3%}
+.why-page .board .love {width:27%;top:1%}
+.why-page .sample {font-size:clamp(14px,3.6vw,18px);padding:5%}
+.why-page .sampletop {font-size:1.35em}
+.why-page #movie {border-radius:22px}
+.why-page .movie-side:before {width:117%;box-shadow:none;background:#0a1939}
+.why-page .popcorn {margin-top:0}
+.why-page .ticket {padding:22px 20px}
+.why-page .ticketline:before {left:-33px}
+.why-page .ticketline:after {right:-33px}
+.why-page .why-row {grid-template-columns:52px 1fr 26px;gap:7px 12px;align-items:start;padding-block:22px}
+.why-page .why-list {margin-top:32px}
+.why-page .why-row img {grid-row:span 2}
+.why-page .why-row p {grid-column:2/4;line-height:1.55}
+.why-page .why-row h3 {font-size:22px}
+.why-page .why-row i {grid-column:3;grid-row:1;line-height:1}
+.why-page .safe {gap:18px}
+.why-page .plane {width:54%;max-width:220px;justify-self:start}
+.why-page .closing {gap:2%;padding-top:45px;grid-template-columns:1.5fr 1fr}
+.why-page .closing>div {padding-bottom:48px}
+.why-page .badges {gap:9px;margin-top:23px}
+.why-page .badges img {height:auto;width:100%}
+.why-page .badges a:first-child {width:44%}
+.why-page .badges a:last-child {width:49%}
+}
+@media(max-width:550px){
+.why-page .why-intro {padding-inline:3cqi}
+.why-page .why-intro p {max-width:29em;padding:0 2cqi}
+.why-page .why-links {gap:13px}
+.why-page .why-links .why-btn {font-size:14px;padding:12px 16px;gap:7px}
+.why-page .modes {width:100%;gap:0;padding:4px}
+.why-page .modes button {font-size:clamp(12px,3.5vw,16px);padding:13px 2px;flex:1;white-space:nowrap}
+.why-page .board {padding-top:26%}
+.why-page .deskset {gap:5px}
+.why-page .deskset button {font-size:13px}
+.why-page .sampletop img {width:32px}
+.why-page .sample {border-radius:17px}
+.why-page .dimensions {font-size:13px;gap:4px}
+.why-page .tickethead {gap:12px}
+.why-page .tickethead img {width:47px}
+.why-page .tickethead small {font-size:11px}
+.why-page .tickethead h3 {font-size:clamp(17px,5vw,23px)}
+.why-page .ticket {padding:22px 17px}
+.why-page .ticketline:before {left:-30px}
+.why-page .ticketline:after {right:-30px}
+.why-page .choices {gap:5px}
+.why-page .choices button {font-size:clamp(12px,3.4vw,16px);border-radius:10px}
+.why-page .why-row {grid-template-columns:43px 1fr 20px;gap:7px 12px}
+.why-page .why-row h3 {font-size:20px}
+.why-page .why-row p {font-size:15px}
+.why-page #movie .pick, .why-page #result {font-size:14px}
+.why-page .closing {display:flex;align-items:center;flex-direction:column;text-align:center}
+.why-page .closing>div {padding-bottom:10px}
+.why-page .hello {width:min(69%,260px);align-self:center;margin-bottom:-15%}
+.why-page .badges {width:100%;max-width:310px;justify-content:center}
+.why-page .why-copy h2, .why-page .cinema h2, .why-page .safe h2, .why-page h2 {font-size:clamp(33px,8.7vw,50px)}
+.why-page .closing h2 {font-size:clamp(38px,10.8vw,53px)}
+}
+@media(max-width:360px){.why-page .why-links {gap:13px;flex-direction:column}
+.why-page .why-intro p {font-size:15px}
+.why-page .why-art {margin-top:7px}
+.why-page .sample {font-size:13px}
+.why-page .sampletop {font-size:17px}
+.why-page .dimensions {font-size:12px}
+.why-page .line {font-size:12px}
+.why-page .why-btn {font-size:14px}
+.why-page .ticket {padding-inline:14px}
+.why-page .why-row {gap:8px;grid-template-columns:37px 1fr 21px}
+.why-page .ticketline:before {left:-27px}
+.why-page .ticketline:after {right:-27px}}
+@media(min-width:811px) {
+  :lang(fr) .why-page h1 {font-size:5.63cqi}
+}
+@media(max-width:810px) {
+  .why-page .why-row.difference-row:nth-child(n) {padding:22px 0}
+  .why-page .why-links .why-btn {min-height:46px}
+}
+@media(max-width:550px) {
+  .why-page .related {align-items:start;flex-direction:column}
+  .why-page .why-links {row-gap:14px}
+  .why-page .why-links a {max-width:100%}
+  .why-page .tickethead img {flex:none}
+  .why-page .outcome {min-height:3.5em}
+}
+@media(max-width:360px) {
+  .why-page .modes button {font-size:11.5px;padding-inline:0}
+  .why-page .choices button {font-size:11.5px;letter-spacing:-.04em}
+}
+/* Center a real app capture on the sharing control it explains. */
+body.orbit-why:has(#sharing[open]) {overflow:hidden}
+#sharing {padding:0;border:none;color:var(--ink);border-radius:26px;width:min(840px,92vw);max-height:90vh;max-height:90dvh}
+#sharing::backdrop {background:#050914c9}
+.why-page .sharing-panel {background:var(--pale);display:grid;grid-template-columns:1fr 49%;grid-template-rows:1fr 1fr;column-gap:5%;padding:58px 5% 0}
+.why-page .sharing-panel form {position:absolute;inset-inline-end:12px;top:10px}
+.why-page .sharing-panel button {display:grid;place-items:center;border-radius:50%;background:#fff;width:40px;height:40px;font-size:28px}
+.why-page .sharing-panel h3 {align-self:end;line-height:1.08;font-size:clamp(28px,3.3vw,45px);letter-spacing:-.045em}
+.why-page .sharing-panel img {grid-area:1/2/3/3;width:100%;height:min(51vw,410px);object-fit:cover;object-position:top;border:7px solid #11192f;border-bottom:0;border-radius:36px 36px 0 0}
+.why-page .sharing-panel p {padding-bottom:30px}
+@media(max-width:670px) {
+  .why-page .sharing-panel {display:block;padding-inline:7%}
+  .why-page .sharing-panel p {margin-top:10px;padding-bottom:22px}
+  .why-page .sharing-panel img {max-width:330px;margin-inline:auto;height:min(82vw,360px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .why-page *, .why-page *:before, .why-page *:after {transition:none!important;animation:none!important}
+}

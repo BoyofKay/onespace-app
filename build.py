@@ -43,6 +43,7 @@ import qa_design as qa
 from website_art import replace_ui_icons
 qa.register(_GLOSSARY)
 from home_story import HOME
+from why_story import WHY
 for _row in HOME.values():
     for _idx, _lang in enumerate(('es','fr','de'), 2):
         _GLOSSARY[_lang][_row[0]] = _row[_idx]
@@ -182,6 +183,10 @@ def head(page, title, title_ar, desc, desc_ar=''):
         link('index.html#get-the-app','Get the app','حمّل التطبيق')
     ]
     home = page == 'index.html'
+    why = page == 'compare.html'
+    if why:
+        menu.insert(0, f'<a href="./">{T(*HOME["home"][:2])}</a>')
+        menu[-1] = link('#get-the-app', 'Get the app', 'حمّل التطبيق')
     if home:
         menu.insert(0, f'<a class="ob-home" href="#home" aria-current="page">{T(*HOME["home"][:2])}</a>')
     dk = K(desc, desc_ar or desc)
@@ -226,18 +231,18 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <link rel="stylesheet" href="assets/os.css">{analytics}
 <script type="application/ld+json">{site_ld}</script>
 </head>
-<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ''}>
+<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ' class="orbit-home orbit-why"' if why else ''}>
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
-  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="./#get-the-app" data-track="nav_get_app">{N('Get the app')}</a></nav>
+  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="{'#get-the-app' if why else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a></nav>
   <div class="actions">
     <details class="os-intl-languages"><summary aria-label="Languages / اللغات">🌐 Language</summary><div class="os-intl-languages-list"><a href="{canonical}" data-language-switch="en" lang="en">English</a><a href="{BASE}ar/{'' if page == 'index.html' else page}" data-language-switch="ar" lang="ar">العربية</a><a href="{BASE}es/{'' if page == 'index.html' else page}" data-language-switch="es" lang="es">Español</a><a href="{BASE}fr/{'' if page == 'index.html' else page}" data-language-switch="fr" lang="fr">Français</a><a href="{BASE}de/{'' if page == 'index.html' else page}" data-language-switch="de" lang="de">Deutsch</a></div></details>
-    <a class="btn btn-primary btn-sm nav-join" href="./#get-the-app" data-track="nav_get_app">{N('Get the app')}</a>
+    <a class="btn btn-primary btn-sm nav-join" href="{'#get-the-app' if why else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </div></header>
-<main id="main">
+<main id="main"{' class="why-page"' if why else ''}>
 '''
 
 
@@ -1116,24 +1121,36 @@ def differentiation_section():
 
 
 def page_compare():
-    h = head('compare.html', 'Why OneSpace is different — connected sharing, planning and decisions', 'لماذا يختلف OneSpace — مشاركة وتخطيط وقرارات مترابطة',
-             'Discover the difference: smart sharing into unified lists, two-way collaboration, side-by-side choices, trips and occasion budgets in one private couples app.',
-             'اكتشف الفرق: مشاركة ذكية إلى قوائم موحدة، وتعاون بين الشريكين، ومقارنة الخيارات، وتخطيط الرحلات وميزانيات المناسبات في تطبيق خاص للأزواج.')
-    return h + page_hero('Why OneSpace', 'لماذا OneSpace',
-                         'Beyond connection: plan and decide together.', 'أكثر من التواصل: خططا وقررا معًا.',
-                         'Emotional connection is only part of a shared life. OneSpace brings your ideas, comparisons, two-way discussions, decisions and plans together in one private space for two.',
-                         'التواصل العاطفي جزء من حياتكما المشتركة، وليس كل شيء. يجمع OneSpace الأفكار والمقارنات والنقاشات المتبادلة والقرارات والخطط في مساحة واحدة خاصة بكما.') + \
-       differentiation_section() + f"""
-<section class="difference-compare" aria-labelledby="compare-tools-title"><div class="wrap">
-  <div class="sec-head center">
-    {T('The real comparison', 'المقارنة الفعلية', 'span', 'eyebrow')}
-    {T('Separate tools or one connected space?', 'أدوات متفرقة أم مساحة مترابطة؟', 'h2', '', 'id="compare-tools-title"')}
-    {T('Chats, notes and calendars are useful on their own. OneSpace is designed to keep a couple’s decisions and follow-up alongside the details.', 'المحادثات والملاحظات والتقويمات مفيدة كلٌّ على حدة. أما OneSpace فيربط قراراتكما ومتابعتها بالتفاصيل التي تخصها.', 'p', 'lead')}
-  </div>
-  {compare_table()}
-  <p class="muted center" style="margin-top:18px">{T('This compares everyday workflows, not an exhaustive audit of other apps. Features and integrations can vary by product.', 'هذه مقارنة لطرق الاستخدام اليومية، وليست مراجعة شاملة للتطبيقات الأخرى. قد تختلف المزايا والتكاملات من تطبيق لآخر.')}</p>
-</div></section>
-""" + story_case_cards(['sofa-that-both-of-us-chose', 'course-together-across-time-zones']) + value_grid() + cta_band() + foot()
+    """One set of examples, with all choices and results localized at build time."""
+    h = head('compare.html', *WHY['title'][:2], *WHY['description'][:2])
+    styles = """<link rel="stylesheet" href="assets/orbit.css">
+<link rel="stylesheet" href="assets/why.css">
+<script src="assets/orbit.js" defer></script>
+<script src="assets/why.js" defer></script>"""
+    h = h.replace('</head>', styles + '\n</head>')
+
+    # Short example labels have their own keys so they cannot rewrite the navigation.
+    slots = {}
+    for name, (en, ar, *_) in WHY.items():
+        key = 'why.' + name
+        if name in ('title', 'description'):
+            continue
+        if name in ('examples', 'choices', 'alt', 'close'):
+            attr = 'alt' if name == 'alt' else 'aria-label'
+            slots[name + '_attr'] = f'{attr}="{escape(en)}" data-i18n-attr="{attr}:{key}"'
+            AR[key] = ar
+        else:
+            slots[name] = f'<span data-i18n="{key}">{escape(en)}</span>'
+            AR[key] = escape(ar)
+
+    alt, ar_alt = HOME['scrapbook-alt'][:2]
+    slots['screenshot_attr'] = f'alt="{escape(alt)}" data-i18n-attr="alt:{K(alt, ar_alt)}"'
+    slots['apple_badge'] = store_badge(APP_STORE_URL, 'store_iphone_appstore',
+                                       'app-store-en.svg', 'Download on the App Store', 120, 40)
+    slots['google_badge'] = store_badge(PLAY_URL, 'store_android_play',
+                                        'google-play-en.png', 'Get it on Google Play', 478, 142)
+    template = (ROOT / 'content' / 'why.html.in').read_text(encoding='utf-8')
+    return h + template.format_map(slots) + foot().replace('href="./#get-the-app"', 'href="#get-the-app"')
 
 
 def orbit_pose(name):
@@ -2378,11 +2395,11 @@ def main():
                 (ROOT / 'v4-tutorial.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
-    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
+    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','why.css','why.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
     for f in list(ROOT.glob('*.html')) + [p for lang in ('ar',)+NEW_LANGS for p in (ROOT/lang).rglob('*.html')] + list(p for p in ROOT.glob('*/index.html') if p.parent.name not in ('ar','es','fr','de')):
         t = f.read_text(encoding='utf-8')
         t = replace_ui_icons(t)
-        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
+        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|why\.css|why\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
         f.write_text(u, encoding='utf-8')
     # ChatGPT business profile verification belongs only on the canonical homepage.
     homepage = ROOT / 'index.html'

@@ -1,0 +1,186 @@
+<section class="rim" id="why">
+<div class="why-stage">
+<div class="why-intro">
+<div class="label">{eyebrow}</div>
+<h1><span>{title_a}</span> <span>{title_b}<em>.</em></span></h1>
+<p>{lead}</p>
+<div class="why-links"><a class="why-btn" href="#the-difference">{explore} <span aria-hidden="true">↓</span></a><a class="try-movie" href="#movie"><b aria-hidden="true"></b>{movie_cta}</a></div>
+</div>
+<picture class="why-art">
+  <source media="(max-width: 720px)" srcset="/assets/orbit/orbit-pip-small.webp">
+  <img fetchpriority="high" {alt_attr} src="assets/orbit/orbit-pip.webp" width="1447" height="1087">
+</picture>
+</div></section>
+<div id="the-difference">
+<section class="stories wrap">
+<div class="modes" role="group" {examples_attr}>
+<button type="button" data-mode="0" aria-pressed="true" aria-controls="own">{solo}</button>
+<button type="button" data-mode="1" aria-pressed="false" aria-controls="together">{together}</button>
+<button type="button" data-mode="2" aria-pressed="false" aria-controls="apart">{apart}</button>
+</div>
+<article id="own" class="chapter">
+<div class="why-copy">
+<div class="label">{personal}</div>
+<h2>{desk_a}<br><strong>{desk_b}</strong></h2>
+<p>{desk_intro}</p>
+<p>{desk_body}</p>
+<div class="related"><a class="more" href="on-my-own.html">{solo_link} <i aria-hidden="true">↗</i></a>
+  <a class="story-link" href="scenarios.html#story-a-move-without-forty-tabs">{solo_read} <i aria-hidden="true">↗</i></a></div>
+</div>
+<div class="board sky">
+<div class="art thought"></div>
+<div class="sample desk">
+<div class="sampletop" id="pick-a-desk">{pick_desk}<img alt="" src="assets/space/decision.webp" loading="lazy"></div>
+<div class="dimensions">{space} <bdi>110 {cm}</bdi></div>
+<div class="deskset" role="group" aria-labelledby="pick-a-desk">
+<button type="button" data-desk="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
+ <ellipse cx="50" cy="62" rx="44" ry="4" fill="#172850" opacity=".07"/>
+ <path d="M14.5 32L11.5 61M88.5 61L85.5 32" stroke="#80513b" stroke-width="5.4" stroke-linecap="round"/>
+ <path d="M16.5 24L5.5 34H94.5L83.5 24Z" fill="#bb8356"/>
+ <rect x="5.5" y="33" width="89" height="5" rx="1.4" fill="#80513b"/>
+ <rect x="53.166666666666664" y="38" width="32.25" height="11" rx="2" fill="#bb8356"/>
+ <rect x="66.16666666666667" y="41.3" width="7" height="2" rx="1" fill="#80513b"/>
+ <rect x="38" y="4" width="31" height="20" rx="2" fill="#192d55"/>
+ <rect x="40" y="6" width="27" height="16" rx="1" fill="#54b5ed"/>
+ <path d="M40 22l9-8 7 4 11-8v12H40Z" fill="#2856a5" opacity=".5"/>
+ <path d="M53 23v5m-7 0h14" stroke="#192d55" stroke-width="2.8" stroke-linecap="round"/>
+ <path d="M28 21Q19 20 19 10Q29 11 28 21M28 21Q27 11 34 10Q36 19 28 21" fill="#098e6a"/>
+ <path d="M23 20H34L32 29H25Z" fill="#ff834d"/>
+ </svg> <b>{ash}</b><span>120 {cm}</span><small><bdi>{usd150}</bdi></small></button>
+<button type="button" data-desk="1" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
+ <ellipse cx="50" cy="62" rx="44" ry="4" fill="#172850" opacity=".07"/>
+ <path d="M20.0 32L17.0 61M83.0 61L80.0 32" stroke="#8d5223" stroke-width="5.4" stroke-linecap="round"/>
+ <path d="M22.0 24L11.0 34H89.0L78.0 24Z" fill="#ecb56e"/>
+ <rect x="11.0" y="33" width="78" height="5" rx="1.4" fill="#8d5223"/>
+ <rect x="51.333333333333336" y="38" width="29.5" height="11" rx="2" fill="#ecb56e"/>
+ <rect x="64.33333333333333" y="41.3" width="7" height="2" rx="1" fill="#8d5223"/>
+ <rect x="38" y="4" width="31" height="20" rx="2" fill="#192d55"/>
+ <rect x="40" y="6" width="27" height="16" rx="1" fill="#6992fb"/>
+ <path d="M40 22l9-8 7 4 11-8v12H40Z" fill="#2856a5" opacity=".5"/>
+ <path d="M53 23v5m-7 0h14" stroke="#192d55" stroke-width="2.8" stroke-linecap="round"/>
+ <path d="M28 21Q19 20 19 10Q29 11 28 21M28 21Q27 11 34 10Q36 19 28 21" fill="#098e6a"/>
+ <path d="M23 20H34L32 29H25Z" fill="#ff834d"/>
+ </svg> <b>{oak}</b><span>105 {cm}</span><small><bdi>{usd125}</bdi></small></button>
+<button type="button" data-desk="2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
+ <ellipse cx="50" cy="62" rx="44" ry="4" fill="#172850" opacity=".07"/>
+ <path d="M24.0 32L21.0 61M79.0 61L76.0 32" stroke="#b27d51" stroke-width="5.4" stroke-linecap="round"/>
+ <path d="M26.0 24L15.0 34H85.0L74.0 24Z" fill="#f6d9a7"/>
+ <rect x="15.0" y="33" width="70" height="5" rx="1.4" fill="#b27d51"/>
+ <rect x="50.0" y="38" width="27.5" height="11" rx="2" fill="#f6d9a7"/>
+ <rect x="63.0" y="41.3" width="7" height="2" rx="1" fill="#b27d51"/>
+ <rect x="38" y="4" width="31" height="20" rx="2" fill="#192d55"/>
+ <rect x="40" y="6" width="27" height="16" rx="1" fill="#68cfc2"/>
+ <path d="M40 22l9-8 7 4 11-8v12H40Z" fill="#2856a5" opacity=".5"/>
+ <path d="M53 23v5m-7 0h14" stroke="#192d55" stroke-width="2.8" stroke-linecap="round"/>
+ <path d="M28 21Q19 20 19 10Q29 11 28 21M28 21Q27 11 34 10Q36 19 28 21" fill="#098e6a"/>
+ <path d="M23 20H34L32 29H25Z" fill="#ff834d"/>
+ </svg> <b>{birch}</b><span>95 {cm}</span><small><bdi>{usd160}</bdi></small></button>
+</div>
+<div class="outcome" aria-live="polite"><div hidden>{wide}</div><div>{fits}</div><div hidden>{narrow}</div></div>
+</div></div>
+</article>
+<article id="together" class="chapter" hidden>
+<div class="why-copy">
+<div class="label">{occasion}</div>
+<h2>{birthday_a}<br><strong>{birthday_b}</strong></h2>
+<p>{gift_intro}</p>
+<p>{gift_body}</p>
+<div class="related"><a class="more" href="occasions.html">{gift_link} <i aria-hidden="true">↗</i></a>
+  <a class="story-link" href="scenarios.html#story-sofa-that-both-of-us-chose">{together_read} <i aria-hidden="true">↗</i></a></div>
+</div>
+<div class="board sand"><img class="prop love" alt="" src="assets/orbit/connect.webp" width="512" height="512" loading="lazy">
+<div class="sample budget">
+<div class="sampletop">{budget}<img src="assets/space/occasions.webp" loading="lazy" alt=""></div>
+<div class="balance" role="status" aria-atomic="true"><bdi id="cash"><span>{usd70}</span><span hidden>{usd35}</span></bdi> {left}</div>
+<div class="meter" aria-hidden="true"><div id="meter"></div></div>
+<div class="line">{camera}<bdi>{usd130}</bdi></div>
+<div class="line"><span id="wishlist">{wishlist}</span><span id="reserved" hidden>{planned}</span><bdi>{usd35}</bdi></div>
+<button type="button" class="why-btn" id="reserve" aria-pressed="false"><span>{add}</span><span hidden>{remove}</span></button>
+</div></div>
+</article>
+<article id="apart" class="chapter" hidden>
+<div class="why-copy">
+<div class="label">{letters}</div>
+<h2>{letter_a}<br><strong>{letter_b}</strong></h2>
+<p>{letter_intro}</p>
+<p>{letter_body}</p>
+<div class="related"><a class="more" href="long-distance.html">{letter_link} <i aria-hidden="true">↗</i></a>
+  <a class="story-link" href="scenarios.html#story-course-together-across-time-zones">{apart_read} <i aria-hidden="true">↗</i></a></div>
+</div>
+<div class="board rose">
+<div class="art letter"></div>
+<div class="sample mail">
+<div class="sampletop">{first_day}<img src="assets/space/letters.webp" loading="lazy" alt=""></div>
+<div aria-live="polite" aria-atomic="true"><div id="sealed"><p>{sealed}</p><img class="why-seal" src="assets/space/sealed.webp" loading="lazy" alt=""></div>
+<div id="openLetter" hidden><p>{monday}</p><blockquote>{letter_text}</blockquote></div></div>
+<button type="button" class="why-btn" id="time"><span>{open}</span><span hidden>{replay}</span></button>
+</div></div>
+</article>
+</section>
+
+<section id="movie">
+<div class="wrap movie-grid">
+<div class="cinema">
+<div class="label">{experiences}</div>
+<h2>{movie_a} <strong>{movie_b}</strong></h2>
+<p>{movie_body}</p>
+<a class="more" href="watchlists.html">{watch_link} <i aria-hidden="true">↗</i></a>
+</div>
+<div class="movie-side">
+<div class="art popcorn"></div>
+<div class="ticket">
+<div class="tickethead"><img alt="" src="assets/space/filmnight.webp" loading="lazy"><div><small>{try_movie}</small><h3>{movie_name}</h3></div></div>
+<div class="ticketline"></div>
+<p class="pick">{partner} <b>{yes}</b></p>
+<div class="choices" role="group" {choices_attr}><button type="button" aria-pressed="false">{yes}</button><button type="button" aria-pressed="false">{maybe}</button><button type="button" aria-pressed="false">{no}</button></div>
+<div id="result" aria-live="polite"><div>{turn}</div><div hidden>{mutual}</div><div hidden>{later}</div><div hidden>{no_match}</div></div>
+</div></div></div>
+</section>
+
+<section class="comparison wrap" aria-labelledby="compare-tools-title">
+<div class="label">{practice}</div>
+<h2 id="compare-tools-title">{saved_a} <strong>{saved_b}</strong></h2>
+<div class="why-list">
+<a class="difference-row why-row" href="smart-sharing.html">
+  <img src="assets/space/inbox.webp" loading="lazy" width="74" height="74" alt="">
+  <h3>{shop}</h3><p>{shop_body}</p><i aria-hidden="true">↗</i>
+</a>
+<a class="difference-row why-row" href="trips.html">
+  <img src="assets/space/trips.webp" loading="lazy" width="74" height="74" alt="">
+  <h3>{flight}</h3><p>{flight_body}</p><i aria-hidden="true">↗</i>
+</a>
+<a class="difference-row why-row" href="watchlists.html">
+  <img src="assets/space/jazz.webp" loading="lazy" width="74" height="74" alt="">
+  <h3>{music}</h3><p>{music_body}</p><i aria-hidden="true">↗</i>
+</a>
+<a class="difference-row why-row" href="memories.html">
+  <img src="assets/space/scrapbook.webp" loading="lazy" width="74" height="74" alt="">
+  <h3>{photo}</h3><p>{photo_body}</p><i aria-hidden="true">↗</i>
+</a>
+</div></section>
+</div>
+<section class="why-privacy">
+<div class="wrap safe">
+<div class="art plane"></div>
+<div><div class="label">{privacy}</div>
+<h2>{private}</h2>
+<p>{privacy_body}</p>
+<div class="related">
+  <a class="more" id="view-sharing" href="assets/app/en/home/scrapbook.webp">{view_sharing} <i aria-hidden="true">↗</i></a>
+  <a class="story-link" href="privacy.html">{privacy_link} <i aria-hidden="true">↗</i></a>
+</div>
+<dialog id="sharing" aria-labelledby="sharing-title">
+  <div class="sharing-panel">
+    <form method="dialog"><button type="submit" {close_attr}>×</button></form>
+    <h3 id="sharing-title">{sharing_title}</h3>
+    <p>{sharing_info}</p>
+    <img src="assets/app/en/home/scrapbook.webp" width="709" height="1536" loading="lazy" {screenshot_attr}>
+  </div>
+</dialog></div>
+</div>
+</section>
+<section id="get-the-app"><div class="wrap closing">
+<div><h2>{tagline_a}<br>{tagline_b}</h2>
+<div class="badges">{apple_badge}{google_badge}</div></div>
+<img class="hello" alt="" src="assets/orbit/wave.webp" width="512" height="512" loading="lazy">
+</div></section>
