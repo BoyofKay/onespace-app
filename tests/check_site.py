@@ -57,6 +57,17 @@ class Inspect(HTMLParser):
                 self.refs.append((tag, ref))
         if tag == "img" and "alt" not in values:
             raise AssertionError("Image without alt text")
+        if tag == "img" and "/snip/" in values.get("src", ""):
+            # The importer saves lossy VP8 WebP crops. Keep the reserved
+            # geometry accurate on the first scroll to #get-the-app.
+            asset = ROOT / values["src"].lstrip("/")
+            header = asset.read_bytes()[:30]
+            if header[12:16] != b"VP8 " or header[23:26] != b"\x9d\x01\x2a":
+                raise AssertionError(f"Check dimensions for new crop format: {asset.name}")
+            for attr, offset in (("width", 26), ("height", 28)):
+                pixels = int.from_bytes(header[offset:offset + 2], "little") & 0x3fff
+                if values.get(attr) != str(pixels):
+                    raise AssertionError(f"{asset.name} must reserve {attr}={pixels} before loading")
 
 
 def main():

@@ -557,7 +557,7 @@ html[dir="rtl"] .city b, html[dir="rtl"] .clocks b, html[dir="rtl"] .slot time {
 .device video { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 35px; display: block; background: #F6F8FC; }
 .stage .fan ~ .t1 { top: 40%; inset-inline-start: -3%; } .stage .fan ~ .t2 { bottom: 4%; inset-inline-end: -2%; }
 .snip { margin-top: 12px; border-radius: 14px; overflow: hidden; border: 1px solid var(--line); box-shadow: var(--shadow-s); }
-.snip img { display: block; width: 100%; }
+.snip img { display: block; width: 100%; height: auto; }
 .playground[data-pg="midnight"] h3, .playground[data-pg="mono"] h3 { color: #fff; }
 .playground[data-pg="midnight"] .ticks li, .playground[data-pg="mono"] .ticks li { color: #C8D1E3; }
 .playground[data-pg="midnight"] .more, .playground[data-pg="mono"] .more { color: #9CC9FF; }
@@ -826,7 +826,8 @@ html[lang="ar"] .serif, html[lang="ar"] .promise { font-family:var(--font-ar); f
 @media(prefers-reduced-motion:reduce){.menu .drop-panel a{transition:none;}}
 
 /* Clear store availability — no false Google Play or App Store download promises. */
-.store-arrival{padding:87px 0 93px;background:linear-gradient(155deg,#F8FBF9 0%,#FFF8F4 100%);scroll-margin-top:90px;}
+/* The section's top padding already clears the sticky header. */
+.store-arrival{padding:87px 0 93px;background:linear-gradient(155deg,#F8FBF9 0%,#FFF8F4 100%);}
 .store-arrival .sec-head{max-width:860px;margin:0 auto 36px;}
 .store-arrival .sec-head h2{line-height:1.13;margin:14px auto;}
 .store-arrival .lead{max-width:730px;margin:0 auto;}
@@ -842,7 +843,7 @@ html[lang="ar"] .serif, html[lang="ar"] .promise { font-family:var(--font-ar); f
 .access-notice p{font-size:16px;line-height:1.65;color:var(--ink-2);max-width:84ch;margin:0 0 9px}
 .access-notice a{color:var(--teal);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .store-arrival-note{font-size:12px;color:var(--muted);text-align:center;margin:22px 0 0;line-height:1.7;}
-@media(max-width:720px){.store-arrival{padding:65px 0 72px}.store-arrival-grid{gap:14px}.store-arrival-card{padding:16px}}
+@media(max-width:720px){.store-arrival{padding:80px 0 72px}.store-arrival-grid{gap:14px}.store-arrival-card{padding:16px}}
 
 /* Five-language selector; uses the same theme tokens as the public website. */
 .os-intl-languages{position:relative;z-index:60;font-size:13px}
