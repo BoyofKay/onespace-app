@@ -53,19 +53,17 @@
   var here = '@' + location.pathname.replace(/^\/(ar|es|fr|de)\//, '/').replace(/\.html$/, '/');
   // Conversion clicks use canonical page paths (e.g. cta/join@/watchlists/); no UTM tokens are sent.
   document.addEventListener('click', function (e) {
-    var t = e.target.closest && e.target.closest('[data-track],[data-theme-pick],[data-view],[data-next],a[href]');
+    var t = e.target.closest && e.target.closest('[data-track],[data-theme-pick],[data-view],a[href]');
     if (!t) return;
     if (t.hasAttribute('data-track')) return track('cta/' + t.getAttribute('data-track') + here);
     if (t.hasAttribute('data-theme-pick')) return track('theme/' + t.getAttribute('data-theme-pick'));
     if (t.hasAttribute('data-view')) {
-      if (!e.isTrusted) return;  // 'Next step' clicks the tab itself; counted once as -next
+      if (!e.isTrusted) return;
       var g = t.closest('[data-views]');
-      return track('demo/' + (g ? g.getAttribute('data-views') : 'view') + '-' + t.getAttribute('data-view'));
+      return track('preview/' + (g ? g.getAttribute('data-views') : 'view') + '-' + t.getAttribute('data-view'));
     }
-    if (t.hasAttribute('data-next')) return track('demo/' + t.getAttribute('data-next') + '-next');
     var h = t.getAttribute('href') || '';
     if (/(?:^|\/)join(?:\.html|\/)(?:[?#]|$)|#founding/.test(h)) track('cta/join' + here);
-    else if (/(?:^|\/)how-it-works(?:\.html|\/)(?:[?#]|$)|#tour/.test(h)) track('cta/demo' + here);
     else if (/^mailto:/.test(h)) track('email/' + h.slice(7).split('@')[0].replace(/[^a-z]/gi, '') + here);
     else if (/^https?:/.test(h) && t.host !== location.host) track('outbound/' + t.host);
   }, true);
@@ -255,7 +253,7 @@
   if (burger && menu) burger.addEventListener('click', function () {
     var wasOpen = menu.classList.contains('open');
     closeMega(false);
-    if (!wasOpen) { menu.classList.add('open'); burger.setAttribute('aria-expanded', 'true'); }
+    if (!wasOpen) { menu.classList.add('open'); menu.scrollTop = 0; burger.setAttribute('aria-expanded', 'true'); }
     syncBackdrop();
   });
   $$('.drop > button').forEach(function (b) {
@@ -313,102 +311,57 @@
     window.addEventListener('hashchange', followStoreJump);
   }
 
-  // ---------- Theme switcher (phones) ----------
+  // ---------- Light and dark appearance preview ----------
   $$('[data-theme-pick]').forEach(function (b) {
     b.addEventListener('click', function () {
       var theme = b.getAttribute('data-theme-pick');
-      var scope = b.closest('[data-theme-scope]') || document;
-      $$('.phone[data-themable]', scope).forEach(function (p) { p.setAttribute('data-theme', theme); });
+      var scope = b.closest('[data-theme-scope]');
+      if (!scope || (theme !== 'light' && theme !== 'dark')) return;
       $$('[data-theme-pick]', scope).forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
       $$('.playground', scope).forEach(function (p) { p.setAttribute('data-pg', theme); });
-      var pal = b.getAttribute('data-palette');
-      if (pal) $$('img[data-theme-img]', scope).forEach(function (img) {
-        ['en', 'ar'].forEach(function (l) {
-          var cur = img.getAttribute('data-' + l + '-src') || '';
-          img.setAttribute('data-' + l + '-src', cur.replace(/_[A-Za-z]+\.webp$/, '_' + pal + '.webp'));
-        });
-        img.setAttribute('src', img.getAttribute(lang === 'ar' ? 'data-ar-src' : 'data-en-src'));
+    });
+  });
+
+  $$('[data-paper-pick]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var gallery = b.closest('.playground');
+      if (!gallery) return;
+      gallery.dataset.style = b.dataset.paperPick;
+      $$('[data-paper-pick]', gallery).forEach(function (item) {
+        item.setAttribute('aria-pressed', String(item === b));
       });
     });
   });
 
-  // ---------- Segmented views, including the accessible six-step wizard ----------
+  // ---------- Home page examples and appearance preview ----------
   $$('[data-views]').forEach(function (group) {
     var name = group.getAttribute('data-views');
     var buttons = $$('[data-view]', group);
-    var wizard = name === 'tour' ? group.closest('[data-demo-wizard]') : null;
-    var previous = wizard && $('[data-demo-prev]', wizard);
-    var next = $('[data-next="' + name + '"]');
-    function show(v, moveFocus) {
-      var index = buttons.findIndex(function (b) { return b.getAttribute('data-view') === v; });
-      if (index < 0) return;
-      buttons.forEach(function (b, n) {
-        var selected = n === index;
-        b.setAttribute('aria-selected', selected ? 'true' : 'false');
-        if (wizard) b.tabIndex = selected ? 0 : -1;
-      });
-      if (buttons.length > 2 && index === buttons.length - 1 && !group.dataset.finished) {
-        group.dataset.finished = '1'; track('demo/' + name + '-finished');
+    var panels = $$('[data-view-of="' + name + '"]');
+    buttons.forEach(function (button, index) {
+      if (group.getAttribute('role') === 'tablist') {
+        button.tabIndex = button.getAttribute('aria-selected') === 'true' ? 0 : -1;
+        button.addEventListener('keydown', function (e) {
+          var rtl = root.dir === 'rtl';
+          var step = e.key === 'ArrowRight' ? (rtl ? -1 : 1) : e.key === 'ArrowLeft' ? (rtl ? 1 : -1) : 0;
+          if (!step && e.key !== 'Home' && e.key !== 'End') return;
+          e.preventDefault();
+          var to = e.key === 'Home' ? 0 : e.key === 'End' ? buttons.length - 1 :
+            (index + step + buttons.length) % buttons.length;
+          buttons[to].click();
+          buttons[to].focus();
+        });
       }
-      $$('[data-view-of="' + name + '"]').forEach(function (el) {
-        el.hidden = el.getAttribute('data-view-name') !== v;
+      button.addEventListener('click', function () {
+        var selected = button.getAttribute('data-view');
+        buttons.forEach(function (item) {
+          item.setAttribute('aria-selected', item === button ? 'true' : 'false');
+          if (group.getAttribute('role') === 'tablist') item.tabIndex = item === button ? 0 : -1;
+        });
+        panels.forEach(function (panel) {
+          panel.hidden = panel.getAttribute('data-view-name') !== selected;
+        });
       });
-      if (wizard) {
-        var current = $('[data-demo-current]', wizard);
-        var progress = $('[data-demo-progress]', wizard);
-        var track = $('.demo-progress-track', wizard);
-        if (current) current.textContent = String(index + 1);
-        if (progress) progress.style.width = (100 * (index + 1) / buttons.length) + '%';
-        if (track) track.setAttribute('aria-valuenow', String(index + 1));
-        if (previous) previous.disabled = index === 0;
-        if (next) {
-          next.textContent = index === buttons.length - 1
-            ? (lang === 'ar' ? 'ابدأ مجددًا ↺' :
-              (lang === 'es' ? 'Volver a empezar ↺' : lang === 'fr' ? 'Recommencer ↺' : lang === 'de' ? 'Noch einmal ↺' : 'Explore again ↺'))
-            : (lang === 'ar' ? 'التالي ←' :
-              (lang === 'es' ? 'Siguiente →' : lang === 'fr' ? 'Suivant →' : lang === 'de' ? 'Weiter →' : 'Next →'));
-        }
-        var hash = '#step-' + (index + 1);
-        if (location.hash !== hash && window.history && window.history.replaceState) {
-          history.replaceState(null, '', location.pathname + location.search + hash);
-        }
-      }
-      if (moveFocus) buttons[index].focus();
-    }
-    buttons.forEach(function (b) {
-      b.addEventListener('click', function () { show(b.getAttribute('data-view'), false); });
-    });
-    if (wizard) {
-      group.addEventListener('keydown', function (e) {
-        if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Home','End'].includes(e.key)) return;
-        e.preventDefault();
-        var i = buttons.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
-        var direction = (document.documentElement.dir === 'rtl' ? -1 : 1);
-        if (e.key === 'ArrowRight') i += direction;
-        else if (e.key === 'ArrowLeft') i -= direction;
-        else if (e.key === 'ArrowDown') i++;
-        else if (e.key === 'ArrowUp') i--;
-        else if (e.key === 'Home') i = 0;
-        else if (e.key === 'End') i = buttons.length - 1;
-        i = Math.max(0, Math.min(buttons.length - 1, i));
-        show(buttons[i].getAttribute('data-view'), true);
-      });
-      if (previous) previous.addEventListener('click', function () {
-        var i = buttons.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
-        if (i > 0) show(buttons[i-1].getAttribute('data-view'), true);
-      });
-      var savedStep = /^#step-([1-6])$/.exec(location.hash);
-      if (savedStep) show('s' + (Number(savedStep[1]) - 1), false);
-      window.addEventListener('hashchange', function () {
-        var match = /^#step-([1-6])$/.exec(location.hash);
-        if (match) show('s' + (Number(match[1]) - 1), false);
-      });
-    }
-    if (next) next.addEventListener('click', function () {
-      var i = buttons.findIndex(function (b) { return b.getAttribute('aria-selected') === 'true'; });
-      var j = wizard ? (i === buttons.length - 1 ? 0 : i + 1) : (i + 1) % buttons.length;
-      show(buttons[j].getAttribute('data-view'), !!wizard);
-      if (!wizard) buttons[j].focus();
     });
   });
 

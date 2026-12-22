@@ -39,6 +39,9 @@ from arabic_copy_overrides import revise
 from full_localization import NEW_LANGS, LANGS, build_locales, GLOSSARY as _GLOSSARY
 import faq_master  # 27 Nov 2026: one FAQ for website and app (content/faq/*.json)
 faq_master.register_translations(_GLOSSARY)
+import qa_design as qa
+from website_art import replace_ui_icons
+qa.register(_GLOSSARY)
 from launch_enrichment import STORY_UI, FAQ_MORE, GUIDE_MORE
 from journeys_apart_01 import JOURNEYS as J_APART_1
 from journeys_apart_02 import JOURNEYS as J_APART_2
@@ -91,7 +94,6 @@ def K(en, ar):
 # ------------------------------------------------------------------ shell
 NAV = [
     ('features.html', 'Features', 'المزايا'),
-    ('how-it-works.html', 'Demo', 'العرض'),
     ('tutorials.html', 'Tutorials', 'الدروس'),
     ('guides.html', 'Guides', 'الأدلة'),
     ('faq.html', 'FAQ', 'الأسئلة'),
@@ -116,7 +118,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
         """One typographic navigation system — no emoji tile/card grid."""
         panel_id = 'mega-' + ('features' if label == 'Features' else 'couples' if label == 'Who it’s for' else 'learn')
         cur = ' aria-current="page"' if page in pages else ''
-        group_html = ''.join(
+        group_html = qa.nav_groups(T) if label == 'Features' else ''.join(
             '<section class="mega-section">'
             + T(heading, heading_ar, 'h3', 'mega-section-label')
             + '<div class="mega-links">' + ''.join(mega_link(item) for item in items) + '</div></section>'
@@ -135,34 +137,6 @@ def head(page, title, title_ar, desc, desc_ar=''):
                 f'<div class="mega-inner">{intro}<div class="mega-sections">{group_html}</div></div>'
                 '</div></div>')
 
-    feature_by_slug = {d['slug']: (d['slug'], d['icon'], d['nav'][0], d['nav'][1], d['navd'][0], d['navd'][1]) for d in DEEP}
-    # Feature navigation describes the in-app workflows. Competitive positioning
-    # is a separate top-level "Why OneSpace" destination, not a feature.
-    groups_features = [
-        ('Collect & share', 'اجمعا وشاركا', [
-            ('smart-sharing.html','', 'Smart sharing & unified lists', 'مشاركة ذكية وقوائم موحّدة',
-             'From any app into one list for both', 'من أي تطبيق إلى قائمة واحدة لكليكما'),
-            feature_by_slug['watchlists.html'],
-            feature_by_slug['everyday.html'],
-            feature_by_slug['memories.html'],
-        ]),
-        ('Plan & decide', 'خططا وقررا', [
-            ('decide-together.html','', 'Compare options together', 'قارنا الخيارات معًا',
-             'Prices, specs, both opinions, one decision', 'الأسعار والمواصفات ورأي كل منكما وقرار واحد'),
-            feature_by_slug['trips.html'],
-            feature_by_slug['occasions.html'],
-        ]),
-        ('Connect & care', 'تواصلا واهتما', [
-            ('connect-care.html#letters','', 'Love letters', 'رسائل الحب',
-             'Write now; open on a chosen day', 'اكتبا الآن وافتحا في يوم تختارانه'),
-            ('connect-care.html#gestures','', 'A little love', 'لمسة حب',
-             'Personal gestures in your own words', 'لفتات خاصة بكلماتكما'),
-            ('connect-care.html#checkins','', 'Daily check-ins', 'التواصل اليومي',
-             'Know how your partner is doing', 'اطمئنا على أحوال بعضكما'),
-            ('connect-care.html#journal','', 'Feelings journal', 'يوميات المشاعر',
-             'Make space for your feelings', 'مساحة للتعبير عن المشاعر'),
-        ]),
-    ]
     groups_couples = [
         ('Find your rhythm', 'اختارا ما يناسب حياتكما', [
             ('long-distance.html','', 'Living apart','متباعدان',
@@ -185,10 +159,10 @@ def head(page, title, title_ar, desc, desc_ar=''):
         ]),
     ]
     menu = [
-        drop('Features','المزايا',groups_features,
+        drop('Features','المزايا',None,
              ('features.html','connect-care.html') + tuple(d['slug'] for d in DEEP),
              'Explore the app','اكتشف التطبيق',
-             'Everything, in one shared space','كل تفاصيل حياتكما في مساحة واحدة',
+             *qa.WORDS['intro'][:2],
              ('features.html','See all features','عرض كل المزايا')),
         link('compare.html','Why OneSpace','لماذا OneSpace'),
         drop('Who it’s for',_nov_ar('Who it’s for'),groups_couples,
@@ -196,7 +170,6 @@ def head(page, title, title_ar, desc, desc_ar=''):
              'Built for your life',_nov_ar('Built for your life'),
              'Together, apart or on your own',_nov_ar('Together, apart or on your own'),
              ('scenarios.html','See real-life stories',_nov_ar('See real-life stories'))),
-        link('how-it-works.html','Demo','العرض'),
         drop('Learn','تعلّم',groups_learn,
              ('guides.html','tutorials.html','scenarios.html','faq.html','whats-new.html') + tuple(g['slug'] for g in GUIDES),
              'Learn OneSpace','تعرّف على OneSpace',
@@ -236,7 +209,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <meta property="og:type" content="website">
 <meta property="og:image" content="{BASE}assets/press/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#14213D">
+<meta name="theme-color" content="#155BF5">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
@@ -246,7 +219,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <link rel="stylesheet" href="assets/os.css">{analytics}
 <script type="application/ld+json">{site_ld}</script>
 </head>
-<body>
+<body data-paper-home="{qa.paper_for(page)}">
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
@@ -281,7 +254,7 @@ def foot():
       </div>
       <p class="footer-social-note">{T('Social channels coming soon', 'حسابات التواصل الاجتماعي قريبًا')}</p>
     </div>
-    {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('how-it-works.html', 'Interactive demo', 'العرض التفاعلي'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد'), ('whats-new.html#status', 'Availability', 'التوفر')])}
+    {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد'), ('whats-new.html#status', 'Availability', 'التوفر')])}
     {col('Who it’s for', _nov_ar('Who it’s for'), [('long-distance.html', 'Living apart', 'متباعدان'), ('living-together.html', 'Living together', 'تحت سقف واحد'), ('on-my-own.html', 'On my own', _nov_ar('On my own'))])}
     {col('Help', 'المساعدة', [('guides.html', 'Guides', _nov_ar('Guides')), ('faq.html', 'FAQ', 'الأسئلة الشائعة'), ('support.html', 'Contact & support', 'التواصل والدعم'), ('support.html#signin', "Can't sign in?", 'لا تستطيع الدخول؟'), ('share-kit.html', 'Share kit', 'مواد المشاركة')])}
     {col('Legal', 'قانوني', [('privacy.html', 'Privacy policy', 'سياسة الخصوصية'), ('terms.html', 'Terms of use', 'شروط الاستخدام'), ('delete-account.html', 'Delete your account', 'حذف حسابك')])}
@@ -355,12 +328,13 @@ def store_section():
 
 def cta_band(h2='Ready when you are.', h2_ar=_nov_ar('Ready when you are.'),
              lead='Start on your own, or invite your partner when you’re ready.',
-             lead_ar=_nov_ar('Start on your own, or invite your partner when you’re ready.')):
+             lead_ar=_nov_ar('Start on your own, or invite your partner when you’re ready.'),
+             secondary=('features', 'Explore features')):
     return f'''<section><div class="wrap"><div class="band reveal"><div class="cta-band">
   <div>{T(h2, h2_ar, 'h2')}{T(lead, lead_ar, 'p', 'lead')}</div>
   <div class="cta-row" style="justify-content:flex-end">
     <a class="btn btn-primary" href="./#get-the-app" data-track="cta_get_app">{N('Get the app')}</a>
-    <a class="btn btn-ghost" href="how-it-works.html">{T('Try the demo', 'جرّب العرض')}</a>
+    <a class="btn btn-ghost" href="{secondary[0]}.html" data-track="more_{secondary[0]}">{N(secondary[1])}</a>
   </div>
 </div></div></div></section>'''
 
@@ -379,10 +353,10 @@ def app_head(sub=TAGLINE, sub_ar=_nov_ar(TAGLINE), bell=True):
 
 
 def nav_bar(on='today'):
-    items = [('today', '📅', 'Today', 'اليوم'), ('remember', '🔖', 'Remember', 'تذكّر'), ('coordinate', '🧭', 'Coordinate', 'نسّق'),
-             ('connect', '♡', 'Connect', 'تواصل'), ('smart-details', '⌕', 'Search & Notifications', 'البحث والإشعارات'), ('me', '👤', 'Me', 'أنا')]
+    active = {'remember': 'library', 'coordinate': 'plan'}.get(on, on)
     return '<div class="nav-b">' + ''.join(
-        f'<span class="{"on" if k == on else ""}"><i>{i}</i>{T(e, a)}</span>' for k, i, e, a in items) + '</div>'
+        f'<span class="{"on" if k == active else ""}"><i>{qa.art("tab-"+k,17)}</i>{qa.text(T,k)}</span>'
+        for k in qa.TABS) + '</div>'
 
 
 def row(icon, title, title_ar, sub='', sub_ar='', value='', value_ar='', small='', small_ar='', extra=''):
@@ -578,70 +552,7 @@ SCREENS = {'today': scr_today, 'ourspace': scr_ourspace, 'quickadd': scr_quickad
            'activity': scr_activity, 'arabic': scr_arabic, 'memories': scr_memories}
 
 
-def _bar(title, title_ar):
-    return f'<div class="app-head"><b style="font-size:15px">← {T(title, title_ar)}</b></div>'
-
-
-def bubble(text, text_ar, mine=False, who=''):
-    side = 'margin-inline-start:auto;background:var(--p);color:#fff' if mine else 'background:var(--pcard)'
-    w = f'<div style="font-size:9px;opacity:.75">{who}</div>' if who else ''
-    return f'<div style="max-width:78%;border-radius:14px;padding:7px 10px;{side};box-shadow:0 4px 10px -8px rgba(0,0,0,.4)">{w}{T(text, text_ar)}</div>'
-
-
-def scr_demo_note():
-    return f"""{_bar('Note', 'ملاحظة')}<div class="body">
-  {T('Weekend away ideas', 'أفكار لعطلة نهاية الأسبوع', 'div', 'greet')}<div class="sub">📌 {T('Pinned · shared with Lina', 'مثبتة · مشتركة مع لينا')}</div>
-  <div class="pc" style="line-height:1.6">{T('<b>Somewhere quiet, 2 nights</b><br>• Banff — stars and the mountains<br>• Muskoka — a lake cabin, canoe at sunrise<br>• Budget around $800', '<b>مكان هادئ، ليلتان</b><br>• بانف — النجوم والجبال<br>• موسكوكا — كوخ على البحيرة وتجديف عند الشروق<br>• الميزانية نحو 800 دولار')}</div>
-  <div class="pc">{row('🔗', 'Banff stargazing tour', 'جولة مراقبة النجوم في بانف', 'link · added by Lina', 'رابط · أضافته لينا')}</div>
-  <div class="pc" style="background:color-mix(in srgb,var(--p) 12%,var(--pcard))">{row('🧭', 'Create from this → Activity', 'أنشئ من هذه ← نشاط', 'Turn the ideas into options to compare', 'حوّل الأفكار إلى خيارات للمقارنة')}</div>
-</div>{nav_bar('remember')}"""
-
-
-def scr_demo_activity():
-    return f"""{_bar('Activity', 'النشاط')}<div class="body">
-  {T('Weekend away', 'عطلة نهاية الأسبوع', 'div', 'greet')}<div class="sub">{T('Exploring · Fri 28 Nov · 2 options', 'قيد البحث · الجمعة 28 نوفمبر · خياران')}</div>
-  <div class="pc"><h4>⚖️ {T('Options', 'الخيارات')}</h4>
-    {row('🏔', 'Banff, 2 nights', 'بانف، ليلتان', 'Omar ♥ · Lina ?', 'عمر ♥ · لينا ؟', '$760', '760 دولار')}
-    {row('🛶', 'Muskoka, 2 nights', 'موسكوكا، ليلتان', 'Omar ? · Lina ?', 'عمر ؟ · لينا ؟', '$540', '540 دولار')}</div>
-  <div class="pc"><h4>📎 {T('Linked', 'مرتبط')}</h4>{row('📝', 'Weekend away ideas', 'أفكار لعطلة نهاية الأسبوع', 'Note', 'ملاحظة')}</div>
-  <div class="pc" style="background:color-mix(in srgb,var(--p) 12%,var(--pcard))">{row('🔔', 'Lina was asked to pick', 'طُلب من لينا الاختيار', 'Shows in her Needs your attention', 'يظهر في «يحتاج انتباهك» لديها')}</div>
-</div>{nav_bar('coordinate')}"""
-
-
-def scr_demo_chat():
-    return f"""{_bar('Our conversation', 'محادثتنا')}<div class="body" style="gap:7px">
-  {bubble('Banff looks magical — @Lina what do you think?', 'بانف تبدو ساحرة — @لينا ما رأيك؟', True)}
-  {bubble('🎙 Voice note · 0:14', '🎙 رسالة صوتية · 0:14', False, 'Lina')}
-  {bubble('Yes! But can we do Muskoka for your birthday?', 'نعم! لكن هل نجعل موسكوكا لعيد ميلادك؟', False, 'Lina')}
-  {bubble('Deal 🤝 Banff now, Muskoka in March', 'اتفقنا 🤝 بانف الآن وموسكوكا في مارس', True)}
-  <div class="pc">{row('♥', 'Lina picked Banff', 'اختارت لينا بانف', 'Both of you agree', 'كلاكما متفقان')}</div>
-  <div class="pc" style="display:flex;gap:6px;align-items:center;margin-top:auto"><span style="flex:1;color:var(--pmuted)">{T('Write a message… type @ to mention', 'اكتب رسالة… اكتب @ للإشارة')}</span>🎙</div>
-</div>{nav_bar('coordinate')}"""
-
-
-def scr_demo_decision():
-    return f"""{_bar('Activity', 'النشاط')}<div class="body">
-  {T('Weekend away', 'عطلة نهاية الأسبوع', 'div', 'greet')}<div class="sub">✅ {T('Decided together', 'قررناها معًا')}</div>
-  <div class="pc" style="background:color-mix(in srgb,var(--p) 12%,var(--pcard))"><h4>✅ {T('Decision', 'القرار')}</h4>{row('🏔', 'Banff, 2 nights', 'بانف، ليلتان', 'Fri 28 – Sun 30 Nov', 'الجمعة 28 – الأحد 30 نوفمبر', '$760', '760 دولار')}</div>
-  <div class="pc"><h4>📎 {T('Linked items', 'العناصر المرتبطة')}</h4>
-    {row('📅', 'Calendar · Banff weekend', 'التقويم · عطلة بانف', 'Fri 28 Nov, all weekend', 'الجمعة 28 نوفمبر، طوال العطلة')}
-    {row('⏰', 'Reminder · book the hotel', 'تذكير · احجز الفندق', 'Omar · tomorrow 9:00 AM', 'عمر · غدًا 9:00 ص')}
-    {row('📝', 'Weekend away ideas', 'أفكار لعطلة نهاية الأسبوع', 'Note', 'ملاحظة')}</div>
-</div>{nav_bar('coordinate')}"""
-
-
-def scr_demo_connect():
-    return f"""{_bar('A little love', 'لمسة حب')}<div class="body">
-  <div class="pc" style="text-align:center;padding:16px 12px"><div style="font-size:38px">🤗</div>{T('Send Lina a hug', 'أرسل لينا حضنًا', 'b')}
-    <div class="pc" style="margin-top:8px;text-align:start;background:var(--pbg)">{T('“Can’t wait for our stars weekend.”', '«لا أطيق الانتظار لعطلة النجوم.»')}</div>
-    <div style="margin-top:8px;background:var(--p);color:#fff;border-radius:12px;padding:8px;font-weight:800">{T('Send', 'أرسل')}</div></div>
-  <div class="pc"><h4>📸 {T('Afterwards: keep the memory', 'بعدها: احفظا الذكرى')}</h4>{row('🌌', 'Under the Banff stars', 'تحت نجوم بانف', 'Story · 8 photos · Sun 30 Nov', 'قصة · 8 صور · الأحد 30 نوفمبر')}{row('📍', 'Banff moved to “Been there”', 'انتقلت بانف إلى «زرناه»', 'Our places', 'أماكننا')}</div>
-</div>{nav_bar('connect')}"""
-
-
 SCREENS.update({'share': scr_share, 'watch': scr_watch, 'contacts': scr_contacts})
-SCREENS.update({'demo_note': scr_demo_note, 'demo_activity': scr_demo_activity, 'demo_chat': scr_demo_chat,
-                'demo_decision': scr_demo_decision, 'demo_connect': scr_demo_connect})
 
 
 # ------------------------------------------------------------------ real app screenshots (v7)
@@ -683,8 +594,7 @@ def device(name, alt, alt_ar, cls='', fallback='', themed=False):
 REAL = {  # illustration key -> robot screenshot name
     'today': 'today', 'ourspace': 'connect', 'quickadd': 'quickadd', 'counters': 'counters', 'places': 'places_map',
     'trip': 'trip', 'love': 'love', 'letter': 'letters', 'occasion': 'occasion', 'activity': 'decision',
-    'memories': 'memories', 'demo_note': 'notes', 'demo_activity': 'activity', 'demo_chat': 'activity_chat',
-    'demo_decision': 'decision', 'demo_connect': 'love'}
+    'memories': 'memories'}
 
 
 def screen(key, theme, alt, alt_ar, cls='', real=None, themable=True):
@@ -737,7 +647,7 @@ def cities_panel():
     return f"""<div class="cities">
     <div class="split" style="gap:40px;align-items:start">
       <div>{T('A day in two cities', 'يوم في مدينتين', 'span', 'eyebrow')}{T('5,700 km, one shared day.', '5,700 كم، ويوم مشترك واحد.', 'h3', '', 'style="font-size:30px;margin:10px 0 0"')}
-        <svg class="route" viewBox="0 0 400 120" aria-hidden="true"><path class="arc" d="M30 95 Q200 -20 370 95" fill="none" stroke="#F3A27E" stroke-width="2.5"/><circle cx="30" cy="95" r="7" fill="#F3A27E"/><circle cx="370" cy="95" r="7" fill="#7FC4CC"/><text x="200" y="40" text-anchor="middle" font-size="22">✈️</text></svg>
+        <svg class="route" viewBox="0 0 400 120" aria-hidden="true"><path class="arc" d="M30 95 Q200 -20 370 95" fill="none" stroke="#FF9B34" stroke-width="2.5"/><circle cx="30" cy="95" r="7" fill="#FF9B34"/><circle cx="370" cy="95" r="7" fill="#155BF5"/><image href="/assets/space/flight.webp" x="182" y="10" width="36" height="36" aria-hidden="true"/></svg>
         <div class="city-row"><div class="city">{T('Toronto · Omar', 'تورونتو · عمر')}<b>12:14 PM</b><span>☀️ 18° · {T('lunchtime', 'وقت الغداء')}</span></div><div class="city">{T('London · Lina', 'لندن · لينا')}<b>5:14 PM</b><span>🌧 9° · {T('good time to talk', 'وقت مناسب للحديث')}</span></div></div>
         <a class="btn btn-primary" style="margin-top:24px" href="long-distance.html">{T('OneSpace for long distance →', 'OneSpace للعلاقات عن بُعد ←')}</a></div>
       <div class="day">
@@ -791,10 +701,6 @@ def solo_section():
 </div></section>"""
 
 
-PALETTES = [('clean', 'cleanLight'), ('coral', 'oneSpace'), ('rose', 'softRose'), ('teal', 'oceanTeal'), ('sage', 'sageGarden'),
-            ('lavender', 'lavenderDusk'), ('sand', 'desertSand'), ('midnight', 'midnightBlue'), ('mono', 'monochrome')]
-
-
 def hero_devices():
     if not has_shot('today'):
         return phone(scr_today(True), 'clean', label='OneSpace Today screen for a couple living apart',
@@ -802,19 +708,8 @@ def hero_devices():
     return ('<div class="fan">'
             + device('counters', 'Counters', 'العدّادات', 'd2')
             + device('places_map', 'Our places on a map', 'أماكننا على الخريطة', 'd3')
-            + device('today', 'OneSpace Today screen for a couple living apart', 'شاشة اليوم في OneSpace لزوجين متباعدين', 'd1 lg')
+            + device('calendar', 'Calendar', 'التقويم', 'd1 lg')
             + '</div>')
-
-
-def theme_wall():
-    if not has_shot('themes/today_cleanLight'):
-        return ''
-    figs = ''.join(f'<figure>{device("themes/today_" + p, "Today in " + n, "اليوم بسمة " + na, "")}<figcaption>{T(n, na)}</figcaption></figure>'
-                   for (k, p), (n, na) in zip(PALETTES, [('Clean Light', 'فاتح نقي'), ('Coral & Teal', 'مرجاني وفيروزي'), ('Soft Rose', 'وردي ناعم'),
-                                                       ('Ocean Teal', 'فيروزي المحيط'), ('Sage Garden', 'حديقة المريمية'), ('Lavender Dusk', 'غسق الخزامى'),
-                                                       ('Desert Sand', 'رمال الصحراء'), ('Midnight Blue', 'أزرق منتصف الليل'), ('Monochrome', 'أحادي اللون')]))
-    return f'''<section class="tint"><div class="wrap"><div class="sec-head center">{T('Nine themes, the real app', 'تسع سمات من التطبيق الحقيقي', 'span', 'eyebrow')}{T('Which one feels like you two?', 'أيها يشبهكما؟', 'h2')}</div>
-  <div class="wall theme-wall-grid reveal">{figs}</div><p class="center" style="margin-top:22px"><a class="btn btn-ghost" href="how-it-works.html">{T('Try the demo', 'جرّب العرض')}</a></p></div></section>'''
 
 
 ONE_LIST = [  # (icon, kind, kind_ar, [(app, its list)], onespace, onespace_ar, link)
@@ -874,7 +769,7 @@ def compare_table(limit=None):
 def value_grid():
     cards = ''.join(f"""<a class="card link value reveal" href="{d['slug']}"><span class="vi">{d['icon']}</span>{T(d['nav'][0], d['nav'][1], 'h3')}{T(d['navd'][0], d['navd'][1], 'p')}<span class="more">{T('See how →', 'شاهد كيف ←')}</span></a>""" for d in DEEP)
     extra = [('long-distance.html', '🌍', 'Made for distance', 'مصمم للمسافة', 'Two clocks, reunion countdowns, sealed letters', 'ساعتان وعدّ للقاء ورسائل مغلقة'),
-             ('features.html#remember', '⏳', 'Counters that understand dates', 'عدّادات تفهم التواريخ', 'The day itself and its anniversary, with progress', 'اليوم نفسه وذكراه، مع التقدم'),
+             ('features.html#counters', '⏳', 'Counters that understand dates', 'عدّادات تفهم التواريخ', 'The day itself and its anniversary, with progress', 'اليوم نفسه وذكراه، مع التقدم'),
              ('connect-care.html', '♡', 'Connect & care', 'التواصل والاهتمام', 'Letters, gestures, daily check-ins and a feelings journal', 'رسائل ولفتات وتواصل يومي ويوميات المشاعر')]
     cards += ''.join(f"""<a class="card link value reveal" href="{h}"><span class="vi">{i}</span>{T(e, a, 'h3')}{T(de, da, 'p')}<span class="more">{T('See how →', 'شاهد كيف ←')}</span></a>""" for h, i, e, a, de, da in extra)
     return f"""<section id="why"><div class="wrap">
@@ -938,11 +833,15 @@ def deep_page(d):
 SHOW_AI_REVIEW_PREVIEW = True
 
 
-def connect_care_preview():
-    return f'''<section class="connection-showcase" id="connect-care-showcase">
+def connect_care_preview(feature_index=False):
+    album = ''
+    if feature_index:
+        album = (f'      <div class="wrap qa-albums"><h3>{qa.text(T,"stories")}</h3>'
+                 + qa.items(T, 'connect', {'scrapbooks','selfies','experiences'}) + '</div>')
+    return f'''<section class="connection-showcase" id="connect-care-showcase" data-paper="connect">
       <div class="wrap connection-layout" id="connect">
         <div class="connection-copy">
-          {T('CONNECT & CARE', 'التواصل والاهتمام', 'span', 'eyebrow')}
+          {qa.text(T,'connect','span','eyebrow')}
           {T('Stay close. Plan life together.', 'ابقيا قريبين، وخططا لحياتكما معًا.', 'h2')}
           {T('Love letters, personal gestures, daily check-ins and a feelings journal help you connect. OneSpace goes further — share ideas, discuss options and make plans together.', 'رسائل الحب ولمسات الاهتمام والتواصل اليومي ويوميات المشاعر تبقيكما على تواصل. ويذهب OneSpace أبعد من ذلك لتتشاركا الأفكار وتناقشا الخيارات وتخططا معًا.', 'p', 'lead')}
           <div class="connection-links">
@@ -958,6 +857,7 @@ def connect_care_preview():
           {device('love','OneSpace love gestures — real app screenshot','لمسات الحب — لقطة حقيقية من التطبيق','sm')}
         </div>
       </div>
+{album}
     </section>'''
 
 
@@ -1018,7 +918,7 @@ def page_connect_care():
         'عبّر عن شعورك وما يشغل بالك حتى مع الانشغال أو البعد.',
         [('Daily reflection','take a moment to name how your day feels.','تأمل يومي','توقف قليلًا لتصف شعورك اليوم.'),
          ('Share what matters','give your partner context beyond a quick reply.','مشاركة مهمة','امنح شريكك صورة أوضح من مجرد رد سريع.')],
-        'ourspace','teal',tint=True,label='Real daily check-in screenshot from the demo couple',real='checkins.png') + \
+        'ourspace','teal',tint=True,label='Daily check-ins',real='checkins.png') + \
       feature_block('journal','FEELINGS JOURNAL','يوميات المشاعر',
         'Give your feelings somewhere to live.','امنح مشاعرك مكانًا تحتفظ به.',
         'Record thoughts and moods over time, and revisit them when you want to reflect on your day.',
@@ -1240,23 +1140,6 @@ def page_index():
     h = head('index.html', title, _nov_ar(title), description, _nov_ar(description))
     opening, closing = TAGLINE.split('. ', 1)
     opening_ar, closing_ar = _nov_ar(TAGLINE).split('. ', 1)
-    tabs = [
-        ('today', '📅', 'Today', 'اليوم', 'Open the app, know what matters.', 'افتح التطبيق واعرف ما يهم.',
-         [('What your partner sent while you were away', 'ما أرسله شريكك أثناء غيابك'), ('What needs your answer', 'ما يحتاج ردّك'), ('Two clocks and weathers when you live apart', 'ساعتان وطقسان حين تكونان متباعدين')], 'today', 'features.html#today'),
-        ('remember', '🔖', 'Remember', 'تذكّر', 'Your story, counted and kept.', 'قصتكما، محسوبة ومحفوظة.',
-         [('Counters for the day itself and its anniversary', 'عدّادات لليوم نفسه ولذكراه'), ('Your places on a map — been there and bucket list', 'أماكنكما على خريطة — ما زرتماه وقائمة الأحلام'), ('Notes, contact cards, memories and scrapbooks', 'ملاحظات وبطاقات تواصل وذكريات وألبومات')], 'counters', 'features.html#remember'),
-        ('coordinate', '🧭', 'Coordinate', 'نسّق', 'Decide together, without the back-and-forth.', 'قررا معًا دون أخذ ورد.',
-         [('One shared calendar, lists and reminders', 'تقويم وقوائم وتذكيرات مشتركة'), ('Compare options, talk it through, decide', 'قارنا الخيارات وتناقشا وقررا'), ('Trips with flights, packing and documents', 'رحلات بالطيران والتجهيز والمستندات')], 'activity', 'features.html#coordinate'),
-        ('connect', '♡', 'Connect', 'تواصل', 'Small, daily ways to feel close.', 'طرق يومية صغيرة للشعور بالقرب.',
-         [('A hug or “proud of you” in one tap, in your words', 'حضن أو «فخور بك» بنقرة وبكلماتك'), ('Letters sealed until the right day', 'رسائل مغلقة حتى اليوم المناسب'), ('A one-minute daily check-in', 'تواصل يومي في دقيقة')], 'love', 'features.html#connect'),
-        ('me', '👤', 'Me', 'أنا', 'Set it up your way.', 'اضبطه على طريقتك.',
-         [('Nine themes — try them on the phone', 'تسع سمات — جرّبها على الهاتف'), ('English and Arabic, right to left', 'العربية والإنجليزية من اليمين لليسار'), ('Private items, download your data, delete any time', _nov_ar('Private items, download your data, delete any time'))], 'ourspace', 'features.html#me'),
-    ]
-    btns = ''.join(f'<button class="step" type="button" role="tab" data-view="{k}" aria-selected="{"true" if i == 0 else "false"}"><b>{ic} {T(e, ar)}</b>{T(t, tar)}</button>'
-                   for i, (k, ic, e, ar, t, tar, _, _, _) in enumerate(tabs))
-    views = ''.join(f'<div data-view-of="tabs" data-view-name="{k}"{" hidden" if i else ""}>{(device("themes/today_cleanLight", "Today tab", ar, themed=True) if k == "today" and has_shot("themes/today_cleanLight") else device(k, e + " tab", ar, fallback=phone(SCREENS[sc](), "clean", label=e + " tab", label_ar=ar)))}'
-                    f'<ul class="ticks" style="max-width:320px">{"".join(f"<li>{T(x, y)}</li>" for x, y in pts)}</ul><a class="more" href="{href}" style="font-weight:700">{T("More about " + e + " →", "المزيد عن " + ar + " ←")}</a></div>'
-                    for i, (k, ic, e, ar, t, tar, pts, sc, href) in enumerate(tabs))
     marquee_items = [('🛒', 'Groceries for Friday · 4 left', 'مشتريات الجمعة · بقي 4'), ('💍', 'Anniversary in 12 days', 'الذكرى بعد 12 يومًا'), ('💌', 'A letter opens on Saturday', 'رسالة تُفتح يوم السبت'),
                      ('🏔', 'Lina picked Banff', 'اختارت لينا بانف'), ('🤗', 'Omar sent a hug', 'أرسل عمر حضنًا'), ('✈️', 'YYZ → IST · packing 7/12', 'تورونتو ← إسطنبول · التجهيز 7/12'),
                      ('🧾', 'Internet bill due Thursday', 'فاتورة الإنترنت الخميس'), ('📍', 'Santorini added to the bucket list', 'أُضيفت سانتوريني إلى قائمة الأحلام'), ('🎂', 'Gift ideas: 3 shortlisted', 'أفكار هدايا: 3 في القائمة'),
@@ -1272,14 +1155,13 @@ def page_index():
     toast_data = ''.join(f'<template data-toast><span class="e">{i}</span><div>{T(a, b, "b")}{T(c, d)}</div></template>' for i, a, b, c, d in toasts)
     return h + f"""
 <section class="hero-xl"><div class="wrap hero-grid">
-  <span class="floaty" style="left:4%;top:12%">♥</span><span class="floaty" style="left:44%;top:78%;animation-delay:-3s">✦</span><span class="floaty" style="right:4%;top:70%;animation-delay:-6s;color:var(--coral)">♥</span>
   <div>
     {N('Plans, decisions and memories', 'span', 'eyebrow')}
     <h1>{T(opening + '.', opening_ar + '.')} <span class="serif accent">{T(closing, closing_ar)}</span></h1>
     <p class="lead">{N('Plan your week, compare options and keep the stories behind your photos. Use your own private space or share plans with a partner. Made for')} <b class="rotator" style="color:var(--teal)">{rot}</b></p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app')}</a>
-      <a class="btn btn-ghost" href="how-it-works.html" data-track="hero_demo">▶ {T('Try the demo', 'جرّب العرض')}</a>
+      <a class="btn btn-ghost" href="features.html" data-track="hero_features">{N('Explore features')}</a>
     </div>
     <div class="avatars" style="max-width:360px;margin-top:30px"><span class="av o">O</span><span class="av-line"></span><span class="av l">L</span></div>
     <div class="trust">{N('Private by design')}{T('No ads, no data selling', 'بلا إعلانات ولا بيع للبيانات')}{T('English & العربية', 'العربية والإنجليزية')}</div>
@@ -1338,25 +1220,15 @@ def page_index():
   <div data-view-of="live" data-view-name="solo" hidden>{solo_panel()}</div>
 </div></section>
 
-<section id="tour" data-theme-scope><div class="wrap"><div class="playground" data-pg="clean">
-  <div class="sec-head center">{T('Try it right here', 'جرّبه هنا', 'span', 'eyebrow')}<h2>{T('Five tabs.', 'خمسة تبويبات.')} <span class="serif accent">{T('Nine moods.', 'تسعة أمزجة.')}</span></h2>
-  {T('Tap a tab, then pick a theme — the phone and this whole section change, just like the real app.', 'انقر على تبويب ثم اختر سمة — يتغير الهاتف وهذا القسم كله، تمامًا كما في التطبيق.', 'p', 'lead')}</div>
-  <div class="tour tour3">
-    <div class="steps" role="tablist" data-views="tabs">{btns}</div>
-    <div class="stage" style="padding-top:0">{views}</div>
-    <div><h3 style="margin-bottom:12px">{T('Pick a theme', 'اختر سمة')}</h3><div class="swatches">{swatches()}</div>
-    {('<div style="margin-top:20px">' + device('themes/love_cleanLight', 'A little love in the chosen theme', 'لمسة حب بالسمة المختارة', 'sm', themed=True) + '</div>') if has_shot('themes/love_cleanLight') else ''}</div>
-  </div>
-</div></div></section>
-
-{theme_wall()}
+{qa.tour(T)}
+{qa.appearance(T)}
 {smart_utilities()}
 <section class="warm"><div class="wrap">
   <p class="promise reveal">{T('“Your relationship isn’t content. Nothing you put in OneSpace is shown to anyone but the two of you — no feed, no followers, no ads, and never sold.”', '«علاقتكما ليست محتوى. لا يُعرض شيء تضعانه في OneSpace إلا لكما — بلا منشورات ولا متابعين ولا إعلانات، ولا يُباع أبدًا.»')}</p>
   <p class="center muted" style="margin-top:14px">— {T('Our promise', 'وعدنا')}</p>
   <div class="numbers">
-    <div class="reveal"><b>2</b>{T('people per space', 'شخصان لكل مساحة')}</div><div class="reveal"><b>5</b>{T('simple tabs', 'تبويبات بسيطة')}</div>
-    <div class="reveal"><b>9</b>{T('themes', 'سمات')}</div><div class="reveal"><b>2</b>{T('languages', 'لغتان')}</div><div class="reveal"><b>0</b>{T('ads, ever', 'إعلانات، أبدًا')}</div>
+    <div class="reveal"><b>2</b>{T('people per space', 'شخصان لكل مساحة')}</div><div class="reveal"><b>4</b>{T('simple tabs', 'تبويبات بسيطة')}</div>
+    <div class="reveal"><b>2</b>{qa.text(T, 'display')}</div><div class="reveal"><b>2</b>{T('languages', 'لغتان')}</div><div class="reveal"><b>0</b>{T('ads, ever', 'إعلانات، أبدًا')}</div>
   </div>
 </div></section>
 
@@ -1371,14 +1243,6 @@ def page_index():
 <script type="application/ld+json">{json.dumps(app_ld)}</script>
 """ + foot()
 
-
-
-def swatches():
-    themes = [('clean', '#3768BA', 'Clean Light', 'فاتح نقي'), ('coral', '#E8745A', 'Coral & Teal', 'مرجاني وفيروزي'), ('rose', '#BA688B', 'Soft Rose', 'وردي ناعم'),
-              ('teal', '#1F6E78', 'Ocean Teal', 'فيروزي المحيط'), ('sage', '#5E8C61', 'Sage Garden', 'حديقة المريمية'), ('lavender', '#8A6FC2', 'Lavender Dusk', 'غسق الخزامى'),
-              ('sand', '#B98348', 'Desert Sand', 'رمال الصحراء'), ('midnight', '#4A80D8', 'Midnight Blue', 'أزرق منتصف الليل'), ('mono', '#62646B', 'Monochrome', 'أحادي اللون')]
-    pal = dict(PALETTES)
-    return ''.join(f'<button class="swatch" type="button" data-theme-pick="{k}" data-palette="{pal[k]}" aria-pressed="{"true" if k == "clean" else "false"}"><i style="background:{c}"></i>{T(e, a)}</button>' for k, c, e, a in themes)
 
 
 def trust_card(i, c, h, har, p, par):
@@ -1396,43 +1260,13 @@ def feature_block(anchor, eyebrow, eyebrow_ar, h2, h2_ar, lead, lead_ar, items, 
 
 def page_features():
     h = head('features.html', 'Features — OneSpace', 'المزايا — OneSpace',
-             'Every OneSpace feature by tab: Today, Remember, Coordinate, Connect and Me — calendar, lists, trips, occasions, letters, counters, places and more.',
-             'كل مزايا OneSpace حسب التبويب: اليوم وتذكّر ونسّق وتواصل وأنا — التقويم والقوائم والرحلات والمناسبات والرسائل والعدّادات والأماكن وغيرها.')
-    jump = ''.join(f'<a class="chip" href="#{a}">{i} {T(e, ar)}</a>' for a, i, e, ar in [
-        ('today', '📅', 'Today', 'اليوم'), ('remember', '🔖', 'Remember', 'تذكّر'), ('coordinate', '🧭', 'Coordinate', 'نسّق'),
-        ('trips', '✈️', 'Trips', 'الرحلات'), ('occasions', '🎁', 'Occasions', 'المناسبات'), ('connect', '♡', 'Connect', 'تواصل'), ('me', '👤', 'Me', 'أنا')])
-    return h + page_hero('Features', 'المزايا', 'Everything you need, nothing you don’t.', _nov_ar('Everything you need, nothing you don’t.'),
-                         'OneSpace is organised the way life actually works: what is happening today, what you want to remember, what you need to coordinate, how you stay close, and how you like things set up. Use it on your own or with your partner.',
-                         _nov_ar('OneSpace is organised the way life actually works: what is happening today, what you want to remember, what you need to coordinate, how you stay close, and how you like things set up. Use it on your own or with your partner.'),
-                         extra=f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">{jump}</div>',
-                         headline_html=N('Everything you need,') + ' <span class="serif accent">' + T('nothing you don’t.', 'ولا شيء زائد.') + '</span>') + \
-        feature_block('today', 'Today', 'اليوم', 'Open the app, know what matters.', 'افتح التطبيق واعرف ما يهم.',
-                      'Today brings together what needs your answer, what your partner sent and the next seven days — shaped by whether you live on your own, together or apart.',
-                      _nov_ar('Today brings together what needs your answer, what your partner sent and the next seven days — shaped by whether you live on your own, together or apart.'),
-                      [('Your day, side by side', 'your plans, your partner’s and what you do together, in one day view.', _nov_ar('Your day, side by side'), _nov_ar('your plans, your partner’s and what you do together, in one day view.')),
-                       ('Since you were away', 'gestures, letters and updates you missed.', 'منذ غيابك', 'اللمسات والرسائل والتحديثات التي فاتتك.'),
-                       ('Needs your attention', 'votes, decisions and items assigned to you.', 'يحتاج انتباهك', 'التصويتات والقرارات والعناصر المسندة إليك.'),
-                       ('Two clocks & weather', 'when you live apart, see both cities at once.', 'ساعتان وطقس', 'حين تكونان متباعدين، شاهد المدينتين معًا.'),
-                       ('Quick add', 'a reminder, to-do, note, place or trip in two taps.', 'إضافة سريعة', 'تذكير أو مهمة أو ملاحظة أو مكان أو رحلة بنقرتين.'),
-                       ('Your shortcuts', 'pin the screens you use most.', 'اختصاراتك', 'ثبّت الشاشات التي تستخدمها كثيرًا.')], 'today', 'clean') + \
-        feature_block('remember', 'Remember', 'تذكّر', 'Your shared memory, organised.', 'ذاكرتكما المشتركة، منظمة.',
-                      'Counters for every special date, your places on a map, notes, contact cards and memories that become scrapbooks.',
-                      'عدّادات لكل تاريخ خاص، وأماكنكما على خريطة، وملاحظات، وبطاقات تواصل، وذكريات تصبح ألبومات.',
-                      [('Counters', 'days, weeks, months and years — the date itself and its anniversary, with progress bars.', 'العدّادات', 'أيام وأسابيع وأشهر وسنوات — التاريخ نفسه وذكراه، مع أشرطة تقدّم.'),
-                       ('Linked dates', 'see the time between two moments, like first date → wedding.', 'تواريخ مرتبطة', 'شاهد المدة بين لحظتين، مثل الموعد الأول ← الزفاف.'),
-                       ('Our places', 'been there and bucket list, pinned on a map, shared from Maps.', 'أماكننا', 'ما زرتماه وقائمة الأحلام، على خريطة، ومشاركة من الخرائط.'),
-                       ('Memories & scrapbooks', 'stories, a daily selfie calendar, scrapbooks you can both edit, save as PDF.', 'الذكريات والألبومات', _nov_ar('stories, a daily selfie calendar, scrapbooks you can both edit, save as PDF.')),
-                       ('Notes & contact cards', 'rich notes and the details you always need — sizes, the doctor, the plumber.', 'الملاحظات وبطاقات التواصل', 'ملاحظات منسقة والتفاصيل التي تحتاجها دائمًا — المقاسات والطبيب والسبّاك.')],
-                      'places', 'teal', rev=True, tint=True) + \
-        feature_block('coordinate', 'Coordinate', 'نسّق', 'Decide together, without the back-and-forth.', 'قررا معًا دون أخذ ورد.',
-                      'A shared calendar, lists and reminders — plus activities where you each mark the options you like and decide together.',
-                      'تقويم وقوائم وتذكيرات مشتركة — وأنشطة يحدد فيها كل منكما الخيارات التي تعجبه وتقرران معًا.',
-                      [('Calendar', 'one calendar with work days, days off and public holidays for your country — sent one way to your phone calendar if you like.', 'التقويم', _nov_ar('one calendar with work days, days off and public holidays for your country — sent one way to your phone calendar if you like.')),
-                       ('Who’s taking part', 'mark each event for you, your partner or both, in its own time zone.', _nov_ar('Who’s taking part'), _nov_ar('mark each event for you, your partner or both, in its own time zone.')),
-                       ('To-do lists & reminders', 'assign to one of you or both, with due dates and repeats.', 'المهام والتذكيرات', 'أسندها لأحدكما أو لكليكما، بمواعيد وتكرار.'),
-                       ('Activities', 'compare options, vote, talk it through with voice notes and @mentions, then decide.', 'الأنشطة', 'قارنا الخيارات وصوّتا وتحدثا بالرسائل الصوتية والإشارات ثم قررا.'),
-                       ('Nudge partner', 'a gentle reminder to your partner, without nagging.', _nov_ar('Nudge partner'), _nov_ar('a gentle reminder to your partner, without nagging.'))],
-                      'activity', 'sage') + \
+             *qa.WORDS['meta'][:2])
+    return (h + page_hero('Features', 'المزايا', 'Everything you need, nothing you don’t.', _nov_ar('Everything you need, nothing you don’t.'),
+                         *qa.WORDS['meta'][:2], extra=qa.jump_links(T),
+                         headline_html=N('Everything you need,') + ' <span class="serif accent">' + T('nothing you don’t.', 'ولا شيء زائد.') + '</span>') +
+        qa.chapter(T, 'today', T('Open the app, know what matters.', 'افتح التطبيق واعرف ما يهم.'),
+                   screen('today', 'clean', 'Today', 'اليوم')) +
+        qa.chapter(T, 'plan', qa.text(T,'organise'), device('activity', 'Activities', 'الأنشطة'), rev=True) +
         feature_block('trips', 'Trips', 'الرحلات', 'Every trip in one place — flights to packing.', 'كل رحلة في مكان واحد — من الطيران إلى التجهيز.',
                       'Flights, stays, a shared packing list and private travel documents only the two of you can open.',
                       'الطيران والإقامة وقائمة تجهيز مشتركة ومستندات سفر خاصة لا يفتحها سواكما.',
@@ -1447,20 +1281,19 @@ def page_features():
                        ('Occasion budget', 'see what is spent and what is left.', 'ميزانية المناسبة', 'شاهد ما صُرف وما تبقى.'),
                        ('Only me', 'surprises stay hidden from your partner.', 'أنا فقط', 'المفاجآت تبقى مخفية عن شريكك.')],
                       'occasion', 'rose') + \
-        connect_care_preview() + \
-        smart_utilities() + \
-        f'''<section id="me" class="dark" data-theme-scope><div class="wrap split">
+        connect_care_preview(feature_index=True) +
+        qa.chapter(T, 'library', qa.text(T,'saved'), device('places_map', 'Our places', 'أماكننا'), rev=True) +
+        smart_utilities() +
+        f'''<section id="me" class="dark"><div class="wrap split">
   <div>{T('Me', 'أنا', 'span', 'eyebrow')}{T('Set it up your way.', 'اضبطه على طريقتك.', 'h2')}
-  {N('Nine themes, Arabic or English, notifications grouped by day, privacy controls and a download of your data.', 'p', 'lead')}
-  <div class="swatches" style="margin-top:24px">{swatches()}</div>
+  {qa.text(T,'profile','p','lead')}
+  {qa.text(T,'appearance-copy','p')}
   <ul class="ticks"><li>{T('<b>Notifications that explain themselves</b> — who, what and when, grouped by day.', '<b>إشعارات واضحة</b> — من وماذا ومتى، مجمعة حسب اليوم.')}</li>
   <li>{T('<b>Help without signing in</b> — contact us even if you are locked out.', '<b>مساعدة دون تسجيل الدخول</b> — تواصل معنا حتى لو لم تستطع الدخول.')}</li></ul></div>
-  <div class="phones">{screen('quickadd', 'clean', 'Appearance and themes', 'المظهر والسمات', 'sm', real='appearance')}{screen('memories', 'clean', 'Me tab', 'تبويب أنا', 'sm', real='me')}</div>
-</div></section>''' + cta_band() + foot()
+  <div class="qa-profile">{qa.art("profile",130)}{qa.art("settings",112)}{qa.art("display",112)}</div>
+</div></section>''' + cta_band(secondary=('tutorials', 'Browse tutorials')) + foot())
 
 
-
-# ------------------------------------------- rich, practical couple journeys
 def journey_text(translations, tag='span', cls=''):
     """The localized website is built from shared English/Arabic DOM."""
     return T(translations[0], translations[1], tag, cls)
@@ -1655,76 +1488,6 @@ def persona_page(page, apart):
 ''' + cta_band() + foot()
 
 
-def page_how():
-    """Six-step guided product tour, preserving real app captures and all themes."""
-    h = head('how-it-works.html', 'Try OneSpace — guided demo in six steps', 'جرّب OneSpace — عرض تفاعلي في ست خطوات',
-             'Experience shared planning, discussion and decisions in a guided six-step OneSpace product demo.',
-             'جرّب التخطيط والنقاش والقرارات المشتركة في عرض تفاعلي من ست خطوات داخل OneSpace.')
-    steps = [
-        ('Notice what matters', 'لاحظ ما يهمكما', 'See what needs your attention in Today.', 'اطّلع على ما يحتاج انتباهك في «اليوم».', 'today', 'clean'),
-        ('Save the idea', 'احفظ الفكرة', 'Capture an idea in a shared note so it does not get lost.', 'دوّن الفكرة في ملاحظة مشتركة حتى لا تضيع.', 'demo_note', 'clean'),
-        ('Compare options', 'قارن الخيارات', 'Collect links, prices and possibilities in Coordinate.', 'اجمع الروابط والأسعار والخيارات في «نسّق».', 'demo_activity', 'clean'),
-        ('Talk it through', 'تناقشا معًا', 'Discuss the options together, right next to their details.', 'ناقشا الخيارات معًا بجانب تفاصيلها مباشرة.', 'demo_chat', 'clean'),
-        ('Decide & follow up', 'قرّرا وتابعا', 'Keep your decision, reminders and dates connected.', 'احتفظا بالقرار والتذكيرات والمواعيد مترابطة.', 'demo_decision', 'clean'),
-        ('Stay close', 'ابقيا قريبين', 'Finish with a thoughtful gesture — planning is not all you share.', 'اختتما بلفتة لطيفة؛ فالتخطيط ليس كل ما تتشاركانه.', 'demo_connect', 'clean'),
-    ]
-    tabs = ''.join(
-      f'<button class="demo-step" id="demo-tab-{i}" type="button" role="tab" '
-      f'data-view="s{i}" aria-controls="demo-panel-{i}" aria-selected="{"true" if i == 0 else "false"}" tabindex="{"0" if i == 0 else "-1"}">'
-      f'<span class="demo-step-number">{i+1:02d}</span>{T(en,ar,"span","demo-step-label")}</button>'
-      for i,(en,ar,detail,detail_ar,screen_key,theme) in enumerate(steps))
-    panels = ''.join(
-      f'<div id="demo-panel-{i}" role="tabpanel" aria-labelledby="demo-tab-{i}" '
-      f'data-view-of="tour" data-view-name="s{i}" {"hidden" if i else ""}>'
-      f'<div class="demo-panel-context">{T(en,ar,"h3")}{T(detail,detail_ar,"p")}</div>'
-      f'<div class="demo-panel-device">{device("themes/today_cleanLight",en,ar,themed=True) if i == 0 else (device("themes/love_cleanLight",en,ar,themed=True) if i == 5 else screen(screen_key,theme,en,ar))}</div></div>'
-      for i,(en,ar,detail,detail_ar,screen_key,theme) in enumerate(steps))
-    faqs = ''.join(f'<details>{T(q,qa,"summary")}{T(answer,answer_ar,"p")}</details>'
-      for q,qa,answer,answer_ar in [
-        ('Does my partner need the app too?', 'هل يحتاج شريكي إلى التطبيق أيضًا؟', 'Yes. Each of you has an account in the same shared space.', 'نعم. لكل منكما حساب في المساحة المشتركة نفسها.'),
-        ('Can we use different languages?', 'هل يمكننا استخدام لغتين مختلفتين؟', 'Yes. Each partner chooses their own app language.', 'نعم. يختار كل شريك لغة التطبيق الخاصة به.'),
-        ('Is OneSpace on iPhone and Android?', _nov_ar('Is OneSpace on iPhone and Android?'), 'Yes. Download it from the App Store or Google Play. Your account and your space are the same on both phones.', _nov_ar('Yes. Download it from the App Store or Google Play. Your account and your space are the same on both phones.'))
-      ])
-    return h + page_hero('Demo', 'العرض',
-        'One idea. Two perspectives. One shared plan.', 'فكرة واحدة، ورأيان، وخطة مشتركة.',
-        'Follow six real app screens, from spotting something important to planning together and sending a little love. Choose a step or use Previous and Next.',
-        'استكشف ست شاشات حقيقية من التطبيق، من ملاحظة ما يهمكما إلى التخطيط معًا وإرسال لمسة حب. اختر أي خطوة أو استخدم السابق والتالي.') + f'''
-<section class="demo-wizard-section" data-theme-scope data-demo-wizard>
-  <div class="wrap">
-    <div class="demo-wizard-shell">
-      <div class="demo-wizard-sidebar">
-        <span class="eyebrow">{T('GUIDED EXPERIENCE', 'تجربة إرشادية')}</span>
-        <h2>{T('Explore at your pace.', 'استكشف على راحتك.')}</h2>
-        <div class="demo-progress-row" aria-live="polite">
-          <span>{T('Step', 'الخطوة')} <strong data-demo-current>1</strong> {T('of', 'من')} 6</span>
-          <span>{T('Your journey', 'رحلتكما')}</span>
-        </div>
-        <div class="demo-progress-track" role="progressbar" aria-label="Demo progress" aria-valuenow="1" aria-valuemin="1" aria-valuemax="6">
-          <span data-demo-progress style="width:16.667%"></span>
-        </div>
-        <div class="demo-step-grid" role="tablist" aria-label="Demo steps" data-views="tour">{tabs}</div>
-        <div class="demo-wizard-actions">
-          <button class="btn btn-ghost" type="button" data-demo-prev disabled>{T('← Previous', 'السابق ←')}</button>
-          <button class="btn btn-dark" type="button" data-next="tour">{T('Next →', 'التالي ←')}</button>
-        </div>
-      </div>
-      <div class="demo-wizard-stage"><div class="demo-wizard-panels">{panels}</div>
-        <aside class="demo-theme-inline">
-          <span class="eyebrow">{T('MAKE IT YOURS', 'اجعله على ذوقك')}</span>
-          <h3>{T('Pick a theme', 'اختر سمة')}</h3>
-          <div class="swatches demo-theme-grid" aria-label="App theme examples">{swatches()}</div>
-          <p class="demo-theme-note">{T('The same app, nine looks. Switch any time.', 'التطبيق نفسه بتسع سمات. غيّرها متى شئت.')}</p>
-          {device('themes/today_cleanLight','App theme preview','معاينة سمة التطبيق','demo-theme-device',themed=True)}
-        </aside>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="tint"><div class="narrow">{T('Quick questions','أسئلة سريعة','h2')}<div style="height:20px"></div>{faqs}
-  <p><a href="faq.html">{T('All questions →','كل الأسئلة ←')}</a></p></div></section>
-''' + cta_band() + foot()
-
-
 TUTORIALS = [
     ('start', '🚀', 'Getting started', 'البدء', [
         ('Create your space and invite your partner', 'أنشئ مساحتكما وادعُ شريكك', [
@@ -1836,8 +1599,8 @@ def page_tutorials():
         body += f'<h2 class="faq-group" id="{k}">{i} {T(e, a)}</h2><div>{items}</div>'
     sk = K('Search tutorials…', 'ابحث في الدروس…')
     return h + page_hero('Tutorials', 'الدروس', 'Step-by-step guides.', 'أدلة خطوة بخطوة.',
-                         'Short, practical how-tos for the things couples do most. Prefer to see it? <a href="how-it-works.html">Try the demo</a>.',
-                         'إرشادات قصيرة وعملية لأكثر ما يفعله الأزواج. تفضّل أن تراه؟ <a href="how-it-works.html">جرّب العرض</a>.',
+                         'Learn how to organize your day, compare options and share plans with a partner.',
+                         _nov_ar('Learn how to organize your day, compare options and share plans with a partner.'),
                          extra=f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:22px">{jump}</div><div style="max-width:560px;margin-top:18px"><label class="sr" for="faq-search">Search</label><input id="faq-search" class="search" type="search" placeholder="Search tutorials…" data-i18n-attr="placeholder:{sk}"></div>') + f"""
 <section style="padding-top:10px"><div class="narrow">{body}<p id="faq-empty" hidden>{T('Nothing matches. <a href="support.html">Ask us</a>.', 'لا شيء مطابق. <a href="support.html">اسألنا</a>.')}</p></div></section>
 """ + story_case_cards(['reunion-from-flight-to-memory', 'a-sunday-that-didnt-belong-to-chores', 'sofa-that-both-of-us-chose']) + cta_band() + foot()
@@ -2183,8 +1946,8 @@ def page_share_kit():
     copy_html = ''
     for cid, t, tar, en in copies:
         copy_html += f'''<div class="kit-copy card reveal">{T(t, tar, 'h3')}<button class="btn btn-ghost btn-sm copy" type="button" data-copy="c-{cid}">{T('Copy', 'انسخ')}</button><pre id="c-{cid}">{N(en)}</pre></div>'''
-    colours = [('#E8745A', 'Coral'), ('#1F6E78', 'Teal'), ('#14213D', 'Ink'), ('#FBF8F1', 'Cream'), ('#F3A27E', 'Peach'), ('#4A80D8', 'Midnight accent')]
-    col_html = ''.join(f'<div class="card" style="padding:14px"><div style="height:70px;border-radius:12px;background:{c};border:1px solid var(--line)"></div><b style="display:block;margin-top:10px">{n}</b><code>{c}</code></div>' for c, n in colours)
+    colours = [('#155BF5', 'Blue'), ('#FF9B34', 'Amber'), ('#111932', 'Ink'), ('#F7F8FC', 'Paper'), ('#DB1D60', 'Rose'), ('#00BA88', 'Jade')]
+    col_html = ''.join(f'<div class="card" style="padding:14px"><div style="height:70px;border-radius:12px;background:{c};border:1px solid var(--line)"></div><b style="display:block;margin-top:10px">{qa.text(T,n)}</b><code>{c}</code></div>' for c, n in colours)
     return h + page_hero('Share kit', 'مواد المشاركة', 'Tell people about OneSpace.', 'عرّف الناس بـ OneSpace.',
                          'Ready-made words, images and colours for friends, testers, app stores and the press. Everything here may be used to talk about OneSpace.',
                          'كلمات وصور وألوان جاهزة للأصدقاء والمختبرين ومتاجر التطبيقات والصحافة. يمكن استخدام كل ما هنا للحديث عن OneSpace.') + f'''
@@ -2232,7 +1995,7 @@ def page_confirm():
       <div class="cta-row" style="margin-top:12px"><a class="btn btn-primary" data-invite-wa href="#" target="_blank" rel="noopener">{T('Send on WhatsApp', 'أرسل عبر واتساب')}</a>
       <button class="btn btn-ghost" type="button" data-invite-copy>{T('Copy link', 'انسخ الرابط')}</button></div>
     </div>
-    <p style="margin-top:22px"><a class="btn btn-ghost" href="how-it-works.html">{T('While you wait: try the demo →', 'أثناء الانتظار: جرّب العرض ←')}</a></p>
+    <p style="margin-top:22px"><a class="btn btn-ghost" href="features.html">{N('Explore features')}</a></p>
   </div>
   <div class="cf-state" data-state="waitlist" hidden>
     <div style="font-size:46px">🕊</div>{N('You’re on the waitlist', 'h1')}
@@ -2274,14 +2037,14 @@ def page_404():
 </div></section>''' + foot()
 
 
-def redirect(target, title):
+def redirect(target, title, *, lang='en', keep_hash=True):
     # Keep the invite and campaign query before a fixed destination fragment.
     path, _, fragment = target.partition('#')
-    suffix = f"'#{fragment}'" if fragment else 'location.hash'
-    return f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><title>{title} — OneSpace</title>
-<meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{target}">
+    suffix = f"+'#{fragment}'" if fragment else ('+location.hash' if keep_hash else '')
+    return f'''<!doctype html><html lang="{lang}" dir="{'rtl' if lang == 'ar' else 'ltr'}"><head><meta charset="utf-8"><title>{title} — OneSpace</title>
+<meta name="robots" content="noindex"><link rel="canonical" href="{BASE}{path.lstrip('/')}">
 <meta http-equiv="refresh" content="0; url={target}"></head>
-<body><p>This page moved to <a href="{target}">{target}</a>.</p><script>location.replace('{path}'+location.search+{suffix})</script></body></html>
+<body><p><a href="{target}">{title}</a></p><script>location.replace('{path}'+location.search{suffix})</script></body></html>
 '''
 
 
@@ -2290,7 +2053,7 @@ PAGES = {
     'long-distance.html': (lambda: persona_page('long-distance.html', True), '0.8', 'monthly'),
     'living-together.html': (lambda: persona_page('living-together.html', False), '0.8', 'monthly'),
     'on-my-own.html': (page_solo, '0.8', 'monthly'),
-    'how-it-works.html': (page_how, '0.8', 'monthly'), 'whats-new.html': (page_whats_new, '0.7', 'weekly'),
+    'whats-new.html': (page_whats_new, '0.7', 'weekly'),
     'scenarios.html': (page_scenarios, '0.8', 'monthly'), 'faq.html': (page_faq, '0.7', 'monthly'), 'compare.html': (page_compare, '0.8', 'monthly'), 'tutorials.html': (page_tutorials, '0.7', 'monthly'), 'guides.html': (page_guides, '0.8', 'weekly'),
     'support.html': (page_support, '0.6', 'monthly'), 'share-kit.html': ((lambda: _press_previews(page_share_kit())), '0.4', 'monthly'),
     'privacy.html': (lambda: legal_page('privacy.html', 'privacy'), '0.4', 'yearly'),
@@ -2301,7 +2064,7 @@ for _d in DEEP:
     PAGES[_d['slug']] = ((lambda d=_d: deep_page(d)), '0.9', 'monthly')
 for _g in GUIDES:
     PAGES[_g['slug']] = ((lambda g=_g: guide_page(g)), '0.7', 'monthly')
-REDIRECTS = {'v4.html': ('./', 'Home'), 'v4-tutorial.html': ('how-it-works.html', 'How it works')}
+REDIRECTS = {'v4.html': ('./', 'Home')}
 
 
 def arabic_page(html, name):
@@ -2482,7 +2245,7 @@ def main():
     for name in PAGES:
         (ROOT / 'ar' / name).write_text(arabic_page((ROOT / name).read_text(encoding='utf-8'), name), encoding='utf-8')
     # Every language reuses the identical full English DOM: screenshots, tutorial,
-    # demo, theme preview, interactive forms and all original product pages.
+    # theme preview, interactive forms and all original product pages.
     count = build_locales(ROOT, list(PAGES) + ['confirm.html', 'unsubscribe.html'])
     # Link contextual feature mentions only after each narrative is fully localized.
     # English, Arabic and ES/FR/DE retain exactly the same prose.
@@ -2505,7 +2268,7 @@ def main():
     (ROOT / f'{INDEXNOW_KEY}.txt').write_text(INDEXNOW_KEY + '\n', encoding='utf-8')
     (ROOT / 'llms.txt').write_text(llms_txt(), encoding='utf-8')
     (ROOT / 'site.webmanifest').write_text(json.dumps({'name': 'OneSpace', 'short_name': 'OneSpace', 'start_url': './', 'display': 'standalone',
-        'background_color': '#FFFFFF', 'theme_color': '#14213D', 'icons': [{'src': 'assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
+        'background_color': '#FFFFFF', 'theme_color': '#155BF5', 'icons': [{'src': 'assets/icon-512.png', 'sizes': '512x512', 'type': 'image/png'},
         {'src': 'assets/apple-touch-icon.png', 'sizes': '180x180', 'type': 'image/png'}]}, indent=1) + '\n', encoding='utf-8')
     # Publish /privacy/, /faq/ and all other canonical routes in every language.
     # Keep the legacy .html pages as redirects for existing bookmarks and Founder emails.
@@ -2513,19 +2276,28 @@ def main():
     count_clean = publish_pretty_routes(ROOT, PAGES)
     # 17 Dec 2026: the Founder sign-up page is retired (the badge stays in the app).
     # Old /join/ links from emails and posts go to the store buttons on the home page.
-    for lang in ('',) + tuple(l + '/' for l in ('ar',) + NEW_LANGS):
-        home = '/' + lang
-        page = redirect(home + '#get-the-app', 'Get the app').replace(f'href="{BASE}{home}#get-the-app"', f'href="{BASE.rstrip("/")}{home}"')
-        (ROOT / lang / 'join.html').write_text(page, encoding='utf-8')
-        (ROOT / lang / 'join').mkdir(parents=True, exist_ok=True)
-        (ROOT / lang / 'join' / 'index.html').write_text(page, encoding='utf-8')
+    # The retired guided tour has no equivalent step anchors on Features.
+    # Retain campaign queries on old links but drop their obsolete fragments.
+    for i, lang in enumerate(LANGS):
+        prefix = '' if lang == 'en' else lang + '/'
+        home = '/' + prefix
+        for slug, target, label in [('join', home + '#get-the-app', 'Get the app'),
+                                    ('how-it-works', home + 'features/', 'Explore features')]:
+            page = redirect(target, ROWS_BY_EN[label][i], lang=lang, keep_hash=False)
+            folder = ROOT / prefix / slug
+            folder.mkdir(parents=True, exist_ok=True)
+            (folder / 'index.html').write_text(page, encoding='utf-8')
+            (ROOT / prefix / f'{slug}.html').write_text(page, encoding='utf-8')
+            if slug == 'how-it-works' and lang == 'en':
+                (ROOT / 'v4-tutorial.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
-    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css', 'os.js', 'ar.js')}
+    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
     for f in list(ROOT.glob('*.html')) + [p for lang in ('ar',)+NEW_LANGS for p in (ROOT/lang).rglob('*.html')] + list(p for p in ROOT.glob('*/index.html') if p.parent.name not in ('ar','es','fr','de')):
         t = f.read_text(encoding='utf-8')
-        u = re.sub(r'assets/(os\.css|os\.js|ar\.js)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
-        if u != t: f.write_text(u, encoding='utf-8')
+        t = replace_ui_icons(t)
+        u = re.sub(r'assets/(os\.css|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
+        f.write_text(u, encoding='utf-8')
     # ChatGPT business profile verification belongs only on the canonical homepage.
     homepage = ROOT / 'index.html'
     verification = '<meta name="business-profile-verification" content="ZQsrpXIECyXbLGPHvb_eV9insmDjDcYqRbgtAgtyEp0">'

@@ -1,7 +1,7 @@
 import { chromium } from 'playwright';
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
 const failures=[];
-const paths=['es/','fr/','de/','de/features.html','es/how-it-works.html'];
+const paths=['es/','fr/','de/','de/features.html','es/tutorials.html'];
 const widths=[375,810,1120,1536];
 for(const route of paths){
  for(const width of widths){
@@ -35,22 +35,15 @@ for(const route of paths){
    if(stats.topText==='HTML')failures.push(route+' '+width+': raw HTML text visible');
    if(errs.length)failures.push(route+' '+width+': JS errors '+errs.join('; ').slice(0,200));
    if(route==='de/'&&width===1536){
-     const choices=page.locator('[data-theme-pick]');
-     if(await choices.count()>1){
-       const theme=choices.nth(Math.min(2,(await choices.count())-1));
-       const palette=await theme.getAttribute('data-palette');
-       const screenshot=page.locator('img[data-theme-img]').first();
-       const oldSrc=await screenshot.count()?await screenshot.getAttribute('src'):null;
-       const expected=await theme.getAttribute('data-theme-pick');
+     for(const expected of ['dark','light']){
+       const theme=page.locator('[data-theme-pick="'+expected+'"]');
        await theme.click();
        if((await theme.getAttribute('aria-pressed'))!=='true')failures.push('Theme button did not become selected');
-       const phone=page.locator('.phone[data-themable]').first();
-       if(await phone.count()){
-         const actual=await phone.getAttribute('data-theme');
-         if(actual!==expected)failures.push('Theme click did not update themable phone');
-       }
-       if(palette&&oldSrc!==null&&(await screenshot.getAttribute('src'))===oldSrc)
-         failures.push('Theme click did not change screenshot image palette');
+       if(await page.locator('.playground').getAttribute('data-pg')!==expected)failures.push('Appearance preview did not switch to '+expected);
+     }
+     for(const tab of ['today','plan','connect','library']){
+       await page.locator('[data-views="tabs"] [data-view="'+tab+'"]').click();
+       if(!await page.locator('[data-view-of="tabs"][data-view-name="'+tab+'"]').isVisible())failures.push('Tab preview did not switch to '+tab);
      }
    }
    if((route==='es/'||route==='fr/'||route==='de/')&&(width===375||width===1536)){
@@ -66,14 +59,17 @@ for(const route of paths){
         const size=node=>node?parseFloat(getComputedStyle(node).fontSize):0;
         const rect=panel?.getBoundingClientRect();
         return {parentSize:size(trigger),childSize:size(label),introSize:size(intro),
-          iconCount:panel?.querySelectorAll('.e, .card, [class*="icon"], img').length??-1,
+          iconCount:panel?.querySelectorAll('.mega-link img.qa-art').length??-1,
+          tabCount:panel?.querySelectorAll('.mega-section[data-tab] .mega-section-label img.qa-art').length??-1,
           linkCount:panel?.querySelectorAll('.mega-link').length??0,
+          firstTab:panel?.querySelector('[data-tab]')?.getBoundingClientRect().top??-999,
           panelX:rect?.x??-999,panelRight:rect?.right??9999};
       });
       if(details.childSize>details.parentSize+0.5)failures.push(route+' '+width+': mega link font larger than parent navigation');
       if(details.introSize>details.parentSize+0.5)failures.push(route+' '+width+': mega introduction font larger than parent navigation');
-      if(details.iconCount!==0)failures.push(route+' '+width+': old emoji/card/icon navigation remains');
-      if(details.linkCount<8)failures.push(route+' '+width+': lost feature destinations');
+      if(details.iconCount!==details.linkCount||details.tabCount!==4)failures.push(route+' '+width+': missing QA artwork or tab');
+      if(width===375 && (details.firstTab<55||details.firstTab>400))failures.push(route+' '+width+': first tab clipped or below fold');
+      if(details.linkCount!==23)failures.push(route+' '+width+': lost feature destinations');
       if(width===1536&&(details.panelX< -1||details.panelRight>1537))
         failures.push(route+' '+width+': panel exceeds horizontal viewport');
       await page.locator('.top .menu .drop').nth(1).locator('button').first().click();
