@@ -1,186 +1,220 @@
-<section class="rim" id="why">
-<div class="why-stage">
-<div class="why-intro">
-<div class="label">{eyebrow}</div>
-<h1><span>{title_a}</span> <span>{title_b}<em>.</em></span></h1>
-<p>{lead}</p>
-<div class="why-links"><a class="why-btn" href="#the-difference">{explore} <span aria-hidden="true">↓</span></a><a class="try-movie" href="#movie"><b aria-hidden="true"></b>{movie_cta}</a></div>
-</div>
-<picture class="why-art">
-  <source media="(max-width: 720px)" srcset="/assets/orbit/orbit-pip-small.webp">
-  <img fetchpriority="high" {alt_attr} src="assets/orbit/orbit-pip.webp" width="1447" height="1087">
-</picture>
-</div></section>
-<div id="the-difference">
-<section class="stories wrap">
-<div class="modes" role="group" {examples_attr}>
-<button type="button" data-mode="0" aria-pressed="true" aria-controls="own">{solo}</button>
-<button type="button" data-mode="1" aria-pressed="false" aria-controls="together">{together}</button>
-<button type="button" data-mode="2" aria-pressed="false" aria-controls="apart">{apart}</button>
-</div>
-<article id="own" class="chapter">
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs>
+<symbol id="right" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="m3 4 0 6h6m-6-1a9 9 0 1 1 1 8"/></symbol>
+<symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+<symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5 11-11"/></symbol>
+</defs></svg>
+<section class="why-stage" id="why" data-chapter="0">
+<div class="sky"></div>
+<div class="wrap canvas">
 <div class="why-copy">
-<div class="label">{personal}</div>
-<h2>{desk_a}<br><strong>{desk_b}</strong></h2>
-<p>{desk_intro}</p>
-<p>{desk_body}</p>
-<div class="related"><a class="more" href="on-my-own.html">{solo_link} <i aria-hidden="true">↗</i></a>
-  <a class="story-link" href="scenarios.html#story-a-move-without-forty-tabs">{solo_read} <i aria-hidden="true">↗</i></a></div>
+<div id="intro">
+<h1>{{question}}<svg viewBox="0 0 420 30" aria-hidden="true"><path d="M8 23Q195 -6 411 16" fill="none" stroke="#ff9a24" stroke-width="10" stroke-linecap="round"/></svg></em></h1>
+<p>{{intro_copy}}</p>
+<div class="buttons"><button data-go="1" class="button">{{try_trip}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button><a href="#compare-tools-title" class="textlink">{{see_compare}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a></div>
 </div>
-<div class="board sky">
-<div class="art thought"></div>
-<div class="sample desk">
-<div class="sampletop" id="pick-a-desk">{pick_desk}<img alt="" src="assets/space/decision.webp" loading="lazy"></div>
-<div class="dimensions">{space} <bdi>110 {cm}</bdi></div>
-<div class="deskset" role="group" aria-labelledby="pick-a-desk">
-<button type="button" data-desk="0" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
- <ellipse cx="50" cy="62" rx="44" ry="4" fill="#172850" opacity=".07"/>
- <path d="M14.5 32L11.5 61M88.5 61L85.5 32" stroke="#80513b" stroke-width="5.4" stroke-linecap="round"/>
- <path d="M16.5 24L5.5 34H94.5L83.5 24Z" fill="#bb8356"/>
- <rect x="5.5" y="33" width="89" height="5" rx="1.4" fill="#80513b"/>
- <rect x="53.166666666666664" y="38" width="32.25" height="11" rx="2" fill="#bb8356"/>
- <rect x="66.16666666666667" y="41.3" width="7" height="2" rx="1" fill="#80513b"/>
- <rect x="38" y="4" width="31" height="20" rx="2" fill="#192d55"/>
- <rect x="40" y="6" width="27" height="16" rx="1" fill="#54b5ed"/>
- <path d="M40 22l9-8 7 4 11-8v12H40Z" fill="#2856a5" opacity=".5"/>
- <path d="M53 23v5m-7 0h14" stroke="#192d55" stroke-width="2.8" stroke-linecap="round"/>
- <path d="M28 21Q19 20 19 10Q29 11 28 21M28 21Q27 11 34 10Q36 19 28 21" fill="#098e6a"/>
- <path d="M23 20H34L32 29H25Z" fill="#ff834d"/>
- </svg> <b>{ash}</b><span>120 {cm}</span><small><bdi>{usd150}</bdi></small></button>
-<button type="button" data-desk="1" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
- <ellipse cx="50" cy="62" rx="44" ry="4" fill="#172850" opacity=".07"/>
- <path d="M20.0 32L17.0 61M83.0 61L80.0 32" stroke="#8d5223" stroke-width="5.4" stroke-linecap="round"/>
- <path d="M22.0 24L11.0 34H89.0L78.0 24Z" fill="#ecb56e"/>
- <rect x="11.0" y="33" width="78" height="5" rx="1.4" fill="#8d5223"/>
- <rect x="51.333333333333336" y="38" width="29.5" height="11" rx="2" fill="#ecb56e"/>
- <rect x="64.33333333333333" y="41.3" width="7" height="2" rx="1" fill="#8d5223"/>
- <rect x="38" y="4" width="31" height="20" rx="2" fill="#192d55"/>
- <rect x="40" y="6" width="27" height="16" rx="1" fill="#6992fb"/>
- <path d="M40 22l9-8 7 4 11-8v12H40Z" fill="#2856a5" opacity=".5"/>
- <path d="M53 23v5m-7 0h14" stroke="#192d55" stroke-width="2.8" stroke-linecap="round"/>
- <path d="M28 21Q19 20 19 10Q29 11 28 21M28 21Q27 11 34 10Q36 19 28 21" fill="#098e6a"/>
- <path d="M23 20H34L32 29H25Z" fill="#ff834d"/>
- </svg> <b>{oak}</b><span>105 {cm}</span><small><bdi>{usd125}</bdi></small></button>
-<button type="button" data-desk="2" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 100 69" fill="none">
- <ellipse cx="50" cy="62" rx="44" ry="4" fill="#172850" opacity=".07"/>
- <path d="M24.0 32L21.0 61M79.0 61L76.0 32" stroke="#b27d51" stroke-width="5.4" stroke-linecap="round"/>
- <path d="M26.0 24L15.0 34H85.0L74.0 24Z" fill="#f6d9a7"/>
- <rect x="15.0" y="33" width="70" height="5" rx="1.4" fill="#b27d51"/>
- <rect x="50.0" y="38" width="27.5" height="11" rx="2" fill="#f6d9a7"/>
- <rect x="63.0" y="41.3" width="7" height="2" rx="1" fill="#b27d51"/>
- <rect x="38" y="4" width="31" height="20" rx="2" fill="#192d55"/>
- <rect x="40" y="6" width="27" height="16" rx="1" fill="#68cfc2"/>
- <path d="M40 22l9-8 7 4 11-8v12H40Z" fill="#2856a5" opacity=".5"/>
- <path d="M53 23v5m-7 0h14" stroke="#192d55" stroke-width="2.8" stroke-linecap="round"/>
- <path d="M28 21Q19 20 19 10Q29 11 28 21M28 21Q27 11 34 10Q36 19 28 21" fill="#098e6a"/>
- <path d="M23 20H34L32 29H25Z" fill="#ff834d"/>
- </svg> <b>{birch}</b><span>95 {cm}</span><small><bdi>{usd160}</bdi></small></button>
-</div>
-<div class="outcome" aria-live="polite"><div hidden>{wide}</div><div>{fits}</div><div hidden>{narrow}</div></div>
+<div id="story" hidden>
+<button type="button" class="quiet end" data-go="0">{{back}}</button>
+<div class="chapters" aria-label="{{try}}"><button data-go="1">{{saved}}</button><button data-go="2">{{flights}}</button><button data-go="3" id="dayTab">{{travel}}</button></div>
+<div id="details" aria-live="polite"></div>
 </div></div>
-</article>
-<article id="together" class="chapter" hidden>
-<div class="why-copy">
-<div class="label">{occasion}</div>
-<h2>{birthday_a}<br><strong>{birthday_b}</strong></h2>
-<p>{gift_intro}</p>
-<p>{gift_body}</p>
-<div class="related"><a class="more" href="occasions.html">{gift_link} <i aria-hidden="true">↗</i></a>
-  <a class="story-link" href="scenarios.html#story-sofa-that-both-of-us-chose">{together_read} <i aria-hidden="true">↗</i></a></div>
+<div class="artwork" id="travel" aria-label="{{scene}}">
+<svg class="route" viewBox="0 0 750 660" aria-hidden="true"><path d="M-24 357C-22 184 302 92 490 80S713 8 639 0 556 146 675 214 828 458 546 560 37 631 18 472 260 196 556 228" stroke="#6da3ed" stroke-width="2.4" stroke-dasharray="7 10" stroke-linecap="round" fill="none"/></svg>
+<div class="why-city"><img fetchpriority="high" src="/assets/why/lisbon.webp" alt="{{lisbon}}" draggable="false"></div>
+<div class="opening" aria-hidden="true">
+<div class="libcrop why-sheet"><span aria-hidden="true" class="why-crop" style="aspect-ratio:709/705"><img alt="" src="/assets/why/library-0-71.webp" draggable="false" width="709" height="705" style="width:100%;height:auto;left:0;top:0"></span></div>
+<div class="libtile why-sheet"><span aria-hidden="true" class="why-crop" style="aspect-ratio:201/226"><img alt="" src="/assets/why/library-472-285.webp" draggable="false" width="201" height="226" style="width:100%;height:auto;left:0;top:0"></span></div>
 </div>
-<div class="board sand"><img class="prop love" alt="" src="assets/orbit/connect.webp" width="512" height="512" loading="lazy">
-<div class="sample budget">
-<div class="sampletop">{budget}<img src="assets/space/occasions.webp" loading="lazy" alt=""></div>
-<div class="balance" role="status" aria-atomic="true"><bdi id="cash"><span>{usd70}</span><span hidden>{usd35}</span></bdi> {left}</div>
-<div class="meter" aria-hidden="true"><div id="meter"></div></div>
-<div class="line">{camera}<bdi>{usd130}</bdi></div>
-<div class="line"><span id="wishlist">{wishlist}</span><span id="reserved" hidden>{planned}</span><bdi>{usd35}</bdi></div>
-<button type="button" class="why-btn" id="reserve" aria-pressed="false"><span>{add}</span><span hidden>{remove}</span></button>
-</div></div>
-</article>
-<article id="apart" class="chapter" hidden>
-<div class="why-copy">
-<div class="label">{letters}</div>
-<h2>{letter_a}<br><strong>{letter_b}</strong></h2>
-<p>{letter_intro}</p>
-<p>{letter_body}</p>
-<div class="related"><a class="more" href="long-distance.html">{letter_link} <i aria-hidden="true">↗</i></a>
-  <a class="story-link" href="scenarios.html#story-course-together-across-time-zones">{apart_read} <i aria-hidden="true">↗</i></a></div>
+<div class="pieces">
+<button class="piece place why-sheet" data-go="1" aria-label="{{explore_place}}"><span aria-hidden="true" class="why-crop" style="aspect-ratio:637/182"><img alt="" src="/assets/why/lisbon-place-36-352.webp" draggable="false" width="637" height="182" style="width:100%;height:auto;left:0;top:0"></span></button>
+<button class="piece booking why-sheet" data-go="2" aria-label="{{compare_air}}"><span aria-hidden="true" class="why-crop" style="aspect-ratio:630/167"><img alt="" src="/assets/why/airfare-40-350.webp" draggable="false" width="630" height="167" style="width:100%;height:auto;left:0;top:0"></span></button>
+<button class="piece counter why-sheet" data-go="3" aria-label="{{try_day}}"><span aria-hidden="true" class="why-crop" style="aspect-ratio:637/378"><img alt="" src="/assets/why/counter-36-460.webp" draggable="false" width="637" height="378" style="width:100%;height:auto;left:0;top:0"></span></button>
 </div>
-<div class="board rose">
-<div class="art letter"></div>
-<div class="sample mail">
-<div class="sampletop">{first_day}<img src="assets/space/letters.webp" loading="lazy" alt=""></div>
-<div aria-live="polite" aria-atomic="true"><div id="sealed"><p>{sealed}</p><img class="why-seal" src="assets/space/sealed.webp" loading="lazy" alt=""></div>
-<div id="openLetter" hidden><p>{monday}</p><blockquote>{letter_text}</blockquote></div></div>
-<button type="button" class="why-btn" id="time"><span>{open}</span><span hidden>{replay}</span></button>
-</div></div>
-</article>
+<div class="stage-content" id="stage-content" hidden></div>
+<button id="replay" aria-label="{{replay_long}}"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#reset"/></svg> {{replay}}</button>
+</div>
+</div>
 </section>
-
-<section id="movie">
-<div class="wrap movie-grid">
-<div class="cinema">
-<div class="label">{experiences}</div>
-<h2>{movie_a} <strong>{movie_b}</strong></h2>
-<p>{movie_body}</p>
-<a class="more" href="watchlists.html">{watch_link} <i aria-hidden="true">↗</i></a>
+<nav aria-label="{{examples}}" class="trybar"><div class="wrap"><strong>{{try_os}}</strong>
+<a href="#why" data-go="1"><img src="/assets/space/trips.webp" alt="">{{plan}}</a>
+<a href="#gifts"><img src="/assets/space/occasions.webp" alt="">{{pick}}</a>
+<a href="#movies"><img src="/assets/space/filmnight.webp" alt="">{{find}}</a>
+<a href="#distance"><img src="/assets/space/reminders.webp" alt="">{{time}}</a>
+<a href="#album"><img src="/assets/space/scrapbook.webp" alt="">{{make_book}}</a>
+</div></nav>
+<section class="matrix wrap" id="the-difference">
+<div class="headrow"><h2 id="compare-tools-title">{{matrix_title}}</h2>
+<div><p>{{summary}}</p><div id="filters" role="group" aria-label="{{filter_by}}"><button data-f="a" aria-pressed="true">{{all_modes}}</button><button id="own" data-f="s" aria-pressed="false">{{my_own}}</button><button id="together" data-f="p" aria-pressed="false">{{together_mode}}</button><button id="apart" data-f="d" aria-pressed="false">{{apart_mode}}</button></div></div></div>
+<table aria-label="{{comparison}}"><thead><tr><th>{{task}}</th><th>{{mix}}</th><th><img src="/assets/mark.svg" alt="">OneSpace</th></tr></thead>
+<tbody id="matrixbody">
+<tr data-modes="sp"><th scope="row"><div><img src="/assets/space/inbox.webp" alt="">{{row_link_title}}</div></th><td><b>{{mix}}</b>{{row_link_before}}</td><td><b>OneSpace</b>{{row_link_after}}<br><button class="rowaction" data-show="smart" aria-controls="drawer-smart" aria-expanded="false">{{row_link_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button></td></tr><tr id="drawer-smart" class="drawer" hidden><td colspan="3"><div id="demo-smart"></div></td></tr>
+<tr data-modes="spd"><th scope="row"><div><img src="/assets/space/activities.webp" alt="">{{row_decision_title}}</div></th><td><b>{{mix}}</b>{{row_decision_before}}</td><td><b>OneSpace</b>{{row_decision_after}}<br><button class="rowaction" data-show="decision" aria-controls="drawer-decision" aria-expanded="false">{{row_decision_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button></td></tr><tr id="drawer-decision" class="drawer" hidden><td colspan="3"><div id="demo-decision"></div></td></tr>
+<tr data-modes="spd"><th scope="row"><div><img src="/assets/space/trips.webp" alt="">{{row_trip_title}}</div></th><td><b>{{mix}}</b>{{row_trip_before}}</td><td><b>OneSpace</b>{{row_trip_after}}<br><a class="rowaction" data-go="1" href="#why">{{row_trip_button}} ↑</a></td></tr>
+<tr data-modes="sp"><th scope="row"><div><img src="/assets/space/occasions.webp" alt="">{{row_gifts_title}}</div></th><td><b>{{mix}}</b>{{row_gifts_before}}</td><td><b>OneSpace</b>{{row_gifts_after}}<br><a class="rowaction"  href="#gifts">{{row_gifts_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a></td></tr>
+<tr data-modes="pd"><th scope="row"><div><img src="/assets/space/filmnight.webp" alt="">{{row_film_title}}</div></th><td><b>{{mix}}</b>{{row_film_before}}</td><td><b>OneSpace</b>{{row_film_after}}<br><a class="rowaction"  href="#movies">{{row_film_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a></td></tr>
+<tr data-modes="pd"><th scope="row"><div><img src="/assets/space/reminders.webp" alt="">{{row_reminder_title}}</div></th><td><b>{{mix}}</b>{{row_reminder_before}}</td><td><b>OneSpace</b>{{row_reminder_after}}<br><a class="rowaction"  href="#distance">{{row_reminder_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a></td></tr>
+<tr data-modes="pd"><th scope="row"><div><img src="/assets/space/calendar.webp" alt="">{{row_calendar_title}}</div></th><td><b>{{mix}}</b>{{row_calendar_before}}</td><td><b>OneSpace</b>{{row_calendar_after}}<br><a class="rowaction"  href="%%root%%everyday/">{{row_calendar_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a></td></tr>
+<tr data-modes="sp"><th scope="row"><div><img src="/assets/space/checklist.webp" alt="">{{row_lists_title}}</div></th><td><b>{{mix}}</b>{{row_lists_before}}</td><td><b>OneSpace</b>{{row_lists_after}}<br><a class="rowaction"  href="%%root%%watchlists/">{{row_lists_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a></td></tr>
+<tr data-modes="spd"><th scope="row"><div><img src="/assets/space/memories.webp" alt="">{{row_memories_title}}</div></th><td><b>{{mix}}</b>{{row_memories_before}}</td><td><b>OneSpace</b>{{row_memories_after}}<br><a class="rowaction"  href="#album">{{row_memories_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a></td></tr>
+<tr data-modes="sd"><th scope="row"><div><img src="/assets/space/counters.webp" alt="">{{row_counter_title}}</div></th><td><b>{{mix}}</b>{{row_counter_before}}</td><td><b>OneSpace</b>{{row_counter_after}}<br><button class="rowaction" data-show="count" aria-controls="drawer-count" aria-expanded="false">{{row_counter_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button></td></tr><tr id="drawer-count" class="drawer" hidden><td colspan="3"><div id="demo-count"></div></td></tr>
+<tr data-modes="d"><th scope="row"><div><img src="/assets/space/sealed.webp" alt="">{{row_close_title}}</div></th><td><b>{{mix}}</b>{{row_close_before}}</td><td><b>OneSpace</b>{{row_close_after}}<br><button class="rowaction" data-show="letter" aria-controls="drawer-letter" aria-expanded="false">{{row_close_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button></td></tr><tr id="drawer-letter" class="drawer" hidden><td colspan="3"><div id="demo-letter"></div></td></tr>
+<tr data-modes="pd"><th scope="row"><div><img src="/assets/space/lock.webp" alt="">{{row_privacy_title}}</div></th><td><b>{{mix}}</b>{{row_privacy_before}}</td><td><b>OneSpace</b>{{row_privacy_after}}<br><a class="rowaction"  href="#album">{{row_privacy_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#down"/></svg></a></td></tr>
+<tr data-modes="d"><th scope="row"><div><img src="/assets/space/globe.webp" alt="">{{row_language_title}}</div></th><td><b>{{mix}}</b>{{row_language_before}}</td><td><b>OneSpace</b>{{row_language_after}}<br><button class="rowaction" data-show="language" aria-controls="drawer-language" aria-expanded="false">{{row_language_button}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#plus"/></svg></button></td></tr><tr id="drawer-language" class="drawer" hidden><td colspan="3"><div id="demo-language"></div></td></tr></tbody></table>
+<p class="aside">{{aside}}</p>
+<div class="real-stories">
+<a href="%%root%%scenarios/#story-a-move-without-forty-tabs">{{story1}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a>
+<a href="%%root%%scenarios/#story-sofa-that-both-of-us-chose">{{story2}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a>
+<a href="%%root%%scenarios/#story-course-together-across-time-zones">{{story3}} <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#arr"/></svg></a>
 </div>
-<div class="movie-side">
-<div class="art popcorn"></div>
-<div class="ticket">
-<div class="tickethead"><img alt="" src="assets/space/filmnight.webp" loading="lazy"><div><small>{try_movie}</small><h3>{movie_name}</h3></div></div>
-<div class="ticketline"></div>
-<p class="pick">{partner} <b>{yes}</b></p>
-<div class="choices" role="group" {choices_attr}><button type="button" aria-pressed="false">{yes}</button><button type="button" aria-pressed="false">{maybe}</button><button type="button" aria-pressed="false">{no}</button></div>
-<div id="result" aria-live="polite"><div>{turn}</div><div hidden>{mutual}</div><div hidden>{later}</div><div hidden>{no_match}</div></div>
-</div></div></div>
 </section>
-
-<section class="comparison wrap" aria-labelledby="compare-tools-title">
-<div class="label">{practice}</div>
-<h2 id="compare-tools-title">{saved_a} <strong>{saved_b}</strong></h2>
-<div class="why-list">
-<a class="difference-row why-row" href="smart-sharing.html">
-  <img src="assets/space/inbox.webp" loading="lazy" width="74" height="74" alt="">
-  <h3>{shop}</h3><p>{shop_body}</p><i aria-hidden="true">↗</i>
-</a>
-<a class="difference-row why-row" href="trips.html">
-  <img src="assets/space/trips.webp" loading="lazy" width="74" height="74" alt="">
-  <h3>{flight}</h3><p>{flight_body}</p><i aria-hidden="true">↗</i>
-</a>
-<a class="difference-row why-row" href="watchlists.html">
-  <img src="assets/space/jazz.webp" loading="lazy" width="74" height="74" alt="">
-  <h3>{music}</h3><p>{music_body}</p><i aria-hidden="true">↗</i>
-</a>
-<a class="difference-row why-row" href="memories.html">
-  <img src="assets/space/scrapbook.webp" loading="lazy" width="74" height="74" alt="">
-  <h3>{photo}</h3><p>{photo_body}</p><i aria-hidden="true">↗</i>
-</a>
-</div></section>
-</div>
-<section class="why-privacy">
-<div class="wrap safe">
-<div class="art plane"></div>
-<div><div class="label">{privacy}</div>
-<h2>{private}</h2>
-<p>{privacy_body}</p>
-<div class="related">
-  <a class="more" id="view-sharing" href="assets/app/en/home/scrapbook.webp">{view_sharing} <i aria-hidden="true">↗</i></a>
-  <a class="story-link" href="privacy.html">{privacy_link} <i aria-hidden="true">↗</i></a>
-</div>
-<dialog id="sharing" aria-labelledby="sharing-title">
-  <div class="sharing-panel">
-    <form method="dialog"><button type="submit" {close_attr}>×</button></form>
-    <h3 id="sharing-title">{sharing_title}</h3>
-    <p>{sharing_info}</p>
-    <img src="assets/app/en/home/scrapbook.webp" width="709" height="1536" loading="lazy" {screenshot_attr}>
+<section id="gifts" aria-labelledby="gift-title">
+  <div class="gift-layout">
+    <div class="gift-left">
+      <h2 id="gift-title">{{gift_party}}<span>{{gift_limit}}</span></h2>
+      <p class="gift-copy">{{gift_intro}}</p>
+      <div class="gift-wishlist" role="group" aria-label="{{gift_ideas}}">
+        <button type="button" class="gift-choice" draggable="false" aria-pressed="true" data-price="65" data-day="14">
+          <img src="/assets/space/selfie.webp" alt="" draggable="false">
+          <span>{{gift_camera}}<small>{{gift_thursday}}</small></span>
+          <strong>{{gift_camera_price}}</strong><i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="gift-choice" draggable="true" aria-pressed="false" data-price="18" data-day="14">
+          <img src="/assets/space/memories.webp" alt="" draggable="false">
+          <span>{{gift_film}}<small>{{gift_thursday}}</small></span>
+          <strong>{{gift_film_price}}</strong><i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="gift-choice" draggable="true" aria-pressed="false" data-price="30" data-day="15">
+          <img src="/assets/space/scrapbook.webp" alt="" draggable="false">
+          <span>{{gift_album}}<small>{{gift_friday}}</small></span>
+          <strong>{{gift_album_price}}</strong><i aria-hidden="true"></i>
+        </button>
+        <button type="button" class="gift-choice" draggable="true" aria-pressed="false" data-price="22" data-day="18" data-late>
+          <img src="/assets/space/photo.webp" alt="" draggable="false">
+          <span>{{gift_print}}<small>{{gift_monday}}</small></span>
+          <strong>{{gift_print_price}}</strong><i aria-hidden="true"></i>
+        </button>
+      </div>
+      <div class="gift-mobile" aria-hidden="true"></div>
+      <a class="gift-more" href="%%root%%occasions/">{{gift_more}} <span aria-hidden="true">→</span></a>
+    </div>
+    <div class="gift-board" role="group" aria-label="{{gift_preview}}">
+      <span class="gift-clip" aria-hidden="true"></span>
+      <img class="gift-sticker" src="/assets/space/occasions.webp" alt="" draggable="false">
+      <div class="gift-paper">
+        <h3>{{gift_plan}}</h3>
+        <p class="gift-date">{{gift_date}}</p>
+        <div class="gift-lines"><div class="gift-row">{{gift_cake}}<b>{{gift_cake_price}}</b></div></div>
+        <div class="gift-total"><span>{{gift_initial_total}}</span><b>{{gift_initial_balance}}</b></div>
+        <div class="gift-meter" aria-hidden="true"><i></i></div>
+        <div class="gift-feedback"></div>
+        <button type="button" class="gift-reserve" aria-describedby="gift-note">{{gift_initial_reserve}}</button>
+        <p id="gift-note" class="gift-receipt-foot">{{gift_notice}}</p>
+        <div class="gift-barcode" aria-hidden="true"></div>
+        <span class="gift-seal" aria-hidden="true">{{gift_seal}}</span>
+      </div>
+    </div>
+    <div class="gift-status" role="status" aria-live="polite" aria-atomic="true"></div>
   </div>
-</dialog></div>
+</section>
+
+<span id="movie"></span>
+<section id="movies" aria-labelledby="mc-title">
+<div class="mc-wrap">
+<h2 id="mc-title">{{mc_title}} <span>{{mc_title_end}}</span></h2>
+<p class="mc-blurb">{{mc_intro}}</p>
+<div class="mc-reel" role="group" aria-label="{{mc_group}}">
+<button type="button" class="mc-film" data-film="The Last Orange Sky" aria-label="{{mc_pick_sky}}" aria-describedby="mc-vote-0" aria-pressed="false"><span class="mc-art mc-sky"><img loading="lazy" alt="" src="/assets/why/coast.webp"><span class="mc-name" dir="ltr" lang="en"><i>The Last</i>Orange Sky</span><span class="mc-vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.7C-2 6.5 6.8-.5 12 5.8 17.2-.5 26 6.5 20.4 12.7Z"/></svg>{{mc_interested}}</span></span><span class="mc-partner" id="mc-vote-0"></span></button>
+<button type="button" class="mc-film" data-film="Frost Signal" aria-label="{{mc_pick_frost}}" aria-describedby="mc-vote-1" aria-pressed="false"><span class="mc-art mc-cold"><img loading="lazy" alt="" src="/assets/why/winter.webp"><span class="mc-name" dir="ltr" lang="en">FROST<i>SIGNAL</i></span><span class="mc-vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.7C-2 6.5 6.8-.5 12 5.8 17.2-.5 26 6.5 20.4 12.7Z"/></svg>{{mc_interested}}</span></span><span class="mc-partner" id="mc-vote-1"></span></button>
+<button type="button" class="mc-film" data-film="Espresso for Three" aria-label="{{mc_pick_espresso}}" aria-describedby="mc-vote-2" aria-pressed="false"><span class="mc-art mc-coffee"><img loading="lazy" alt="" src="/assets/why/coffee.webp"><span class="mc-name" dir="ltr" lang="en">ESPRESSO<i>FOR THREE</i></span><span class="mc-vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.7C-2 6.5 6.8-.5 12 5.8 17.2-.5 26 6.5 20.4 12.7Z"/></svg>{{mc_interested}}</span></span><span class="mc-partner" id="mc-vote-2"></span></button>
+<button type="button" class="mc-film" data-film="Her Final Bloom" aria-label="{{mc_pick_bloom}}" aria-describedby="mc-vote-3" aria-pressed="false"><span class="mc-art mc-bloom"><img loading="lazy" alt="" src="/assets/why/flower.webp"><span class="mc-name" dir="ltr" lang="en"><i>Her Final</i>BLOOM</span><span class="mc-vote"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.6 12.7C-2 6.5 6.8-.5 12 5.8 17.2-.5 26 6.5 20.4 12.7Z"/></svg>{{mc_interested}}</span></span><span class="mc-partner" id="mc-vote-3"></span></button>
+</div>
+<div class="mc-ticket">
+<img src="/assets/space/filmnight.webp" alt="" width="84" height="84" loading="lazy">
+<div class="mc-result" role="status" aria-atomic="true"><b dir="ltr" lang="en"></b><span></span></div>
+<button type="button" class="mc-cycle"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 6h2c6 0 7 12 13 12h3m-3-3 3 3-3 3M3 18h2q2.5 0 4-3m5-6q2-3 4-3h3m-3-3 3 3-3 3"/></svg>{{mc_another}}</button>
+<div class="mc-stub" aria-hidden="true"></div>
+</div>
+<div class="mc-footer">
+<button type="button" class="mc-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11a8.2 8.2 0 1 1 2 6M4 4v7h7"/></svg>{{mc_reset}}</button>
+<a href="%%root%%watchlists/" class="mc-link">{{mc_explore}} <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></a>
+</div>
 </div>
 </section>
-<section id="get-the-app"><div class="wrap closing">
-<div><h2>{tagline_a}<br>{tagline_b}</h2>
-<div class="badges">{apple_badge}{google_badge}</div></div>
-<img class="hello" alt="" src="assets/orbit/wave.webp" width="512" height="512" loading="lazy">
-</div></section>
+
+<section id="distance" aria-labelledby="dz-heading">
+<div class="dz-stars" aria-hidden="true"></div>
+  <div class="dz-inner">
+    <div class="dz-heading">
+      <h2 id="dz-heading">{{dz_title}}<span>{{dz_title_end}}</span></h2>
+      <p>{{dz_intro}}</p>
+    </div>
+    <div class="dz-demo">
+      <div class="dz-pair">
+        <svg class="dz-path" viewBox="0 0 600 140" aria-hidden="true">
+          <path d="M116 78 Q300 -22 484 78" fill="none" stroke="#a0bcff" stroke-dasharray="5 7" stroke-width="2" opacity=".7"/>
+          <g transform="translate(299,29) rotate(15)"><path d="M-28 -6 L26 -20 L-7 19 L-9 4 Z" fill="#ffe0a0"/><path d="M-9 4 L26 -20 L4 12 Z" fill="#ec7627"/><path d="M-9 4 L26 -20 L-4 9 L-7 19Z" fill="#a44722"/><path d="M-4 8 L26 -20 L10 19 Z" fill="#ffa337"/></g>
+        </svg>
+        <figure><strong id="dz-self">{{dz_time_self}}</strong><figcaption>{{dz_self}}</figcaption></figure>
+        <figure><strong id="dz-them">{{dz_time_them}}</strong><figcaption>{{dz_them}}</figcaption></figure>
+      </div>
+      <div class="dz-slider">
+        <label for="dz-time">{{dz_slider}}<span>{{dz_london}}</span></label>
+        <input type="range" min="0" max="48" value="16" step="1" id="dz-time">
+        <div class="dz-times" aria-hidden="true"><span>{{dz_midnight}}</span><span>{{dz_dawn}}</span><span>{{dz_noon}}</span><span>{{dz_dusk}}</span><span>{{dz_midnight}}</span></div>
+      </div>
+      <div class="dz-report">
+        <img src="/assets/space/reminders.webp" alt="" width="54" height="54" loading="lazy">
+        <p aria-live="polite" aria-atomic="true"><strong>{{dz_initial}}</strong><span>{{dz_initial_hours}}</span></p>
+        <label class="dz-urgent"><input id="dz-urgent" type="checkbox" role="switch">{{dz_urgent}}</label>
+      </div>
+    </div>
+    <a class="dz-link" href="%%root%%long-distance/">{{dz_explore}} <span aria-hidden="true">{{dz_arrow}}</span></a>
+  </div>
+</section>
+
+<section id="album" aria-labelledby="album-title">
+  <div class="wrap albumview">
+    <div class="albumcopy">
+      <h2 id="album-title">{{al_title}} <em>{{al_title_end}}</em></h2>
+      <p class="linecopy">{{al_intro}}</p>
+      <label for="caption">{{al_caption}}</label>
+      <input id="caption" dir="auto" maxlength="68" autocomplete="off" value="{{al_sample}}">
+      <fieldset>
+        <legend>{{al_audience}}</legend>
+        <div class="switch">
+          <button type="button" aria-pressed="true" id="just"><img src="/assets/space/lock.webp" alt="">{{al_only}}</button>
+          <button type="button" aria-pressed="false" id="both"><img src="/assets/space/together.webp" alt="">{{al_both}}</button>
+        </div>
+      </fieldset>
+      <p id="explain" aria-live="polite">{{al_private}}</p>
+      <button type="button" class="button" id="createPage" aria-expanded="false" aria-controls="album-preview"><span>{{al_create}}</span> <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><use href="#right"/></svg></button>
+      <small>{{al_notice}}</small>
+    </div>
+    <div id="scrap" data-made="no">
+      <div class="picker">
+        <div class="albumshot why-sheet"><span aria-hidden="true" class="why-crop" style="aspect-ratio:680/275"><img alt="" src="/assets/why/album-14-64.webp" draggable="false" width="680" height="275" style="width:100%;height:auto;left:0;top:0"></span></div>
+        <div class="why-sheet templates"><span aria-hidden="true" class="why-crop" style="aspect-ratio:647/706"><img alt="" src="/assets/why/album-28-610.webp" draggable="false" width="647" height="706" style="width:100%;height:auto;left:0;top:0"></span></div>
+      </div>
+      <div class="finished" id="album-preview" hidden>
+        <div class="printed">
+          <div class="book-title">{{al_book}}</div>
+          <div class="bookphotos">
+            <div><span aria-hidden="true" class="why-crop" style="aspect-ratio:129/147"><img alt="" src="/assets/why/album-390-644.webp" draggable="false" width="129" height="147" style="width:100%;height:auto;left:0;top:0"></span></div>
+            <div><span aria-hidden="true" class="why-crop" style="aspect-ratio:118/148"><img alt="" src="/assets/why/album-60-644.webp" draggable="false" width="118" height="148" style="width:100%;height:auto;left:0;top:0"></span></div>
+          </div>
+          <p id="book-text" dir="auto"></p>
+          <div class="bookwho"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="get-the-app">
+<div class="wrap closing"><div><h2>{{slogan}}</h2><p>{{start}}</p>
+<div class="badges">%%badges%%</div></div>
+<img class="friends" loading="lazy" width="512" height="512" alt="{{friends}}" src="/assets/orbit/orbit-pip-small.webp"></div></section>
+
+<script id="why-strings" type="application/json">%%messages%%</script>
