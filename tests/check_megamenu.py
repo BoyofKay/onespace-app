@@ -56,14 +56,49 @@ for locale in ('en','ar','es','fr','de'):
     comparison=BeautifulSoup((ROOT/prefix/'compare/index.html').read_text(encoding='utf8'),'html.parser')
     assert len(comparison.select('#the-difference .difference-row'))==4, (locale,'Why OneSpace comparison')
     assert soup.select_one('main #different h2'),(locale,'homepage differentiators')
-    assert len(soup.select('main .hero-xl img[src*="/assets/app/"]'))>=3, (locale,'app screenshot fan')
-    assert not soup.select('main .hero-xl :is(.avatars,.rotator,.trust)'),(locale,'retired hero details')
-    # Until there is a video, the poster must not pretend to be a working player.
+    assert not soup.select('.home-intro :is(.ob-cards, .ob-example, .toast, [data-toast-slot])'), (locale, 'unexpected hero notifications')
+    # Orbit leads the homepage. Keep the real app screens in the introduction and chapters.
+    for section, pose in (('.home-intro','orbit'),('#plan','plan'),('#connect','connect'),('#library','library')):
+        path=f'/assets/orbit/{pose}.webp'
+        art=soup.select(f'{section} img[src="{path}"]')
+        assert len(art)==1 and art[0].has_attr('alt'), (locale,section,'missing Orbit artwork',path)
+        assert (ROOT / path.lstrip('/')).stat().st_size>0, (locale,section,path)
+    assert len(soup.select('main #what-is-onespace .fan img[src*="/assets/app/"]'))==3, (locale,'app screenshot fan')
+    captures={'#what-is-onespace .fan .d1':'library', '#what-is-onespace .fan .d2':'scrapbook',
+              '#what-is-onespace .fan .d3':'connect',
+              '#plan .home-screen':'plan', '#connect .home-screen':'connect', '#library .home-screen':'library'}
+    for slot, key in captures.items():
+        shot=soup.select_one(slot+' img[src*="/assets/app/"]')
+        assert shot and shot.get('src')==f'/assets/app/en/home/{key}.webp', (locale,slot)
+        assert shot.get('alt','').strip() and (shot['width'],shot['height'])==('709','1536'), (locale,slot)
+    assert not soup.select('.home-device .capture-tagline'), (locale,'unexpected legacy overlay')
+    assert not soup.select('main :is(.hero-xl,.home-intro) :is(.avatars,.rotator,.trust,.fan)'),(locale,'retired hero details')
+    assert len(soup.select('main #get-the-app'))==1, (locale,'unique store section')
+    assert len(soup.select('#get-the-app a.store-badge img'))==2, (locale,'store badges')
+    for slot in ('header', '.home-intro'):
+        links=soup.select(slot+' a[href$="#get-the-app"]')
+        assert links and all(a['href'] in ('#get-the-app',f'/{prefix}#get-the-app') for a in links), (locale,slot,'store jump')
+    # The film is played on demand, independently of the muted, autoplaying feature clips.
     promo=soup.select_one('main #promo-video')
-    assert promo and not promo.select('button, a[href="#"], [role="button"], iframe, video'), (locale,'video placeholder')
+    assert promo and len(promo.select('video'))==1 and not promo.select('iframe, a[href="#"]'), (locale,'homepage film')
+    film=promo.video
+    assert film.has_attr('controls') and film.has_attr('playsinline') and film.get('preload')=='none',locale
+    assert not any(film.has_attr(attr) for attr in ('autoplay','data-autoplay','loop','muted')),locale
+    assert promo.h2['id']==film['aria-labelledby'] and promo.h2.get_text(strip=True),locale
+    assert film['src']==film.a['href']=='/assets/app/video/onespace-19.mp4',locale
+    assert film['poster']=='/assets/app/video/onespace-19.webp',locale
+    for attr in ('src','poster'):
+        assert (ROOT / film[attr].lstrip('/')).stat().st_size>0,(locale,attr)
+    tracks=film.select('track[kind="subtitles"]')
+    assert sorted(t['srclang'] for t in tracks)==['ar','de','en','es','fr'],locale
+    assert [t['srclang'] for t in tracks if t.has_attr('default')]==([] if locale=='en' else [locale]),locale
+    for track in tracks:
+        assert track['label'] and track['src']==f'/assets/app/video/onespace-{track["srclang"]}.vtt',locale
+        cues=(ROOT / track['src'].lstrip('/')).read_text(encoding='utf-8-sig')
+        assert cues.startswith('WEBVTT') and '-->' in cues,(locale,track['srclang'])
 
 css=(ROOT/'assets/os.css').read_text(encoding='utf8')
 for phrase in ('font-size:12.75px!important','font-size:10.5px!important','border-inline-end',
                '.mega-intro','.mega-link-copy','@media (max-width:1250px)'):
     assert phrase in css,phrase
-print('PASS: full five-language mega menu parity, destination links, four tabs and QA app artwork.')
+print('PASS: five-language navigation, four tabs, Orbit, app screenshots, homepage video and store links.')
