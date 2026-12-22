@@ -56,6 +56,16 @@ for locale in ('en','ar','es','fr','de'):
     comparison=BeautifulSoup((ROOT/prefix/'compare/index.html').read_text(encoding='utf8'),'html.parser')
     assert len(comparison.select('#the-difference .difference-row'))==4, (locale,'Why OneSpace comparison')
     assert soup.select_one('main #different h2'),(locale,'homepage differentiators')
+    highlights = soup.select('main #different .home-examples article')
+    destinations = ['smart-sharing/', 'trips/', 'occasions/', 'decide-together/', 'decide-together/#how', 'watchlists/']
+    assert [item.select_one('h3 a')['href'] for item in highlights] == [
+        f'/{prefix}{target}' for target in destinations], (locale, 'localized feature links')
+    assert len({item.select_one('img.qa-art')['src'] for item in highlights}) == 6, (locale, 'feature icons')
+    assert all(item.p.get_text(strip=True) for item in highlights), (locale, 'feature details')
+    closing = soup.select_one('main #one-list .home-heading')
+    assert len(closing.select('h2 > span')) == 4 and closing.p.get_text(strip=True), (locale, 'closing lines')
+    assert closing.select_one('h2 .home-blue').get_text(strip=True) == 'OneSpace.', (locale, 'closing brand')
+    assert not soup.select('#get-the-app .store-arrival-note'), (locale, 'unwanted store availability note')
     assert not soup.select('.home-intro :is(.ob-cards, .ob-example, .toast, [data-toast-slot])'), (locale, 'unexpected hero notifications')
     # Orbit leads the homepage. Keep the real app screens in the introduction and chapters.
     for section, pose in (('.home-intro','orbit'),('#plan','plan'),('#connect','connect'),('#library','library')):
