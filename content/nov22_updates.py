@@ -471,6 +471,13 @@ ROWS = [
    "<b>4. Lade die App herunter</b> – bei Google Play oder im App Store, und registriere dich mit derselben E-Mail."],
   # ------------------------------------------------------------ 17 Dec 2026: Founder programme off the website (badge stays in the app)
   ["Get the app", "حمّل التطبيق", "Descargar la app", "Télécharger l’app", "App laden"],
+  ["Explore features", "استكشف المزايا", "Explorar funciones", "Découvrir les fonctionnalités", "Funktionen entdecken"],
+  ["Browse tutorials", "تصفّح الدروس", "Ver tutoriales", "Voir les tutoriels", "Anleitungen ansehen"],
+  ["Learn how to organize your day, compare options and share plans with a partner.",
+   "تعلّم كيف تنظّم يومك وتقارن بين الخيارات وتشارك خططك مع شريكك.",
+   "Aprende a organizar tu día, comparar opciones y compartir planes con tu pareja.",
+   "Apprenez à organiser votre journée, à comparer des options et à partager vos projets avec votre partenaire.",
+   "Erfahre, wie du deinen Tag organisierst, Optionen vergleichst und Pläne mit deinem Partner oder deiner Partnerin teilst."],
   # 22 Dec 2026: subscription terms and privacy settings
   ["Changes to the service",
    "التغييرات على الخدمة",

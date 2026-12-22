@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "compare.html", "smart-sharing.html", "decide-together.html", "trips.html", "occasions.html", "watchlists.html", "memories.html", "everyday.html", "features.html", "connect-care.html", "long-distance.html", "living-together.html",
-         "how-it-works.html", "tutorials.html", "whats-new.html", "faq.html",
+         "tutorials.html", "whats-new.html", "faq.html",
          "support.html", "share-kit.html", "guides.html", "guide-long-distance-ideas.html", "guide-mental-load.html", "guide-anniversary-planning.html", "privacy.html", "terms.html", "delete-account.html", "404.html"]
 import sys
 sys.path.insert(0, str(ROOT / "content"))
@@ -121,7 +121,7 @@ def main():
 
     # Localization must preserve the REAL English website design and functionality.
     # No replacement mini-landing pages are permitted: every original feature
-    # page, screenshot, demo view, themed-phone control and form must survive.
+    # page, screenshot, preview tab, appearance control and form must survive.
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
     for locale in ("es", "fr", "de"):
         for en in EN_PAGES:
@@ -184,16 +184,19 @@ def main():
                 errors.append(f"{old} must be a noindex redirect to the store buttons")
     for path in sorted(ROOT.rglob("*.html")):
         rel = path.relative_to(ROOT).as_posix()
-        if rel.startswith(("node_modules/", ".git/")) or "confirm" in rel or "unsubscribe" in rel:
+        if rel.startswith(("node_modules/", ".git/")):
             continue
         text = path.read_text(encoding="utf-8")
+        if any(marker in text for marker in ("how-it-works", "data-demo-wizard", "hero_demo", 'data-next="tour"')):
+            errors.append(f"{rel}: link or control for the retired demo")
+        if "confirm" in rel or "unsubscribe" in rel:
+            continue
         if 'data-form="join"' in text or "Join the Founding 500" in text or 'id="founding"' in text:
             errors.append(f"{rel}: Founder sign-up must not appear on the website")
     if 'href="/compare/"' not in index:
         errors.append("Why OneSpace must be reachable from the main navigation")
     # Preserve the original interactive marketing experiences and real app media.
-    for marker in ('id="tour"', 'data-theme-pick=', 'id="connect-care-showcase"',
-                   'id="connect-care-showcase"'):
+    for marker in ('data-theme-scope', 'data-theme-pick=', 'id="connect-care-showcase"'):
         if marker not in index:
             errors.append(f"Missing preserved experience or test-labelled prototype: {marker}")
     if 'id="reviews-preview"' in index or 'data-review-preview="test-only"' in index:
@@ -210,17 +213,31 @@ def main():
         errors.append("Smart sharing must display its actual three-step process")
     if 'class="btn btn-primary btn-sm" href="join.html"' in index.split("<footer>",1)[-1].split("</footer>",1)[0]:
         errors.append("Footer must not have a join CTA")
-    # Next marketing iteration: all six real demo steps, theme grid, search,
-    # schedule-aware notifications and truthful platform-neutral Founder sign-up.
-    demo = (ROOT / "how-it-works.html").read_text(encoding="utf-8")
-    for marker in ('data-demo-wizard', 'data-demo-prev', 'data-next="tour"',
-                   'data-demo-progress', 'demo-theme-grid', 'data-views="tour"'):
-        if marker not in demo:
-            errors.append(f"Guided demo missing: {marker}")
-    if demo.count('class="demo-step"') != 6:
-        errors.append("The guided demo must have exactly six selectable steps")
-    if demo.count('data-theme-pick=') != 9:
-        errors.append("The guided demo must preserve all nine existing themes")
+    # Old campaign URLs retain their query but must drop the obsolete #step-N.
+    if 'how-it-works' in sitemap or 'how-it-works' in (ROOT / "llms.txt").read_text(encoding="utf-8"):
+        errors.append("Retired demo is still advertised to crawlers")
+    for prefix in ("", "ar/", "es/", "fr/", "de/"):
+        destination = f"/{prefix}features/"
+        old_paths = [prefix + "how-it-works.html", prefix + "how-it-works/index.html"]
+        if not prefix:
+            old_paths.append("v4-tutorial.html")
+        for old in old_paths:
+            page = (ROOT / old).read_text(encoding="utf-8") if (ROOT / old).is_file() else ""
+            markers = ('name="robots" content="noindex"', f'url={destination}"',
+                       f'href="https://onespace.live{destination}"', f"location.replace('{destination}'+location.search)")
+            if not all(marker in page for marker in markers) or "location.hash" in page:
+                errors.append(f"{old} must redirect to {destination} with campaign queries only")
+        home = (ROOT / prefix / "index.html").read_text(encoding="utf-8")
+        hero = re.search(r'<a [^>]*data-track="hero_features"[^>]*>', home)
+        if not hero or f'href="{destination}"' not in hero.group():
+            errors.append(f"{prefix}index.html: missing localized Features button")
+        if sorted(re.findall(r'data-theme-pick="([^"]+)"', home)) != ["dark", "light"]:
+            errors.append(f"{prefix}index.html: expected light and dark appearance choices")
+        if home.count('data-view-of="tabs"') != 4:
+            errors.append(f"{prefix}index.html: expected four preview panels")
+        for tab in ("today", "plan", "connect", "library"):
+            if f'data-view="{tab}"' not in home or f'data-view-name="{tab}"' not in home:
+                errors.append(f"{prefix}index.html: missing {tab} preview button or panel")
     if 'data-testimonial-carousel' in index or 'class="store-rating-row"' in index:
         errors.append("Hidden testimonial and store-rating prototypes must not render publicly")
     if index.count('class="footer-social-item"') != 5:
@@ -237,8 +254,7 @@ def main():
             '/assets/badges/google-play-en.png' not in index or 'app-id=6848156579' not in index):
         errors.append("Both approved store badges and the iPhone Smart App Banner are required")
     # Feedback follow-through: no unrelated map in Smart Sharing, no double Connect,
-    # the editorial headings use the existing signature coral italic, and demo themes
-    # live within the wizard shell rather than a second detached module.
+    # the editorial headings use the existing signature coral italic.
     sharing = (ROOT / 'smart-sharing.html').read_text(encoding='utf-8')
     features = (ROOT / 'features.html').read_text(encoding='utf-8')
     if 'assets/app/en/places_map.webp' in sharing.split('<section class="tint">',1)[0]:
@@ -249,8 +265,6 @@ def main():
         errors.append("Key feature headlines must use established brand serif accent")
     if features.count('id="connect"') != 1:
         errors.append("Features page must have one Connect section, not duplicate Connect & Care")
-    if 'demo-theme-inline' not in demo or 'demo-theme-picker' in demo:
-        errors.append("Theme selector must be integrated inside the guided demo")
     if 'class="watch-clips"' not in index and 'watch-clips' not in index:
         errors.append("Real screenshot/clip showcase must not use the old scrolling strip")
     if "iOS coming soon” refers to the app release" in index:
@@ -276,7 +290,7 @@ def main():
         if "store_iphone_appstore" not in page or APP_STORE_URL not in page:
             errors.append(f"{locale}: iPhone store card must link to the App Store listing")
         if 'data-theme-pick=' not in page:
-            errors.append(f"{locale}: theme wizard missing")
+            errors.append(f"{locale}: appearance selector missing")
     # Android is published on Google Play (16 Dec 2026); only that exact listing may be linked.
     for url in re.findall(r'href="(https://play\.google\.com/store/apps/[^"]*)"', index):
         if url != PLAY_URL:

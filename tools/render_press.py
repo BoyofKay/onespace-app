@@ -9,7 +9,6 @@ sys.path.insert(0, str(ROOT))
 import build  # noqa: E402
 
 CSS = (ROOT / 'assets' / 'os.css').read_text()
-MARK = (ROOT / 'assets' / 'mark.svg').as_uri()
 
 
 # Brand fonts bundled in tools/fonts (SIL Open Font License), so images never fall back to a default serif.
@@ -20,33 +19,39 @@ FONTS = ''.join(f"@font-face{{font-family:'Plus Jakarta Sans';font-weight:{w};sr
 
 def doc(w, h, inner, bg):
     return f'''<!doctype html><html><head><meta charset="utf-8"><base href="{ROOT.as_uri()}/">
-<style>{FONTS}{CSS} body{{font-family:'Plus Jakarta Sans','IBM Plex Sans Arabic',sans-serif}} body{{margin:0;width:{w}px;height:{h}px;overflow:hidden;background:{bg}}} .phone::before{{}} .card-x{{position:absolute;inset:0}}</style>
+<style>{FONTS}{CSS}
+body{{font-family:'Plus Jakarta Sans','IBM Plex Sans Arabic',sans-serif;color:#111932;margin:0;width:{w}px;height:{h}px;overflow:hidden;background:{bg}}}
+.card-x{{position:absolute;inset:0}}
+.card-x .device{{aspect-ratio:auto;padding:var(--bezel);border-radius:calc(var(--bezel)*5);max-width:none}}
+.card-x .device::after{{display:none}}
+.card-x .device img{{height:auto;border-radius:calc(var(--bezel)*4)}}
+</style>
 </head><body><div class="card-x">{inner}</div></body></html>'''
 
 
-def brand(size=30, color='#14213D'):
-    return f'<div style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:{size}px;color:{color};letter-spacing:-.02em"><img src="assets/mark.svg" style="width:{size*1.3}px">OneSpace</div>'
+def brand(size=30, color='#111932'):
+    # Match the app's LTR lockup even on the Arabic artwork.
+    return f'<div dir="ltr" style="display:inline-flex;align-items:center;gap:.29em;font:700 {size}px/1.15 \'Plus Jakarta Sans\',sans-serif;color:{color};letter-spacing:-.06em"><img src="assets/mark.svg" style="width:1.45em;height:1.45em">OneSpace</div>'
 
 
-HERO_BG = 'radial-gradient(700px 500px at 85% 15%, rgba(232,116,90,.25), transparent 70%), radial-gradient(600px 500px at 5% 95%, rgba(31,110,120,.18), transparent 70%), #FFF8F3'
+HERO_BG = 'radial-gradient(65% 65% at 95% 7%, #FFD9AC, transparent 75%), radial-gradient(65% 70% at 8% 96%, #D2E2FF, transparent 76%), #F7F9FF'
 
-def real_device(name, lang, width, extra=''):
-    src = (ROOT / 'assets' / 'app' / lang / f'{name}.webp')
-    if not src.exists():
-        src = ROOT / 'assets' / 'app' / 'en' / f'{name}.webp'
+def real_device(name, lang, width):
+    # Use complete captures without legacy navigation, branding overlays or fallback languages.
+    src = ROOT / 'assets' / 'app' / lang / f'{name}.webp'
+    if not src.is_file():
+        raise FileNotFoundError(src)
     media = f'<img src="{src.as_uri()}" loading="eager">'
-    if name == 'today':
-        media = build.branded_capture(media, lang)
-    return f'<div class="device" style="width:{width}px;{extra}">{media}</div>'
+    return f'<div class="device" style="width:{width}px;--bezel:{round(width * .024)}px">{media}</div>'
 
 
 STORE = [  # (screen, English caption, Arabic caption, background)
-    ('today', build.TAGLINE, build._nov_ar(build.TAGLINE), '#FFF1EA'),
-    ('counters', 'Count the days that matter', 'عدّا الأيام المهمة', '#F0EBFB'),
-    ('activity', 'Decide together, calmly', 'قرّرا معًا بهدوء', '#E6F3F3'),
-    ('trip', 'Every trip, planned for two', 'كل رحلة مُخطط لها لشخصين', '#FFF4DC'),
-    ('letters', 'Letters that wait for the right day', 'رسائل تنتظر اليوم المناسب', '#FCE7EE'),
-    ('places_map', 'Your places on your own map', 'أماكنكما على خريطتكما', '#E5F2E7'),
+    ('calendar', build.TAGLINE, build._nov_ar(build.TAGLINE), HERO_BG),
+    ('counters', 'Count down to a day that matters', 'تابع العد التنازلي ليوم يهمّك', '#FFF1DD'),
+    ('activity', 'Compare your options side by side', 'قارن خياراتك جنبًا إلى جنب', '#E7EFFF'),
+    ('trip', 'Keep every trip detail in one place', 'اجمع تفاصيل رحلتك في مكان واحد', '#FFF1DD'),
+    ('letters', 'Letters that wait for the right day', 'رسائل تنتظر اليوم المناسب', '#E7EFFF'),
+    ('places_map', 'See your places on one map', 'شاهد أماكنك على خريطة واحدة', '#FFF1DD'),
 ]
 
 
@@ -57,9 +62,9 @@ def store_images():
             cap = ar if lang == 'ar' else en
             d = 'rtl' if lang == 'ar' else 'ltr'
             out[f'store-{lang}-{i}.png'] = (1080, 1920, bg, f'''<div dir="{d}" style="position:absolute;inset:0;font-family:{"'IBM Plex Sans Arabic','Plus Jakarta Sans',sans-serif" if lang == 'ar' else "'Plus Jakarta Sans',sans-serif"}">
-              <div style="position:absolute;top:110px;left:80px;right:80px;text-align:center">{brand(40)}
-                <h1 style="font-size:{82 if lang == 'en' else 76}px;line-height:1.15;margin:46px 0 0;letter-spacing:{'-.03em' if lang == 'en' else '0'}">{cap}</h1></div>
-              <div style="position:absolute;left:50%;top:560px;transform:translateX(-50%)">{real_device(shot, lang, 640)}</div></div>''')
+              <div style="position:absolute;top:84px;left:80px;right:80px;text-align:center">{brand(40)}
+                <h1 style="color:#155BF5;font-size:{80 if lang == 'en' else 76}px;line-height:{1.15 if lang == 'en' else 1.38};margin:44px 0 0;letter-spacing:{'-.03em' if lang == 'en' else '0'};text-wrap:balance">{cap}</h1></div>
+              <div style="position:absolute;left:50%;top:480px;transform:translateX(-50%)">{real_device(shot, lang, 630)}</div></div>''')
     return out
 
 
@@ -75,12 +80,12 @@ def campaign_images(lang):
     font = "'IBM Plex Sans Arabic'" if ar else "'Plus Jakarta Sans'"
 
     def headline(size, dark=False):
-        accent = '#FFAB8B' if dark else '#C64933'
+        accent = '#FF9B34' if dark else '#155BF5'
         return f'''<div style="font:800 {size}px/{1.35 if ar else 1.14} {font},sans-serif;letter-spacing:{'0' if ar else '-.04em'};margin:30px 0 26px">
           {first}.<br><span style="color:{accent}">{second}</span></div>'''
 
     def copy(width, size):
-        return f'<div style="font:500 {size}px/1.55 {font},sans-serif;max-width:{width}px">{body}</div>'
+        return f'<div style="font:500 {size}px/1.55 {font},sans-serif;max-width:{width}px;text-wrap:balance">{body}</div>'
 
     def phone(name, width, offset, top):
         return f'<div style="position:absolute;{other}:{offset}px;top:{top}px">{real_device(name, lang, width)}</div>'
@@ -89,21 +94,21 @@ def campaign_images(lang):
         'og-image': (1200, 630, HERO_BG, f'''
             <div {attr} style="position:absolute;top:72px;{side}:68px;width:570px">{brand(34)}
                 {headline(72)}{copy(536, 28)}</div>
-            {phone('counters', 210, 325, 145)}{phone('today', 263, 48, 50)}'''),
+            {phone('counters', 210, 325, 134)}{phone('calendar', 254, 48, 38)}'''),
         'social-square': (1080, 1080, HERO_BG, f'''
             <div {attr} style="position:absolute;top:154px;{side}:70px;width:535px">{brand(42)}
                 <div style="height:56px"></div>{headline(78)}{copy(470, 33)}
-                <div style="font-weight:700;color:#1F6E78;font-size:30px;margin-top:80px">onespace.live</div></div>
-            {phone('today', 390, 56, 113)}'''),
+                <div style="font-weight:700;color:#155BF5;font-size:30px;margin-top:80px">onespace.live</div></div>
+            {phone('calendar', 390, 56, 113)}'''),
         'social-story': (1080, 1920, HERO_BG, f'''
             <div {attr} style="position:absolute;top:128px;left:78px;right:78px;text-align:center">
                 <div style="display:flex;justify-content:center">{brand(46)}</div>
                 {headline(100)}<div style="display:flex;justify-content:center">{copy(840, 39)}</div></div>
-            {phone('today', 558, 261, 730)}'''),
-        'store-feature': (1024, 500, '#14213D', f'''
-            <div {attr} style="position:absolute;top:64px;{side}:58px;width:530px;color:#fff">{brand(30, '#fff')}
+            {phone('calendar', 500, 290, 730)}'''),
+        'store-feature': (1024, 500, '#111932', f'''
+            <div {attr} style="position:absolute;top:64px;{side}:58px;width:480px;color:#fff">{brand(30, '#fff')}
                 {headline(58, True)}{copy(442, 23)}</div>
-            {phone('activity', 184, 277, 113)}{phone('today', 225, 42, 44)}'''),
+            {phone('activity', 176, 277, 94)}{phone('calendar', 210, 42, 24)}'''),
     }
     return {f'{name}{suffix}.png': spec for name, spec in layout.items()}
 

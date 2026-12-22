@@ -40,7 +40,7 @@ for lang in LANGS:
         assert len(short) <= 80
     for link in kit.select('.assets-grid a[download]'):
         for url in (link['href'], link.img['src']):
-            assert (ROOT/url.lstrip('/')).is_file(), (lang, 'missing press image', url)
+            assert (ROOT/url.partition('?')[0].lstrip('/')).is_file(), (lang, 'missing press image', url)
         if lang == 'ar' and 'assets/press/' in link['href']:
             assert '-ar' in link['href'] and '-ar' in link.img['src'], link['href']
     home=(ROOT/prefix/'index.html').read_text(encoding='utf-8')
