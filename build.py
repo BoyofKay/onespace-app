@@ -1129,28 +1129,18 @@ def page_compare():
 <script src="assets/why.js" defer></script>"""
     h = h.replace('</head>', styles + '\n</head>')
 
-    # Short example labels have their own keys so they cannot rewrite the navigation.
-    slots = {}
-    for name, (en, ar, *_) in WHY.items():
-        key = 'why.' + name
-        if name in ('title', 'description'):
-            continue
-        if name in ('examples', 'choices', 'alt', 'close'):
-            attr = 'alt' if name == 'alt' else 'aria-label'
-            slots[name + '_attr'] = f'{attr}="{escape(en)}" data-i18n-attr="{attr}:{key}"'
-            AR[key] = ar
-        else:
-            slots[name] = f'<span data-i18n="{key}">{escape(en)}</span>'
-            AR[key] = escape(ar)
+    # Preserve Arabic labels for cached pages using the shared translation bundle.
+    # New example strings are isolated to each locale's comparison page.
+    for name, (_, ar, *_) in WHY.items():
+        if name not in ('title', 'description'):
+            AR['why.' + name] = ar if name in ('examples', 'choices', 'alt', 'close') else escape(ar)
+    apple = store_badge(APP_STORE_URL, 'store_iphone_appstore',
+                        'app-store-en.svg', 'Download on the App Store', 120, 40)
+    google = store_badge(PLAY_URL, 'store_android_play',
+                         'google-play-en.png', 'Get it on Google Play', 478, 142)
+    return (h + '<div id="why-badges">' + apple + google + '</div>'
+            + foot().replace('href="./#get-the-app"', 'href="#get-the-app"'))
 
-    alt, ar_alt = HOME['scrapbook-alt'][:2]
-    slots['screenshot_attr'] = f'alt="{escape(alt)}" data-i18n-attr="alt:{K(alt, ar_alt)}"'
-    slots['apple_badge'] = store_badge(APP_STORE_URL, 'store_iphone_appstore',
-                                       'app-store-en.svg', 'Download on the App Store', 120, 40)
-    slots['google_badge'] = store_badge(PLAY_URL, 'store_android_play',
-                                        'google-play-en.png', 'Get it on Google Play', 478, 142)
-    template = (ROOT / 'content' / 'why.html.in').read_text(encoding='utf-8')
-    return h + template.format_map(slots) + foot().replace('href="./#get-the-app"', 'href="#get-the-app"')
 
 
 def orbit_pose(name):
@@ -2344,6 +2334,8 @@ def main():
     # Every language reuses the identical full English DOM: screenshots, tutorial,
     # theme preview, interactive forms and all original product pages.
     count = build_locales(ROOT, list(PAGES) + ['confirm.html', 'unsubscribe.html'])
+    from why_interactive import render_why
+    render_why(ROOT, LANGS)
     # Link contextual feature mentions only after each narrative is fully localized.
     # English, Arabic and ES/FR/DE retain exactly the same prose.
     journey_links = linkify_journeys(ROOT, JOURNEYS, JOURNEY_FEATURES)

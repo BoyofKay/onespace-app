@@ -54,20 +54,21 @@ for locale in ('en','ar','es','fr','de'):
     marks=soup.select('header .brand img')
     assert len(marks)==1 and marks[0].get('src','').split('?')[0].endswith('assets/mark.svg'), locale
     comparison=BeautifulSoup((ROOT/prefix/'compare/index.html').read_text(encoding='utf8'),'html.parser')
-    assert len(comparison.select('#the-difference .difference-row'))==4, (locale,'Why OneSpace comparison')
     assert len(comparison.select('main h1')) == 1, locale
-    for target in ('why', 'the-difference', 'compare-tools-title', 'movie', 'get-the-app'):
+    for target in ('why', 'the-difference', 'compare-tools-title', 'movie', 'movies',
+                   'gifts', 'distance', 'album', 'get-the-app', 'own', 'together', 'apart'):
         assert len(comparison.select('main #' + target)) == 1, (locale, target)
-    modes = comparison.select('button[data-mode]')
-    assert [button['aria-controls'] for button in modes] == ['own', 'together', 'apart'], locale
-    for button in modes:
-        panel = comparison.find(id=button['aria-controls'])
-        assert panel.has_attr('hidden') == (button['aria-pressed'] == 'false'), locale
-    assert len(comparison.select('#own button[data-desk]')) == 3, locale
-    assert comparison.select_one('#together button#reserve'), locale
-    assert comparison.select_one('#apart button#time'), locale
-    assert len(comparison.select('#movie .choices button')) == 3, locale
-    assert comparison.select_one('#view-sharing')['href'] == comparison.select_one('dialog#sharing img')['src'], locale
+    rows = comparison.select('#matrixbody tr[data-modes]')
+    assert len(rows) == 13 and all(r.select_one('.rowaction') for r in rows), locale
+    assert [b['data-f'] for b in comparison.select('#filters button')] == list('aspd'), locale
+    drawers = comparison.select('#matrixbody [data-show]')
+    assert [b['data-show'] for b in drawers] == ['smart','decision','count','letter','language'], locale
+    for button in drawers:
+        assert comparison.find(id=button['aria-controls']).has_attr('hidden'), locale
+    assert len(comparison.select('.trybar a')) == 5, locale
+    assert len(comparison.select('a[href^="/' + prefix + 'scenarios/#story-"]')) >= 3, locale
+    assert comparison.select_one('#why-strings[type="application/json"]'), locale
+    assert '{mix}' not in str(comparison.main) and '{{' not in str(comparison.main) and '%%' not in str(comparison.main), locale
     assert len(comparison.select('#get-the-app a.store-badge img')) == 2, locale
     assert comparison.select_one('script[src^="/assets/why.js?v="][defer]'), locale
     assert soup.select_one('main #different h2'),(locale,'homepage differentiators')
