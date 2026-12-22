@@ -1,6 +1,13 @@
 # OneSpace
 
-> OneSpace is a private app for couples — living together or apart — that keeps the shared life in one place: one shared watchlist, one place to compare things to buy, one trip with every flight option, one calendar, reminders for me, my partner or both, occasions with budgets, counters, letters and memories. English, Arabic, Spanish, French and German on the website. Android app on Google Play: https://play.google.com/store/apps/details?id=live.onespace.app; iPhone app on the App Store: https://apps.apple.com/app/id6848156579.
+> All You Need. OneSpace.
+
+> كل ما تحتاجه. في مكان واحد.
+
+OneSpace is a personal organizer for plans, decisions and memories. Use it on your own or share a separate space with a partner. The app supports English and Arabic. The website also supports Spanish, French and German.
+
+Android — https://play.google.com/store/apps/details?id=live.onespace.app
+iPhone — https://apps.apple.com/app/id6848156579
 
 ## Main pages
 - [Home](https://onespace.live/)

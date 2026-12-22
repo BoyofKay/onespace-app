@@ -56,7 +56,7 @@ for _group, _entries in FAQ_ADDITIONS.items():
     FAQ_MORE.setdefault(_group, []).extend([(q[:2], answer[:2]) for q, answer in _entries])
 from journey_links import linkify_journeys
 from journeys_solo_01 import JOURNEYS as J_SOLO_1
-from nov22_updates import ar as _nov_ar, SOLO_GUIDE, ROWS_BY_EN
+from nov22_updates import ar as _nov_ar, SOLO_GUIDE, ROWS_BY_EN, TAGLINE
 
 JOURNEYS = J_APART_1 + J_APART_2 + J_TOGETHER_1 + J_TOGETHER_2 + J_SOLO_1
 
@@ -209,7 +209,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
              (f'\n<meta name="msvalidate.01" content="{BING_VERIFY}">' if BING_VERIFY else '')
     site_ld = json.dumps({'@context': 'https://schema.org', '@graph': [
         {'@type': 'Organization', '@id': BASE + '#org', 'name': 'OneSpace', 'url': BASE, 'logo': BASE + 'assets/icon-512.png',
-         'slogan': 'Two of Us. One Space.'},
+         'slogan': TAGLINE},
         {'@type': 'WebSite', '@id': BASE + '#site', 'name': 'OneSpace', 'url': BASE, 'inLanguage': ['en', 'ar', 'es', 'fr', 'de'], 'publisher': {'@id': BASE + '#org'}}]})
     # Paths are counted without the query string or #fragment, so nothing typed into a URL (or a confirmation token) is sent.
     analytics = ('\n<script>window.goatcounter={path:function(){return location.pathname}};</script>'
@@ -249,7 +249,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <body>
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
-  <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span></a>
+  <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
   <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="./#get-the-app" data-track="nav_get_app">{N('Get the app')}</a></nav>
   <div class="actions">
     <details class="os-intl-languages"><summary aria-label="Languages / اللغات">🌐 Language</summary><div class="os-intl-languages-list"><a href="{canonical}" data-language-switch="en" lang="en">English</a><a href="{BASE}ar/{'' if page == 'index.html' else page}" data-language-switch="ar" lang="ar">العربية</a><a href="{BASE}es/{'' if page == 'index.html' else page}" data-language-switch="es" lang="es">Español</a><a href="{BASE}fr/{'' if page == 'index.html' else page}" data-language-switch="fr" lang="fr">Français</a><a href="{BASE}de/{'' if page == 'index.html' else page}" data-language-switch="de" lang="de">Deutsch</a></div></details>
@@ -269,8 +269,8 @@ def foot():
 <footer><div class="wrap">
   <div class="foot">
     <div>
-      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span></a>
-      {N('Two of Us. One Space. A private home for your life — on your own or together, near or far.', 'p')}
+      <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
+      {N('A private space for your plans and memories, on your own or with a partner.', 'p')}
       <p class="foot-mail"><a href="mailto:hello@onespace.live">hello@onespace.live</a></p>
       <div class="footer-social" aria-label="Social media channels coming soon">
         <span class="footer-social-item" role="img" aria-label="Instagram — coming soon"><span aria-hidden="true">◎</span><span class="footer-social-tooltip">Instagram</span></span>
@@ -368,7 +368,7 @@ def phone(inner, theme='clean', cls='', label='', label_ar='', themable=True):
 <div class="scr"><div class="bar-top"><span>9:41</span><span>●●● ▮</span></div>{inner}</div></div>'''
 
 
-def app_head(sub='Two of Us. One Space.', sub_ar='نحن الاثنان. مساحة واحدة.', bell=True):
+def app_head(sub=TAGLINE, sub_ar=_nov_ar(TAGLINE), bell=True):
     b = '<span class="bell">🔔<i></i></span>' if bell else ''
     return f'''<div class="app-head"><img src="assets/mark.svg" alt=""><div><b>OneSpace</b>{T(sub, sub_ar, 'small')}</div>{b}</div>'''
 
@@ -517,7 +517,7 @@ def scr_activity():
 
 def scr_arabic():
     return f'''<div dir="rtl" style="display:flex;flex-direction:column;height:100%;font-family:var(--font-ar)">
-  <div class="app-head"><img src="assets/mark.svg" alt=""><div><b>OneSpace</b><small>نحن الاثنان، مساحة واحدة</small></div><span class="bell">🔔<i></i></span></div>
+  <div class="app-head"><img src="assets/mark.svg" alt=""><div><b>OneSpace</b><small>{_nov_ar(TAGLINE)}</small></div><span class="bell">🔔<i></i></span></div>
   <div class="body"><div class="greet">صباح الخير، لينا</div><div class="sub">مساحتك مع عمر</div>
   <div class="pc"><h4>✈️ متباعدان</h4><div class="clocks"><div><span>لينا · لندن</span><b>8:02 ص</b><em>🌧 9°</em></div><div><span>عمر · تورونتو</span><b>3:02 ص</b><em>🌙 12°</em></div></div></div>
   <div class="pc"><h4>💌 منذ غيابك</h4><div class="row"><span class="ri">☀️</span><span class="rt"><b>عمر يقول صباح الخير</b><span>«يومك جميل يا حبيبتي»</span></span></div></div>
@@ -647,6 +647,16 @@ def has_shot(name, lang='en'):
     return (APP / lang / (name if name.endswith('.png') else f'{name}.webp')).exists()
 
 
+def branded_capture(media, lang=None):
+    """Refresh the branding slot on the 2026 demo capture without modifying the source media."""
+    if lang is None:
+        label = N(TAGLINE)
+    else:
+        label = f'<span lang="{lang}" dir="auto">{_nov_ar(TAGLINE) if lang == "ar" else TAGLINE}</span>'
+    return (f'<div class="app-capture">{media}'
+            f'<span class="capture-tagline" aria-hidden="true">{label}</span></div>')
+
+
 def device(name, alt, alt_ar, cls='', fallback='', themed=False):
     """A real app screenshot (made by the demo-couple robot) in a phone frame.
     Switches to the Arabic screenshot when the page is in Arabic. Falls back to
@@ -658,8 +668,11 @@ def device(name, alt, alt_ar, cls='', fallback='', themed=False):
     ar = f'assets/app/ar/{file_name}' if has_shot(name, 'ar') else en
     k = K(alt, alt_ar)
     t = ' data-theme-img' if themed else ''
-    return (f'<div class="device {cls}"><img src="{en}" data-en-src="{en}" data-ar-src="{ar}"{t} alt="{escape(alt)}" '
-            f'data-i18n-attr="alt:{k}" width="720" height="1600" loading="lazy" decoding="async"></div>')
+    image = (f'<img src="{en}" data-en-src="{en}" data-ar-src="{ar}"{t} alt="{escape(alt)}" '
+             f'data-i18n-attr="alt:{k}" width="720" height="1600" loading="lazy" decoding="async">')
+    if name in ('today', 'connect', 'coordinate', 'me', 'quickadd', 'remember') or name.startswith('themes/today_'):
+        image = branded_capture(image)
+    return f'<div class="device {cls}">{image}</div>'
 
 
 REAL = {  # illustration key -> robot screenshot name
@@ -669,10 +682,10 @@ REAL = {  # illustration key -> robot screenshot name
     'demo_decision': 'decision', 'demo_connect': 'love'}
 
 
-def screen(key, theme, alt, alt_ar, cls='', real=None):
+def screen(key, theme, alt, alt_ar, cls='', real=None, themable=True):
     """Real screenshot when the robot has made it, else the HTML illustration."""
     name = real or REAL.get(key, key)
-    return device(name, alt, alt_ar, cls, fallback=phone(SCREENS[key](), theme, cls, alt, alt_ar))
+    return device(name, alt, alt_ar, cls, fallback=phone(SCREENS[key](), theme, cls, alt, alt_ar, themable=themable))
 
 
 def clip(name, alt, alt_ar, cls=''):
@@ -683,9 +696,11 @@ def clip(name, alt, alt_ar, cls=''):
     if not (APP / 'video' / f'ar_{name}.mp4').exists():
         ar = en
     k = K(alt, alt_ar)
-    return (f'<div class="device {cls}"><video src="{en}.mp4" poster="{en}.jpg" data-en-src="{en}.mp4" data-ar-src="{ar}.mp4" '
-            f'data-en-poster="{en}.jpg" data-ar-poster="{ar}.jpg" muted loop playsinline data-autoplay preload="none" '
-            f'aria-label="{escape(alt)}" data-i18n-attr="aria-label:{k}"></video></div>')
+    # Only some of the clips' poster frames show the app's main header.
+    video = (f'<video src="{en}.mp4" poster="{en}.jpg" data-en-src="{en}.mp4" data-ar-src="{ar}.mp4" '
+             f'data-en-poster="{en}.jpg" data-ar-poster="{ar}.jpg" muted loop playsinline data-autoplay preload="none" '
+             f'aria-label="{escape(alt)}" data-i18n-attr="aria-label:{k}"></video>')
+    return f'<div class="device {cls}">{branded_capture(video)}</div>'
 
 
 # ------------------------------------------------------------------ pages
@@ -727,7 +742,7 @@ def cities_panel():
 
 def home_panel():
     return f"""<div class="split">
-    <div class="stage">{device('together/today', 'Today for a couple living together', 'اليوم لزوجين يعيشان معًا', fallback=phone(scr_today(False), 'coral', label='Today for a couple living together', label_ar='اليوم لزوجين يعيشان معًا', themable=False))}</div>
+    <div class="stage">{phone(scr_today(False), 'coral', label='Today for a couple living together', label_ar='اليوم لزوجين يعيشان معًا', themable=False)}</div>
     <div>{T('One home, shared load', 'بيت واحد وعبء مشترك', 'span', 'eyebrow')}{T('Nobody has to be the household’s memory.', 'لا أحد مضطر لأن يكون ذاكرة البيت.', 'h3', '', 'style="font-size:30px;margin:10px 0 18px"')}
       <div class="day" style="margin-top:0">
         <div class="slot"><time style="color:var(--coral)">08:00</time><div class="card" style="padding:12px 16px">{T('Shared grocery list — Omar grabs milk on the way to work.', 'قائمة المشتريات المشتركة — عمر يشتري الحليب في طريقه للعمل.')}</div></div>
@@ -742,7 +757,7 @@ def solo_panel():
     def s(t, text):
         return f'<div class="slot"><time style="color:var(--teal)">{t}</time><div class="card" style="padding:12px 16px">{N(text)}</div></div>'
     return f"""<div class="split">
-    <div class="stage">{screen('share', 'clean', 'Saving a link from another app', _nov_ar('Saving a link from another app'))}</div>
+    <div class="stage">{screen('share', 'clean', 'Saving a link from another app', _nov_ar('Saving a link from another app'), themable=False)}</div>
     <div>{N('A day on your own', 'span', 'eyebrow')}{N('Everything in one place — and nothing to remember.', 'h3', '', 'style="font-size:30px;margin:10px 0 18px"')}
       <div class="day" style="margin-top:0">
         {s('08:30', 'Sara shares a sofa from IKEA straight into her “New flat” activity.')}
@@ -1211,9 +1226,11 @@ def page_compare():
 
 
 def page_index():
-    h = head('index.html', 'OneSpace — the private couples app for plans, love and memories', 'OneSpace — تطبيق الأزواج الخاص للخطط والحب والذكريات',
-             'OneSpace is a private couples app: shared calendar, lists, trips, little gestures, letters, counters and memories — for couples living together or long distance.',
-             'OneSpace تطبيق خاص للأزواج: تقويم وقوائم ورحلات ولمسات صغيرة ورسائل وعدّادات وذكريات مشتركة — للأزواج معًا أو عن بُعد.')
+    title = 'OneSpace — Plans, decisions and memories'
+    description = 'All You Need. OneSpace. Organize your day, compare options, plan trips and keep memories in your own private space or share plans with a partner.'
+    h = head('index.html', title, _nov_ar(title), description, _nov_ar(description))
+    opening, closing = TAGLINE.split('. ', 1)
+    opening_ar, closing_ar = _nov_ar(TAGLINE).split('. ', 1)
     tabs = [
         ('today', '📅', 'Today', 'اليوم', 'Open the app, know what matters.', 'افتح التطبيق واعرف ما يهم.',
          [('What your partner sent while you were away', 'ما أرسله شريكك أثناء غيابك'), ('What needs your answer', 'ما يحتاج ردّك'), ('Two clocks and weathers when you live apart', 'ساعتان وطقسان حين تكونان متباعدين')], 'today', 'features.html#today'),
@@ -1237,10 +1254,10 @@ def page_index():
                      ('😊', 'Lina felt great today', 'شعرت لينا اليوم بأنها رائعة'), ('🎬', 'Movie night · Friday 9 PM', 'سهرة فيلم · الجمعة 9 م'), ('☕', 'Our café · 12 visits', 'مقهانا · 12 زيارة')]
     chips = ''.join(f'<span class="chip">{i} {T(e, a)}</span>' for i, e, a in marquee_items)
     app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android, iOS',
-              'applicationCategory': 'LifestyleApplication', 'description': 'A private app for couples: shared calendar, lists, trips, gestures, letters, counters and memories.',
+              'applicationCategory': 'LifestyleApplication', 'description': description,
               'inLanguage': 'en', 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
     rot = ''.join(f'<span class="{"on" if i == 0 else ""}">{T(e, a)}</span>' for i, (e, a) in enumerate([
-        (x, _nov_ar(x)) for x in ('couples living together', 'couples 5,700 km apart', 'people on their own', 'couples planning a wedding', 'busy weeks')]))
+        (x, _nov_ar(x)) for x in ('people on their own', 'couples living together', 'couples 5,700 km apart', 'couples planning a wedding', 'busy weeks')]))
     toasts = [('🤍', 'Lina sent you a hug', 'أرسلت لك لينا حضنًا', 'just now', 'الآن'), ('💌', 'A letter is waiting for you', 'رسالة تنتظرك', 'opens Saturday', 'تُفتح السبت'),
               ('✅', 'Lina ticked “Buy flowers”', 'أنهت لينا «شراء الورد»', '2 min ago', 'قبل دقيقتين'), ('🏔', 'You both picked Banff', 'اخترتما بانف كلاكما', 'decision saved', 'حُفظ القرار')]
     toast_data = ''.join(f'<template data-toast><span class="e">{i}</span><div>{T(a, b, "b")}{T(c, d)}</div></template>' for i, a, b, c, d in toasts)
@@ -1248,9 +1265,9 @@ def page_index():
 <section class="hero-xl"><div class="wrap hero-grid">
   <span class="floaty" style="left:4%;top:12%">♥</span><span class="floaty" style="left:44%;top:78%;animation-delay:-3s">✦</span><span class="floaty" style="right:4%;top:70%;animation-delay:-6s;color:var(--coral)">♥</span>
   <div>
-    {N('Two of Us. One Space.', 'span', 'eyebrow')}
-    <h1>{T('The private home for the life', 'مساحتكما الخاصة')} <span class="serif accent">{T('you share.', 'لكل تفاصيل حياتكما.')}</span></h1>
-    <p class="lead">{N('Save what matters from every app, then plan, decide and remember — in one private space. In a relationship or not, OneSpace is your own assistant, and when you’re ready it becomes a space for two. Made for')} <b class="rotator" style="color:var(--teal)">{rot}</b></p>
+    {N('Plans, decisions and memories', 'span', 'eyebrow')}
+    <h1>{T(opening + '.', opening_ar + '.')} <span class="serif accent">{T(closing, closing_ar)}</span></h1>
+    <p class="lead">{N('Plan your week, compare options and keep the stories behind your photos. Use your own private space or share plans with a partner. Made for')} <b class="rotator" style="color:var(--teal)">{rot}</b></p>
     <div class="cta-row">
       <a class="btn btn-primary" href="#get-the-app" data-track="hero_get_app">{N('Get the app — free')}</a>
       <a class="btn btn-ghost" href="how-it-works.html" data-track="hero_demo">▶ {T('Try the demo', 'جرّب العرض')}</a>
@@ -2177,16 +2194,14 @@ def page_share_kit():
              'Logos, colours, descriptions in English and Arabic, social images and ready-to-send messages for telling people about OneSpace.',
              'الشعارات والألوان والأوصاف بالعربية والإنجليزية وصور التواصل ورسائل جاهزة للتعريف بـ OneSpace.')
     copies = [
-        ('one-liner', 'One line', 'سطر واحد', 'OneSpace — the private app for the life you share, near or far.', 'OneSpace — التطبيق الخاص للحياة التي تتشاركانها، قريبين أو بعيدين.'),
-        ('short', 'Short description (store, 80 characters)', 'وصف قصير (المتجر، 80 حرفًا)', 'Plans, reminders, trips, letters and memories for two — private and calm.', 'خطط وتذكيرات ورحلات ورسائل وذكريات لشخصين — بخصوصية وهدوء.'),
-        ('long', 'Long description', 'وصف طويل',
-         'OneSpace is one private space for you and your partner. See your shared day in Today, keep counters for your special dates and your places on a map, plan trips and occasions together, and stay close with little gestures, sealed letters and a daily check-in. It adapts to couples who live together and couples who live apart, works in English and Arabic, has nine themes, and never shows ads or sells data.',
-         'OneSpace مساحة خاصة واحدة لك ولشريكك. شاهدا يومكما المشترك في «اليوم»، واحتفظا بعدّادات لتواريخكما الخاصة وأماكنكما على خريطة، وخططا للرحلات والمناسبات معًا، وابقيا قريبين بلمسات صغيرة ورسائل مغلقة وتواصل يومي. يتكيّف مع الأزواج الذين يعيشون معًا أو متباعدين، ويعمل بالعربية والإنجليزية، وفيه تسع سمات، ولا يعرض إعلانات ولا يبيع البيانات أبدًا.'),
-                ('whatsapp', 'Message to a friend', 'رسالة لصديق', 'We have been using OneSpace — a private app for couples: shared plans, reminders, trips and little gestures. It is free on Google Play and the App Store: https://onespace.live/', _nov_ar('We have been using OneSpace — a private app for couples: shared plans, reminders, trips and little gestures. It is free on Google Play and the App Store: https://onespace.live/')),
+        ('one-liner', 'One line', 'سطر واحد', TAGLINE),
+        ('short', 'Short description (store, 80 characters)', 'وصف قصير (المتجر، 80 حرفًا)', 'All You Need. OneSpace. Organize your life on your own or with a partner.'),
+        ('long', 'Long description', 'وصف طويل', 'Plan your day in OneSpace. Compare options for a decision, keep your trip details together, plan a gift budget and record the story behind a photo. Use your private space on your own. If you invite a partner, you each keep your personal space alongside a shared one.'),
+        ('whatsapp', 'Message to a friend', 'رسالة لصديق', 'All You Need. OneSpace. Organize your day, make decisions and save memories, solo or with a partner. https://onespace.live/'),
     ]
     copy_html = ''
-    for cid, t, tar, en, ar in copies:
-        copy_html += f'''<div class="kit-copy card reveal">{T(t, tar, 'h3')}<button class="btn btn-ghost btn-sm copy" type="button" data-copy="c-{cid}">{T('Copy', 'انسخ')}</button><pre id="c-{cid}">{T(en, ar)}</pre></div>'''
+    for cid, t, tar, en in copies:
+        copy_html += f'''<div class="kit-copy card reveal">{T(t, tar, 'h3')}<button class="btn btn-ghost btn-sm copy" type="button" data-copy="c-{cid}">{T('Copy', 'انسخ')}</button><pre id="c-{cid}">{N(en)}</pre></div>'''
     colours = [('#E8745A', 'Coral'), ('#1F6E78', 'Teal'), ('#14213D', 'Ink'), ('#FBF8F1', 'Cream'), ('#F3A27E', 'Peach'), ('#4A80D8', 'Midnight accent')]
     col_html = ''.join(f'<div class="card" style="padding:14px"><div style="height:70px;border-radius:12px;background:{c};border:1px solid var(--line)"></div><b style="display:block;margin-top:10px">{n}</b><code>{c}</code></div>' for c, n in colours)
     return h + page_hero('Share kit', 'مواد المشاركة', 'Tell people about OneSpace.', 'عرّف الناس بـ OneSpace.',
@@ -2340,6 +2355,13 @@ def arabic_page(html, name):
     for b in soup.find_all('button', class_='lang'):
         b.string = 'English'
         b['aria-label'] = 'Switch to English'
+    # Arabic social cards have their own typeset artwork. Keep downloads and previews in sync.
+    for asset in soup.select('meta[property="og:image"], .assets-grid [download], .assets-grid img'):
+        attr = {'meta': 'content', 'a': 'href', 'img': 'src'}[asset.name]
+        if asset.has_attr('data-ar-href'):
+            asset[attr] = asset['data-ar-href']
+        elif 'assets/press/' in asset.get(attr, '') and not asset.has_attr('data-ar-src'):
+            asset[attr] = re.sub(r'\.(png|webp)$', r'-ar.\1', asset[attr])
     localize_structured(soup, 'ar', BASE + 'ar/' + slug)
     out = revise(str(soup))
     # Shared files live at the site root, one level up from /ar/.
@@ -2347,9 +2369,10 @@ def arabic_page(html, name):
 
 
 def llms_txt():
-    lines = ['# OneSpace', '', '> OneSpace is a private app for couples — living together or apart — that keeps the shared life in one place: '
-             'one shared watchlist, one place to compare things to buy, one trip with every flight option, one calendar, reminders for me, '
-             'my partner or both, occasions with budgets, counters, letters and memories. English, Arabic, Spanish, French and German on the website. Android app on Google Play: ' + PLAY_URL + '; iPhone app on the App Store: ' + APP_STORE_URL + '.', '',
+    lines = ['# OneSpace', '', '> ' + TAGLINE, '', '> ' + _nov_ar(TAGLINE), '',
+             'OneSpace is a personal organizer for plans, decisions and memories. Use it on your own or share a separate space with a partner. '
+             'The app supports English and Arabic. The website also supports Spanish, French and German.', '',
+             'Android — ' + PLAY_URL, 'iPhone — ' + APP_STORE_URL, '',
              '## Main pages']
     for n, (_, p, _c) in PAGES.items():
         if n in ('privacy.html', 'terms.html', 'delete-account.html'):
@@ -2459,6 +2482,7 @@ def main():
     for name, (target, title) in REDIRECTS.items():
         (ROOT / name).write_text(redirect(target, title), encoding='utf-8')
     # The approved editorial language review is applied after all original copy is registered.
+    AR['share.text'] = _nov_ar('All You Need. OneSpace. Organize your life on your own or with a partner.')
     AR.update({k: revise(v) for k, v in AR.items()})
     (ROOT / 'assets' / 'ar.js').write_text('window.ONESPACE_AR=' + json.dumps(AR, ensure_ascii=False, sort_keys=True) + ';\n', encoding='utf-8')
     (ROOT / 'ar').mkdir(exist_ok=True)

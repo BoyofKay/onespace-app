@@ -9,6 +9,8 @@ the product promise is simply "Only me stays yours; what you share is shared".
 """
 from bs4 import BeautifulSoup
 
+TAGLINE = "All You Need. OneSpace."
+
 ROWS = [
   # ------------------------------------------------------------ navigation
   ["Who it’s for", "لمن هو", "Para quién es", "Pour qui", "Für wen"],
@@ -18,12 +20,42 @@ ROWS = [
   ["On my own", "بمفردي", "Por mi cuenta", "Seul(e)", "Allein"],
   ["Your own space for everything", "مساحتك الخاصة لكل شيء", "Tu propio espacio para todo", "Votre espace à vous pour tout", "Dein eigener Ort für alles"],
   ["Ideas for everyday life", "أفكار للحياة اليومية", "Ideas para el día a día", "Des idées pour le quotidien", "Ideen für den Alltag"],
-  ["Two of Us. One Space.", "نحن الاثنان. مساحة واحدة.", "Two of Us. One Space.", "Two of Us. One Space.", "Two of Us. One Space."],
-  ["Two of Us. One Space. A private home for your life — on your own or together, near or far.",
-   "نحن الاثنان. مساحة واحدة. بيت خاص لحياتك — بمفردك أو معًا، قريبين أو بعيدين.",
-   "Two of Us. One Space. Un hogar privado para tu vida: por tu cuenta o en pareja, cerca o lejos.",
-   "Two of Us. One Space. Un espace privé pour votre vie : seul ou à deux, proches ou loin.",
-   "Two of Us. One Space. Ein privates Zuhause für dein Leben – allein oder zu zweit, nah oder fern."],
+  [TAGLINE, "كل ما تحتاجه. في مكان واحد.", TAGLINE, TAGLINE, TAGLINE],
+  ["OneSpace — Plans, decisions and memories",
+   "OneSpace — خططك وقراراتك وذكرياتك",
+   "OneSpace — Planes, decisiones y recuerdos",
+   "OneSpace — Projets, décisions et souvenirs",
+   "OneSpace — Pläne, Entscheidungen und Erinnerungen"],
+  ["All You Need. OneSpace. Organize your day, compare options, plan trips and keep memories in your own private space or share plans with a partner.",
+   "كل ما تحتاجه. في مكان واحد. نظّم يومك، وقارن خياراتك، وخطّط لرحلاتك، واحفظ ذكرياتك في مساحة تخصّك، وشارك خططك مع شريكك إن رغبت.",
+   "Organiza tu día, compara opciones, planifica viajes y guarda recuerdos en tu propio espacio privado. Si quieres, comparte planes con tu pareja.",
+   "Organisez votre journée, comparez les options, préparez vos voyages et gardez vos souvenirs dans votre espace privé. Partagez vos projets à deux si vous le souhaitez.",
+   "Organisiere deinen Alltag, vergleiche Optionen, plane Reisen und bewahre Erinnerungen in deinem privaten Bereich auf. Du entscheidest, welche Pläne ihr teilt."],
+  ["Plans, decisions and memories",
+   "خططك وقراراتك وذكرياتك",
+   "Planes, decisiones y recuerdos",
+   "Projets, décisions et souvenirs",
+   "Pläne, Entscheidungen und Erinnerungen"],
+  ["A private space for your plans and memories, on your own or with a partner.",
+   "مساحة خاصة لخططك وذكرياتك، بمفردك أو مع شريكك.",
+   "Un espacio privado para tus planes y recuerdos, por tu cuenta o en pareja.",
+   "Un espace privé pour vos projets et vos souvenirs, seul ou à deux.",
+   "Ein privater Ort für deine Pläne und Erinnerungen, allein oder zu zweit."],
+  ["All You Need. OneSpace. Organize your life on your own or with a partner.",
+   "كل ما تحتاجه. في مكان واحد. نظّم حياتك بمفردك أو مع شريكك.",
+   "Organiza tu día, toma decisiones y guarda recuerdos por tu cuenta o en pareja.",
+   "Organisez vos journées, vos décisions et vos souvenirs, seul ou à deux.",
+   "Plane, entscheide und bewahre Erinnerungen auf, allein oder zu zweit."],
+  ["Plan your day in OneSpace. Compare options for a decision, keep your trip details together, plan a gift budget and record the story behind a photo. Use your private space on your own. If you invite a partner, you each keep your personal space alongside a shared one.",
+   "نظّم يومك مع OneSpace. قارن الخيارات قبل اتخاذ قرار، واجمع تفاصيل رحلتك، وحدّد ميزانية للهدايا، واكتب حكاية صورة. استخدم مساحتك الخاصة بمفردك. وإذا دعوت شريكك، تبقى لكل منكما مساحته الخاصة إلى جانب المساحة المشتركة.",
+   "Planifica tu día en OneSpace. Compara opciones, reúne los datos de tu viaje, prepara un presupuesto para regalos y cuenta la historia de una foto. Usa tu espacio privado por tu cuenta. Si invitas a tu pareja, cada uno conserva su espacio personal además del compartido.",
+   "Organisez votre journée avec OneSpace. Comparez vos options, regroupez les détails d’un voyage, fixez un budget pour les cadeaux et racontez l’histoire d’une photo. Utilisez votre espace privé en toute autonomie. Si vous invitez votre partenaire, chacun garde son espace personnel en plus de l’espace partagé.",
+   "Organisiere deinen Tag mit OneSpace. Vergleiche Optionen, sammle Reiseinformationen, plane dein Geschenkbudget und erzähle die Geschichte eines Fotos. Nutze deinen privaten Bereich allein. Wenn du deinen Partner einlädst, habt ihr zusätzlich zu euren persönlichen Bereichen einen gemeinsamen Bereich."],
+  ["All You Need. OneSpace. Organize your day, make decisions and save memories, solo or with a partner. https://onespace.live/",
+   "كل ما تحتاجه. في مكان واحد. نظّم يومك، وقارن خياراتك، واحفظ ذكرياتك بمفردك أو مع شريكك. https://onespace.live/ar/",
+   "All You Need. OneSpace. Organiza tu día, toma decisiones y guarda recuerdos por tu cuenta o en pareja. https://onespace.live/es/",
+   "All You Need. OneSpace. Organisez vos journées, vos décisions et vos souvenirs, seul ou à deux. https://onespace.live/fr/",
+   "All You Need. OneSpace. Plane, entscheide und bewahre Erinnerungen auf, allein oder zu zweit. https://onespace.live/de/"],
 
   # ------------------------------------------------------------ calls to action
   ["Ready when you are.", "جاهزون متى كنت مستعدًا.", "Cuando quieras, empezamos.", "Prêts quand vous l’êtes.", "Bereit, wenn du es bist."],
@@ -48,11 +80,11 @@ ROWS = [
    "Du hast ein iPhone? Melde dich jetzt an. Der iPhone-Test kommt über TestFlight, und wir schreiben dir, sobald er bereit ist."],
 
   # ------------------------------------------------------------ home
-  ["Save what matters from every app, then plan, decide and remember — in one private space. In a relationship or not, OneSpace is your own assistant, and when you’re ready it becomes a space for two. Made for",
-   "احفظ ما يهمك من كل تطبيق، ثم خطط وقرر وتذكّر — في مساحة خاصة واحدة. سواء كنت في علاقة أم لا، OneSpace مساعدك الشخصي، وعندما تكون مستعدًا يصبح مساحة لشخصين. صُمّم من أجل",
-   "Guarda lo importante de cada app y luego planifica, decide y recuerda en un único espacio privado. Tengas pareja o no, OneSpace es tu propio asistente y, cuando quieras, se convierte en un espacio para dos. Pensado para",
-   "Gardez l’essentiel de chaque application, puis planifiez, décidez et souvenez-vous dans un seul espace privé. En couple ou non, OneSpace est votre assistant personnel, et quand vous le souhaitez, il devient un espace à deux. Pensé pour",
-   "Speichere das Wichtige aus jeder App, dann plane, entscheide und erinnere dich – an einem privaten Ort. Ob in einer Beziehung oder nicht: OneSpace ist dein eigener Assistent und wird, wenn du so weit bist, zu einem Ort für zwei. Gemacht für"],
+  ["Plan your week, compare options and keep the stories behind your photos. Use your own private space or share plans with a partner. Made for",
+   "رتّب أسبوعك، وقارن خياراتك، واحتفظ بالحكاية وراء كل صورة. استخدم مساحتك الخاصة بمفردك أو شارك خططك مع شريكك. صُمّم من أجل",
+   "Planifica tu semana, compara opciones y guarda la historia de cada foto. Usa tu espacio privado o comparte planes con tu pareja. Pensado para",
+   "Organisez votre semaine, comparez les options et gardez l’histoire de chaque photo. Profitez de votre espace privé ou partagez vos projets à deux. Pensé pour",
+   "Plane deine Woche, vergleiche Optionen und halte die Geschichten hinter deinen Fotos fest. Nutze deinen privaten Bereich für dich oder teile Pläne zu zweit. Gemacht für"],
   ["couples living together", "أزواج يعيشون معًا", "parejas que viven juntas", "les couples qui vivent ensemble", "Paare, die zusammenleben"],
   ["couples 5,700 km apart", "أزواج على بُعد 5,700 كم", "parejas a 5.700 km", "les couples à 5 700 km l’un de l’autre", "Paare, 5.700 km voneinander entfernt"],
   ["people on their own", "من يعيش بمفرده", "personas que van por su cuenta", "les personnes seules", "Menschen, die allein unterwegs sind"],
@@ -450,11 +482,6 @@ ROWS = [
   ["December 2026", "ديسمبر 2026", "diciembre 2026", "décembre 2026", "Dezember 2026"],
   ["OneSpace is on Google Play and the App Store", "OneSpace على Google Play وApp Store", "OneSpace ya está en Google Play y el App Store", "OneSpace arrive sur Google Play et l’App Store", "OneSpace ist bei Google Play und im App Store"],
   ["The terms for using OneSpace.", "شروط استخدام OneSpace.", "Las condiciones de uso de OneSpace.", "Les conditions d’utilisation de OneSpace.", "Die Nutzungsbedingungen von OneSpace."],
-  ["We have been using OneSpace — a private app for couples: shared plans, reminders, trips and little gestures. It is free on Google Play and the App Store: https://onespace.live/",
-   "نستخدم OneSpace — تطبيق خاص للأزواج: خطط وتذكيرات ورحلات ولمسات صغيرة مشتركة. وهو مجاني على Google Play وApp Store: https://onespace.live/",
-   "Usamos OneSpace, una app privada para parejas: planes, recordatorios, viajes y pequeños gestos compartidos. Es gratis en Google Play y el App Store: https://onespace.live/",
-   "Nous utilisons OneSpace, une application privée pour les couples : projets, rappels, voyages et petites attentions partagés. Elle est gratuite sur Google Play et l’App Store : https://onespace.live/",
-   "Wir nutzen OneSpace – eine private App für Paare: gemeinsame Pläne, Erinnerungen, Reisen und kleine Gesten. Kostenlos bei Google Play und im App Store: https://onespace.live/"],
 ]
 
 ROWS_BY_EN = {row[0]: row for row in ROWS}

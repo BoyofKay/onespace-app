@@ -1,6 +1,7 @@
 """Non-destructive website security and search-discovery regression checks."""
 from pathlib import Path
 from bs4 import BeautifulSoup
+import json
 import re
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,6 +13,12 @@ for lang in LANGS:
     for page in MAIN:
         html=(ROOT/prefix/page).read_text(encoding='utf-8')
         soup=BeautifulSoup(html,'html.parser')
+        tagline = 'كل ما تحتاجه. في مكان واحد.' if lang == 'ar' else 'All You Need. OneSpace.'
+        assert [n.get_text(strip=True) for n in soup.select('.brand-tagline')] == [tagline, tagline], (lang, page, 'header and footer')
+        org = json.loads(soup.select_one('script[type="application/ld+json"]').string)['@graph'][0]
+        assert org['slogan'] == tagline, (lang, page, 'organization slogan')
+        if page == 'index.html':
+            assert soup.h1.get_text(' ', strip=True) == tagline, (lang, 'home tagline')
         title=soup.title
         assert title and title.get_text(strip=True), (lang,page,'title')
         canonical=soup.find('link',rel='canonical')
@@ -25,11 +32,26 @@ for lang in LANGS:
         for a in soup.select('a[target="_blank"]'):
             assert 'noopener' in a.get('rel',[]), (lang,page,'external link opener access')
         assert not re.search(r'(?i)sb_secret_|SUPABASE_SERVICE_ROLE_KEY',html), (lang,page,'privileged key reference')
+    kit = BeautifulSoup((ROOT/prefix/'share-kit/index.html').read_text(encoding='utf-8'), 'html.parser')
+    assert kit.select_one('#c-one-liner').get_text(strip=True) == tagline, (lang, 'share kit tagline')
+    if lang in ('en', 'ar'):
+        short = kit.select_one('#c-short').get_text(strip=True)
+        assert short == ('All You Need. OneSpace. Organize your life on your own or with a partner.' if lang == 'en' else 'كل ما تحتاجه. في مكان واحد. نظّم حياتك بمفردك أو مع شريكك.'), lang
+        assert len(short) <= 80
+    for link in kit.select('.assets-grid a[download]'):
+        for url in (link['href'], link.img['src']):
+            assert (ROOT/url.lstrip('/')).is_file(), (lang, 'missing press image', url)
+        if lang == 'ar' and 'assets/press/' in link['href']:
+            assert '-ar' in link['href'] and '-ar' in link.img['src'], link['href']
     home=(ROOT/prefix/'index.html').read_text(encoding='utf-8')
     assert 'id="reviews-preview"' not in home and 'data-testimonial-carousel' not in home, (lang,'fake reviews exposed')
     for sensitive in ('confirm.html','unsubscribe.html'):
         txt=(ROOT/prefix/sensitive).read_text(encoding='utf-8')
         assert 'noindex' in txt, (lang,sensitive,'indexing')
+for entry in ('app-invite', 'qa-invite'):
+    invite = BeautifulSoup((ROOT/entry/'index.html').read_text(encoding='utf-8'), 'html.parser')
+    assert invite.select_one('strong[lang=en]').text == 'All You Need. OneSpace.', entry
+    assert invite.select_one('strong[lang=ar][dir=rtl]').text == 'كل ما تحتاجه. في مكان واحد.', entry
 # Founder backend (Turnstile server checks) moved to the private app repository on
 # 26 Nov 2026: BoyofKay/OneSpace supabase/founders/, test/founders_backend_security_test.dart.
 js=(ROOT/'assets/os.js').read_text(encoding='utf-8')

@@ -1,6 +1,6 @@
 # OneSpace website — https://onespace.live
 
-The public website of OneSpace. Tagline: **Two of Us. One Space.** English at `/page.html`, Arabic at `/ar/page.html`, Spanish at `/es/page.html`, French at `/fr/page.html`, and German at `/de/page.html`. All languages reuse the same full site layout and media. Served free by GitHub Pages on the custom domain **onespace.live** (`CNAME`).
+The public website of OneSpace. The English tagline is **All You Need. OneSpace.** and the Arabic tagline is **كل ما تحتاجه. في مكان واحد.** English at `/page.html`, Arabic at `/ar/page.html`, Spanish at `/es/page.html`, French at `/fr/page.html`, and German at `/de/page.html`. All languages reuse the same full site layout and media. Served free by GitHub Pages on the custom domain **onespace.live** (`CNAME`).
 
 ## Public URLs and legacy compatibility
 

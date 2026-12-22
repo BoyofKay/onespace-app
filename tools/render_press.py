@@ -2,7 +2,7 @@
 """Render the marketing images in assets/press/ (needs Playwright + Chrome).
     python3 tools/render_press.py
 """
-import asyncio, sys
+import asyncio, shutil, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
@@ -28,22 +28,20 @@ def brand(size=30, color='#14213D'):
     return f'<div style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:{size}px;color:{color};letter-spacing:-.02em"><img src="assets/mark.svg" style="width:{size*1.3}px">OneSpace</div>'
 
 
-def tag(text, color='#1F6E78'):
-    return f'<div style="color:{color};font-weight:800;letter-spacing:.12em;text-transform:uppercase;font-size:20px">● {text}</div>'
-
-
 HERO_BG = 'radial-gradient(700px 500px at 85% 15%, rgba(232,116,90,.25), transparent 70%), radial-gradient(600px 500px at 5% 95%, rgba(31,110,120,.18), transparent 70%), #FFF8F3'
-P = lambda fn, th, scale: f'<div style="transform:scale({scale});transform-origin:top left">{build.phone(fn(), th)}</div>'
 
 def real_device(name, lang, width, extra=''):
     src = (ROOT / 'assets' / 'app' / lang / f'{name}.webp')
     if not src.exists():
         src = ROOT / 'assets' / 'app' / 'en' / f'{name}.webp'
-    return f'<div class="device" style="width:{width}px;{extra}"><img src="{src.as_uri()}" loading="eager"></div>'
+    media = f'<img src="{src.as_uri()}" loading="eager">'
+    if name == 'today':
+        media = build.branded_capture(media, lang)
+    return f'<div class="device" style="width:{width}px;{extra}">{media}</div>'
 
 
 STORE = [  # (screen, English caption, Arabic caption, background)
-    ('today', 'Your shared day, at a glance', 'يومكما المشترك في لمحة', '#FFF1EA'),
+    ('today', build.TAGLINE, build._nov_ar(build.TAGLINE), '#FFF1EA'),
     ('counters', 'Count the days that matter', 'عدّا الأيام المهمة', '#F0EBFB'),
     ('activity', 'Decide together, calmly', 'قرّرا معًا بهدوء', '#E6F3F3'),
     ('trip', 'Every trip, planned for two', 'كل رحلة مُخطط لها لشخصين', '#FFF4DC'),
@@ -65,63 +63,73 @@ def store_images():
     return out
 
 
-IMAGES = {
-    'og-image.png': (1200, 630, HERO_BG, f'''
-      <div style="position:absolute;left:70px;top:70px;width:640px">{brand(34)}
-        <div style="height:46px"></div>{tag('Two of us. One Space.')}
-        <h1 style="font-size:66px;margin:16px 0 18px">The private home for the life <span class="accent">you share.</span></h1>
-        <p class="lead" style="font-size:24px">Plans, reminders, trips, little gestures and memories — for couples near or far.</p></div>
-      <div style="position:absolute;left:800px;top:60px">{P(lambda: build.scr_today(True), 'clean', 0.95)}</div>'''),
-    'social-square.png': (1080, 1080, HERO_BG, f'''
-      <div style="position:absolute;left:80px;top:80px;width:520px">{brand(36)}
-        <div style="height:60px"></div>{tag('Founding 500')}
-        <h1 style="font-size:76px;margin:18px 0 22px">Be one of the first 250 couples.</h1>
-        <p class="lead" style="font-size:28px">The first 250 couples become Founder Members. Free early access.</p>
-        <div class="btn btn-primary" style="margin-top:30px;font-size:24px;padding:20px 30px">Join at onespace.live</div></div>
-      <div style="position:absolute;left:640px;top:170px">{P(scr := build.scr_counters, 'lavender', 1.15)}</div>'''),
-    'social-story.png': (1080, 1920, HERO_BG, f'''
-      <div style="position:absolute;left:90px;top:130px;right:90px">{brand(44)}
-        <div style="height:70px"></div>{tag('Two of us. One Space.')}
-        <h1 style="font-size:96px;margin:20px 0 26px">Plan together. Stay close.</h1>
-        <p class="lead" style="font-size:36px">The private couples app — near or far.</p></div>
-      <div style="position:absolute;left:255px;top:790px">{P(lambda: build.scr_love(), 'rose', 1.85)}</div>'''),
-    'store-feature.png': (1024, 500, 'linear-gradient(135deg,#14213D,#1E3354)', f'''
-      <div style="position:absolute;left:60px;top:80px;width:560px">{brand(32, '#fff')}
-        <h1 style="font-size:58px;margin:30px 0 16px;color:#fff">Two of us.<br><span class="accent">One Space.</span></h1>
-        <p style="font-size:23px;color:#C3CCDD;margin:0">Plans, love and memories — just for the two of you.</p></div>
-      <div style="position:absolute;left:620px;top:40px">{P(lambda: build.scr_ourspace(), 'coral', 0.72)}</div>
-      <div style="position:absolute;left:790px;top:110px">{P(lambda: build.scr_arabic(), 'midnight', 0.66)}</div>'''),
-}
+
+def campaign_images(lang):
+    ar = lang == 'ar'
+    suffix = '-ar' if ar else ''
+    first, second = (build._nov_ar(build.TAGLINE) if ar else build.TAGLINE).split('. ', 1)
+    body = ('نظّم يومك، وقارن خياراتك، واحفظ ذكرياتك بمفردك أو مع شريكك.'
+            if ar else 'Plan your day, compare options and keep memories, on your own or with a partner.')
+    attr = f'lang="{lang}" dir="{"rtl" if ar else "ltr"}"'
+    side, other = ('right', 'left') if ar else ('left', 'right')
+    font = "'IBM Plex Sans Arabic'" if ar else "'Plus Jakarta Sans'"
+
+    def headline(size, dark=False):
+        accent = '#FFAB8B' if dark else '#C64933'
+        return f'''<div style="font:800 {size}px/{1.35 if ar else 1.14} {font},sans-serif;letter-spacing:{'0' if ar else '-.04em'};margin:30px 0 26px">
+          {first}.<br><span style="color:{accent}">{second}</span></div>'''
+
+    def copy(width, size):
+        return f'<div style="font:500 {size}px/1.55 {font},sans-serif;max-width:{width}px">{body}</div>'
+
+    def phone(name, width, offset, top):
+        return f'<div style="position:absolute;{other}:{offset}px;top:{top}px">{real_device(name, lang, width)}</div>'
+
+    layout = {
+        'og-image': (1200, 630, HERO_BG, f'''
+            <div {attr} style="position:absolute;top:72px;{side}:68px;width:570px">{brand(34)}
+                {headline(72)}{copy(536, 28)}</div>
+            {phone('counters', 210, 325, 145)}{phone('today', 263, 48, 50)}'''),
+        'social-square': (1080, 1080, HERO_BG, f'''
+            <div {attr} style="position:absolute;top:154px;{side}:70px;width:535px">{brand(42)}
+                <div style="height:56px"></div>{headline(78)}{copy(470, 33)}
+                <div style="font-weight:700;color:#1F6E78;font-size:30px;margin-top:80px">onespace.live</div></div>
+            {phone('today', 390, 56, 113)}'''),
+        'social-story': (1080, 1920, HERO_BG, f'''
+            <div {attr} style="position:absolute;top:128px;left:78px;right:78px;text-align:center">
+                <div style="display:flex;justify-content:center">{brand(46)}</div>
+                {headline(100)}<div style="display:flex;justify-content:center">{copy(840, 39)}</div></div>
+            {phone('today', 558, 261, 730)}'''),
+        'store-feature': (1024, 500, '#14213D', f'''
+            <div {attr} style="position:absolute;top:64px;{side}:58px;width:530px;color:#fff">{brand(30, '#fff')}
+                {headline(58, True)}{copy(442, 23)}</div>
+            {phone('activity', 184, 277, 113)}{phone('today', 225, 42, 44)}'''),
+    }
+    return {f'{name}{suffix}.png': spec for name, spec in layout.items()}
 
 
-if (ROOT / 'assets' / 'app' / 'en' / 'today.webp').exists():
-    IMAGES.update(store_images())
-    IMAGES['og-image.png'] = (1200, 630, HERO_BG, f'''
-      <div style="position:absolute;left:70px;top:70px;width:600px">{brand(34)}
-        <div style="height:46px"></div>{tag('Two of us. One Space.')}
-        <h1 style="font-size:62px;margin:16px 0 18px">The private home for the life <span class="accent">you share.</span></h1>
-        <p class="lead" style="font-size:24px">The couples app for plans, love and memories — near or far.</p></div>
-      <div style="position:absolute;left:690px;top:120px;transform:rotate(-6deg)">{real_device('counters', 'en', 230)}</div>
-      <div style="position:absolute;left:880px;top:50px">{real_device('today', 'en', 270)}</div>''')
+IMAGES = {**store_images(), **campaign_images('en'), **campaign_images('ar')}
 
 
 async def main():
     from playwright.async_api import async_playwright
     async with async_playwright() as p:
-        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome')
+        b = await p.chromium.launch(executable_path=shutil.which('google-chrome') or shutil.which('chromium'))
         for name, (w, h, bg, inner) in IMAGES.items():
+            if len(sys.argv) > 1 and name not in sys.argv[1:]:
+                continue
             pg = await b.new_page(viewport={'width': w, 'height': h})
             tmp = ROOT / '_press_tmp.html'
             tmp.write_text(doc(w, h, inner, bg), encoding='utf-8')
             await pg.goto(tmp.as_uri(), wait_until='networkidle')
             await pg.evaluate('document.fonts.ready')
             tmp.unlink()
-            await pg.wait_for_timeout(300)
+            assert await pg.evaluate('Array.from(document.images).every(im => im.complete && im.naturalWidth)'), name
             await pg.screenshot(path=str(ROOT / 'assets' / 'press' / name))
             await pg.close()
         await b.close()
     previews()
-    print('rendered', list(IMAGES))
+    print('rendered', sys.argv[1:] or list(IMAGES))
 
 
 def previews():
@@ -130,6 +138,8 @@ def previews():
     out = ROOT / 'assets' / 'press' / 'preview'
     out.mkdir(exist_ok=True)
     for png in sorted((ROOT / 'assets' / 'press').glob('*.png')):
+        if len(sys.argv) > 1 and png.name not in sys.argv[1:]:
+            continue
         im = Image.open(png).convert('RGB')
         im.thumbnail((720, 720 if 'story' not in png.name else 1280))
         im.save(out / (png.stem + '.webp'), 'WEBP', quality=82, method=6)
