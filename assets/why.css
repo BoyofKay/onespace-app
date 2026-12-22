@@ -41,7 +41,7 @@
 .why-page .button, .why-page .textlink, .why-page .buttons, .why-page .trybar .wrap, .why-page .trybar a, .why-page .badges, .why-page .closing, .why-page .chapters, .why-page .headrow {display:flex;align-items:center}
 .why-page .button, .why-page .textlink {width:fit-content;justify-content:center;gap:.8em;font-weight:700;letter-spacing:-.025em;transition:background .21s,transform .21s,color .21s}
 .why-page .button {min-height:54px;padding:14px 24px;border-radius:44px;background:var(--blue);color:white}
-.why-page .button:not(:disabled):hover {background:#0046d0;transform:translateY(-2px)}
+.why-page .button:not(:disabled):hover {background:#0046d0;box-shadow:0 4px 14px #155bf52b}
 .why-page .textlink {padding:12px 0;gap:.45em}
 .why-page .textlink:hover {color:var(--blue)}
 .why-page .why-stage {overflow:clip;background:#f0f6ff;position:relative;isolation:isolate}
@@ -268,7 +268,7 @@ transform:rotate(-4deg)}
 .why-page .friends {width:46%;align-self:flex-end;margin-bottom:-2%}
 .why-page .badges {gap:14px}
 .why-page .badges img {height:clamp(37px,3.8vw,54px);width:auto}
-.why-page .badges a:hover {transform:translateY(-2px)}
+.why-page .badges a:hover {box-shadow:0 4px 14px #00134145}
 @media(max-width:1120px){
 .why-page .wrap {width:91%}
 .why-page .buttons {gap:11px;font-size:15px}
