@@ -1,0 +1,525 @@
+{
+  "ui": {
+    "scenes": [
+      {
+        "name": "Fernbeziehung",
+        "title": [
+          "Zwei Städte.",
+          "Ein Tag für zwei."
+        ],
+        "sub": "Seht, wie spät es beim anderen ist, schreibt euch Briefe für später und zählt die Tage bis zum Wiedersehen.",
+        "cta": "Zeit zum Reden finden",
+        "label": "Heute",
+        "question": "Wann können wir reden?",
+        "story": "Es ist Samstag. Omar hat in Toronto den Nachmittag frei, Lina in London den Abend. Bewege den Regler und finde eine Zeit, die beiden passt.",
+        "intro": "Zwischen zwei Besuchen.",
+        "tools": [
+          [
+            "Briefe",
+            "Schreib heute für später"
+          ],
+          [
+            "Täglicher Austausch",
+            "Sag, wie es dir geht"
+          ],
+          [
+            "Reiseplaner",
+            "Plant den nächsten Besuch"
+          ],
+          [
+            "Zähler",
+            "Zählt zusammen die Tage"
+          ]
+        ]
+      },
+      {
+        "name": "Zusammenleben",
+        "title": [
+          "Ein Zuhause.",
+          "Zu zweit geplant."
+        ],
+        "sub": "Teilt die Einkaufsliste, verteilt die Besorgungen und findet einen Abend nur für euch. Was eine Überraschung werden soll, bleibt geheim.",
+        "cta": "Zu zweit planen",
+        "label": "Planen",
+        "question": "Wer weiß von der Torte?",
+        "story": "Omar und Lina wissen beide vom Abendessen. Nur Omar weiß, was es zum Nachtisch gibt. Hake eine gemeinsame Aufgabe ab und wechsle die Ansicht. Was sieht jeder von beiden?",
+        "intro": "Unter einem Dach.",
+        "tools": [
+          [
+            "Aufgabenlisten",
+            "Teilt die Besorgungen auf"
+          ],
+          [
+            "Anlässe",
+            "Leg ein Geschenkbudget fest"
+          ],
+          [
+            "Watchlists",
+            "Sucht zusammen einen Film aus"
+          ],
+          [
+            "Erinnerungsalben",
+            "Erzählt beide eure Geschichte"
+          ]
+        ]
+      },
+      {
+        "name": "Allein",
+        "title": [
+          "Deine Pläne.",
+          "Dein Tempo."
+        ],
+        "sub": "Deine Notizen, Lieblingsorte und ersten Ideen haben hier ihren Platz. Mach genau da weiter, wo du aufgehört hast, wann immer du möchtest.",
+        "cta": "Wohnungen vergleichen",
+        "label": "Aktivitäten",
+        "question": "Wo fühlte sich Sara zu Hause?",
+        "story": "Sara hat drei Wohnungen besichtigt. In der einen scheint morgens die Sonne herein. Eine andere halbiert ihren Arbeitsweg. Vergleiche Saras Notizen. Welche würdest du nehmen?",
+        "intro": "Ein bisschen Zeit für dich.",
+        "tools": [
+          [
+            "Aktivitäten",
+            "Vergleiche deine Optionen"
+          ],
+          [
+            "Unsere Orte",
+            "Merk dir einen Lieblingsort"
+          ],
+          [
+            "Notizen",
+            "Halte einen Gedanken fest"
+          ],
+          [
+            "Erinnerungen",
+            "Denk auch an die kleinen Dinge"
+          ]
+        ]
+      }
+    ],
+    "who": "Für wen",
+    "choose": "Was passt zu dir?",
+    "explore": "Geschichten",
+    "tryIt": "Ausprobieren",
+    "related": "Passende OneSpace-Funktionen",
+    "cities": [
+      "Toronto",
+      "London"
+    ],
+    "times": [
+      "14:00",
+      "19:00"
+    ],
+    "friday": "Freitag für uns",
+    "note": "19 Uhr · Nur wir",
+    "cake": "Torte abholen!",
+    "hood": "Mein Viertel",
+    "coffee": "Mein Café!",
+    "saturday": "Samstag",
+    "delta": "5 Std. Zeitunterschied",
+    "slider": "Samstag in Toronto",
+    "axis": [
+      "0 Uhr",
+      "6 Uhr",
+      "12 Uhr",
+      "18 Uhr",
+      "23:30"
+    ],
+    "am": "vorm.",
+    "pm": "nachm.",
+    "sun": "So.",
+    "people": [
+      "Omar",
+      "Lina"
+    ],
+    "asleep": "Schläft",
+    "free": "Hat Zeit",
+    "work": "Arbeitet",
+    "busy": "Beschäftigt",
+    "out": "Unterwegs",
+    "early": "Beide haben Zeit, wenn es in Toronto 13 Uhr und in London 18 Uhr ist.",
+    "late": "Zwischen 13 und 16 Uhr in Toronto hatten beide Zeit.",
+    "durations": [
+      "Beide haben 30 Minuten Zeit.",
+      "Beide haben 1 Stunde Zeit.",
+      "Beide haben 1½ Stunden Zeit.",
+      "Beide haben 2 Stunden Zeit.",
+      "Beide haben 2½ Stunden Zeit.",
+      "Beide haben 3 Stunden Zeit."
+    ],
+    "overlap": "Gemeinsame freie Zeit anzeigen",
+    "read": [
+      "Der verpasste Anruf",
+      "Die Geburtstagsgeschichte",
+      "So hat sich Sara entschieden"
+    ],
+    "plans": "Am Freitag",
+    "view": "Ansicht von",
+    "tasks": [
+      "Frisches Brot kaufen",
+      "Tisch decken",
+      "Geburtstagstorte abholen",
+      "Bücher in die Bibliothek zurückbringen"
+    ],
+    "shared": "Gemeinsame Liste",
+    "private": [
+      "Nur Omar",
+      "Nur Lina"
+    ],
+    "done": "{n} von 2 gemeinsamen Aufgaben erledigt.",
+    "visibility": [
+      "Nur Omar sieht die Erinnerung an die Torte.",
+      "Lina sieht ihre eigene Erinnerung. Die Torte bleibt eine Überraschung."
+    ],
+    "shortlist": "Engere Wahl",
+    "me": "Nur ich",
+    "table": [
+      "Wohnung",
+      "Miete/Mon.",
+      "Arbeitsweg"
+    ],
+    "homes": [
+      [
+        "Oak Street",
+        "Viel Licht",
+        "1.400 $",
+        "30 Min.",
+        "Morgensonne und Platz für Pflanzen. Frag nach dem Einzugstermin."
+      ],
+      [
+        "Park Lane",
+        "Kleine Küche",
+        "1.250 $",
+        "24 Min.",
+        "Die niedrigste Miete. Miss die Küche aus, damit dein Tisch hineinpasst."
+      ],
+      [
+        "River Road",
+        "Viel Verkehr",
+        "1.470 $",
+        "12 Min.",
+        "Der kürzeste Arbeitsweg. Hör dir zur Hauptverkehrszeit an, wie laut es ist."
+      ]
+    ],
+    "outcome": "Wähle eine Wohnung aus und sieh, was du vor dem Einzug noch klären solltest.",
+    "real": "Geschichten aus dem Alltag",
+    "prev": "Vorherige Geschichten",
+    "next": "Nächste Geschichten",
+    "browse": "Alle 30 Geschichten ansehen",
+    "hide": "Liste ausblenden",
+    "filter": "Lebenssituation",
+    "all": "Alle",
+    "search": "Geschichten durchsuchen",
+    "result": "1 Geschichte",
+    "results": "{n} Geschichten",
+    "zero": "Keine Geschichte passt zu deiner Suche.",
+    "clear": "Alle Geschichten anzeigen",
+    "other": "Entdecke eine andere Seite von OneSpace.",
+    "close": "Geschichte schließen",
+    "back": "Zurück",
+    "more": "Nächste Geschichte",
+    "full": "Ganze Geschichte lesen",
+    "cta": "Dein eigener Raum.",
+    "invite": "Starte für dich und lade deinen Partner ein, wenn du bereit bist."
+  },
+  "stories": {
+    "story-course-together-across-time-zones": {
+      "title": "Welcher Kurs passt in Linas Alltag?",
+      "hook": "Während Lina schläft, kann Omar ihr bei der Auswahl helfen.",
+      "steps": [
+        "In ihrer Mittagspause in London legt Lina unter „Planen“ eine gemeinsame Aktivität an. Sie möchte sich beruflich verändern und sucht einen Kurs, den sie nach Feierabend besuchen kann.",
+        "Omar trägt drei Kurse ein, mit Gebühren und Unterrichtszeiten in Londoner Ortszeit. Bei einem Abendkurs fragt Lina nach. „Ist das Zertifikat im Preis inbegriffen?“",
+        "Als sie das nächste Mal telefonieren, steht die Antwort schon da. Sie entscheiden sich für den Kurs mit den flexiblen Zeiten. Lina übernimmt die Bewerbung, Omar sucht nach Fördermöglichkeiten. Gemeinsam setzen sie eine Frist."
+      ],
+      "tool": "Optionen vergleichen"
+    },
+    "story-reunion-from-flight-to-memory": {
+      "title": "Ein Tag bleibt frei",
+      "hook": "Omar hat für die Reise nur einen Wunsch. Einen Nachmittag ganz ohne Pläne.",
+      "steps": [
+        "Als sein Urlaub feststeht, legt Omar unter „Planen“ eine Reise an. Lina trägt drei Flüge ein. Erst als sie die Gebühr für den Koffer entdeckt, wird klar, welcher Tarif wirklich günstiger ist.",
+        "Sie wählen einen Flug, speichern die Buchung und teilen die Packliste auf. Ein Zähler zeigt ihnen die Tage bis zum Wiedersehen. Für den ersten Nachmittag suchen sie sich einen Garten aus.",
+        "Nach dem Besuch wählen sie unter „Erinnerungen in Bildern“ ein paar Fotos aus. An einem bleiben sie immer wieder hängen. Es ist vom Tag, für den sie sich gar nichts vorgenommen hatten."
+      ],
+      "tool": "Reiseplaner"
+    },
+    "story-different-time-zone-missed-call": {
+      "title": "Der Anruf, den er verschlief",
+      "hook": "Nach einer schwierigen Besprechung wünscht sich Lina einfach jemanden, der zuhört.",
+      "steps": [
+        "Auf dem Heimweg ruft Lina Omar an. Er schläft schon. Unter „Verbinden“ öffnet sie ihr privates Gefühlstagebuch und schreibt alles auf, was sie ihm jetzt gern sagen würde.",
+        "Über „Täglicher Austausch“ teilt sie eine einzige Zeile. „Schwerer Tag. Können wir reden, wenn du wach bist?“ Omar liest sie beim Frühstück und lässt sich an den Rückruf erinnern.",
+        "Als beide Zeit haben, hört Omar ihr zu. Später schreibt Lina noch ins Tagebuch, dass sie sich weniger allein fühlt. Den Rest der Seite behält sie für sich."
+      ],
+      "tool": "Täglicher Austausch"
+    },
+    "story-our-first-shared-tv-night": {
+      "title": "Bei drei drücken wir auf Play",
+      "hook": "Ein Trailer, zwei Streamingkonten und ein Termin, der in beiden Städten passt.",
+      "steps": [
+        "Nach der Spätschicht setzt Omar einen Trailer auf die gemeinsame Watchlist. Dazu schreibt er für Lina noch einen Hinweis. „Da spielt die Schauspielerin aus der Serie mit, die du so geliebt hast.“",
+        "Beim Frühstück fügt Lina zwei weitere Ideen hinzu. Sie vergleichen die Laufzeiten und schauen nach, wo die Serien laufen. Einer von Linas Favoriten ist nur bei einem Dienst zu sehen, den Omar nicht abonniert hat.",
+        "Sie wählen eine Serie, die beide sehen können, und tragen den Termin im Kalender ein. Am Abend zählen sie am Telefon bis drei, drücken auf Play und halten hinterher ihre Eindrücke fest."
+      ],
+      "tool": "Gemeinsame Watchlist"
+    },
+    "story-a-friend-she-needs-me-to-remember": {
+      "title": "Wie war Noors erster Tag?",
+      "hook": "Eine Kleinigkeit aus dem Telefonat am Sonntag bringt Lina am Dienstag auf dem Weg zur Arbeit zum Lächeln.",
+      "steps": [
+        "Lina erzählt, wie nervös ihre Freundin Noor vor dem ersten Tag im neuen Job ist. Omar legt in der Bibliothek eine private Kontaktkarte mit Noors Namen und dem Startdatum an.",
+        "Er setzt sich eine Erinnerung für Dienstag. Als sie unter „Heute“ auftaucht, schreibt er Lina und fragt, wie Noors erste Tage gelaufen sind.",
+        "Am Bahnhof muss Lina lächeln. Später ergänzt Omar die Karte um ein paar Worte zu Noors neuem Team. Als Noor befördert wird, weiß er, was das für sie bedeutet."
+      ],
+      "tool": "Kontaktkarten"
+    },
+    "story-anniversary-across-the-ocean": {
+      "title": "Zwei Küchen, ein Jahrestag",
+      "hook": "Beide wissen genau, wann es Abendessen gibt. Was der andere vorbereitet hat, bleibt eine Überraschung.",
+      "steps": [
+        "Omar erinnert sich an ein Buch, von dem Lina erzählt hat. Er legt einen privaten Anlass an, vergleicht zwei Ausgaben mit seinem Budget und wählt die, die rechtzeitig ankommt.",
+        "Lina trägt „Unser Abend“ in den gemeinsamen Kalender ein. Das Rezept von ihrem ersten Abendessen zu zweit speichert sie als private Notiz. Omar schreibt ihr einen Brief, den sie am Morgen ihres Jahrestags öffnen kann.",
+        "Das Buch kommt an. Abends kochen sie im Videoanruf dasselbe Gericht und lachen darüber, wie unterschiedlich es auf ihren Tellern aussieht. Den Screenshot speichern sie unter „Erinnerungen in Bildern“."
+      ],
+      "tool": "Briefe"
+    },
+    "story-the-apartment-before-the-move": {
+      "title": "Passen zwei Schreibtische rein?",
+      "hook": "Bei der ersten Besichtigung der neuen Wohnung ist Lina noch in einer anderen Stadt.",
+      "steps": [
+        "Lina hat eine Stelle in Omars Stadt gefunden. In einer gemeinsamen Aktivität für die Wohnungssuche halten sie fest, was ihnen wichtig ist. Nachts soll es ruhig sein, die Bahn in der Nähe, und zwei Schreibtische müssen hineinpassen.",
+        "Bei jedem Besichtigungstermin ergänzt Omar das Inserat um Fotos und Angaben zur Miete. Lina fügt zwei weitere Angebote hinzu und fragt nach den Maßen des Schlafzimmers. Beim nächsten Mal nimmt Omar ein Maßband mit.",
+        "Sie vergleichen die Wohnungen und wählen die ruhigere. Als Lina endlich selbst die Tür aufschließt, erkennt sie den Sonnenfleck auf dem Boden aus Omars Fotos wieder."
+      ],
+      "tool": "Gemeinsame Aktivitäten"
+    },
+    "story-her-family-celebration-from-afar": {
+      "title": "Dreißig Jahre in einem Album",
+      "hook": "Omar kann beim Abschiedsessen nicht dabei sein. Am Album schreibt er trotzdem mit.",
+      "steps": [
+        "Nach dreißig Jahren als Lehrerin geht Linas Mutter in den Ruhestand. Für die Feier legen Lina und Omar einen gemeinsamen Anlass an. Lina kümmert sich um die Gästeliste, Omar vergleicht von zu Hause aus Konditoreien.",
+        "Unter „Verbinden“ beginnt Lina ein Erinnerungsalbum mit alten Fotos aus dem Klassenzimmer. Sie lädt Omar ein, eigene Seiten hinzuzufügen. Beim Essen schaltet er sich für einen Toast per Video zu.",
+        "Neben die Familienbilder setzt Omar ein Foto von seinem Toast. Lina exportiert das Album für ihre Mutter als PDF. „Du warst auf jeder Seite dabei“, sagt sie zu ihm."
+      ],
+      "tool": "Erinnerungsalben"
+    },
+    "story-his-interview-her-quiet-support": {
+      "title": "Die Generalprobe für Freitag",
+      "hook": "Zwei Städte liegen zwischen ihnen. Vor Omars letztem Bewerbungsgespräch bleibt noch Zeit für einen Probelauf am Telefon.",
+      "steps": [
+        "Mit der neuen Stelle könnte Omar näher bei Lina wohnen. Sie legen eine gemeinsame Aktivität an. Er arbeitet an der Fachaufgabe, sie sammelt Fragen für das Probegespräch.",
+        "Direkt beim Stellenangebot fragt Omar, wie er ein schwieriges Projekt erklären könnte. Lina schlägt ein Beispiel vor. Sie spielen das Gespräch durch und halten drei Änderungen für Freitag fest.",
+        "Nach dem Gespräch meldet sich Omar über „Täglicher Austausch“. Er ist müde, erleichtert und voller Hoffnung. Lina schickt ihm eine kleine Geste mit genau den Worten, die er jetzt braucht. „Ich bin stolz auf dich.“"
+      ],
+      "tool": "Gemeinsame Aktivitäten"
+    },
+    "story-saving-places-for-when-were-together": {
+      "title": "Den Tisch heben wir uns auf",
+      "hook": "Aus einem Dachgarten auf Linas Arbeitsweg wird ein Versprechen für den nächsten Besuch.",
+      "steps": [
+        "Auf dem Weg zur Arbeit entdeckt Lina ein Café auf einer Dachterrasse und speichert es unter „Unsere Orte“. Omar hat nur eine Bitte. „Gehst du das erste Mal mit mir hin?“",
+        "Er ergänzt ein Museum und eine ruhige Buchhandlung. Sobald der Besuchstermin feststeht, öffnen sie ihre Karte und wählen drei Stationen für die Reise aus.",
+        "An einem kühlen Samstag markiert Lina das Café als besucht. Sie speichert ein Foto von Omar auf der anderen Seite des Tisches. Genau dort hatte sie ihn sich vor Monaten vorgestellt."
+      ],
+      "tool": "Unsere Orte"
+    },
+    "story-the-paperwork-that-stayed-organized": {
+      "title": "Schon wieder ein neuer Termin",
+      "hook": "In der einen Stadt kommt eine E-Mail an, in der anderen schläft noch jemand.",
+      "steps": [
+        "Für ihren Umzug ins Ausland legen Lina und Omar eine gemeinsame Aktivität an. Dort sammeln sie Links zu Behörden und teilen auf, wer sich um Übersetzungen, Fotos und Anrufe kümmert.",
+        "Eine Behörde schickt Lina per E-Mail einen neuen Termin. Sie ändert den Kalendereintrag und die Erinnerung und erklärt in einem Kommentar, was sich geändert hat. Omar sieht es gleich nach dem Aufwachen.",
+        "Am Tag des Termins zeigt die Checkliste, welche Unterlagen bereitliegen. Omar hat die Nummer der Behörde gespeichert. Am Telefon reden sie endlich darüber, wie sich der Umzug für sie anfühlt."
+      ],
+      "tool": "Checklisten"
+    },
+    "story-the-gift-delivery-that-went-wrong": {
+      "title": "Die Blumen landeten nebenan",
+      "hook": "Laut Lieferbestätigung sind sie da. Vor Linas Tür steht nichts.",
+      "steps": [
+        "Für Linas Geburtstag plant Omar eine Überraschung. Beim Anlass wählt er „Nur ich“. Er vergleicht zwei Blumenläden in ihrer Nähe und speichert die Bestellnummer und die Kontaktdaten des Geschäfts.",
+        "An ihrem Geburtstag öffnet Lina seinen Brief. Die Blumen sind inzwischen im falschen Haus gelandet. Omar ruft die gespeicherte Nummer an und setzt sich eine Erinnerung, noch einmal nachzufragen.",
+        "Eine Stunde später schickt Lina ein Foto vom Strauß. Sie lachen über den Umweg. Lina speichert das Bild unter „Erinnerungen in Bildern“, Omar hakt die Lieferung ab."
+      ],
+      "tool": "Anlässe"
+    },
+    "story-a-sunday-that-didnt-belong-to-chores": {
+      "title": "Sonntags erst mal Kaffee",
+      "hook": "Zwei Gänge im Supermarkt, eine Liste und der Rest des Nachmittags für sie beide.",
+      "steps": [
+        "Beim Kaffee ruft Omar aus der Küche, was im Kühlschrank fehlt. Lina setzt Milch und Tomaten auf die Checkliste für diese Woche. Das Waschmittel hat Omar schon am Freitag eingetragen.",
+        "Im Supermarkt teilen sie sich auf. Omar hakt den Kaffee ab, Lina entdeckt ihre Lieblingsnudeln im Angebot. Sie ergänzt die Liste um eine Idee fürs Abendessen.",
+        "Zu Hause tragen sie das Abendessen in den Kalender ein und verschieben eine Aufgabe auf nächste Woche. Vom anderen Ende des Sofas schickt Omar als Dankeschön eine Umarmung."
+      ],
+      "tool": "Gemeinsame Checklisten"
+    },
+    "story-sofa-that-both-of-us-chose": {
+      "title": "Die Balkontür entscheidet mit",
+      "hook": "Ein paar Zentimeter entscheiden, welches Sofa sie kaufen.",
+      "steps": [
+        "Lina möchte ein kleines Sofa, Omar will die Beine ausstrecken können. Unter „Planen“ legen sie eine Aktivität an. Sie ergänzen ein Foto vom Zimmer, die Maße und ihre Preisgrenze.",
+        "Beide fügen je einen Link zu einem Möbelhaus hinzu. Sie vergleichen Lieferkosten, Stoffe und Maße. Dabei fällt Lina auf, dass das günstigere Sofa die Balkontür versperren würde.",
+        "Sie entscheiden sich für das passende Sofa und lassen sich an die Lieferung erinnern. Zwei Wochen später behauptet Omar, er habe es ausgesucht. Lina öffnet den Vergleich und zeigt ihm, dass beide dafür gestimmt haben."
+      ],
+      "tool": "Optionen vergleichen"
+    },
+    "story-the-birthday-she-never-saw-coming": {
+      "title": "Die Torte bleibt geheim",
+      "hook": "Lina sieht das Geburtstagsessen im Kalender. Überraschen kann Omar sie trotzdem.",
+      "steps": [
+        "Drei Wochen vor Linas Geburtstag öffnet Omar „Anlässe“ und wählt „Nur ich“. Er trägt ihre Lieblingskonditorei, ein Budget fürs Geschenk und ein paar Ideen fürs Abendessen ein.",
+        "„Abendessen zu Hause“ steht im gemeinsamen Kalender. Die Erinnerung, die Torte abzuholen, behält er für sich. Unter „Verbinden“ schreibt er Lina einen Brief für den Morgen ihres Geburtstags.",
+        "Als Lina nach Hause kommt, warten Kerzen und ihre Lieblingstorte auf sie. Sie machen ein Foto und speichern es unter „Erinnerungen in Bildern“. Diesen Teil der Überraschung können sie sich jetzt beide immer wieder ansehen."
+      ],
+      "tool": "Anlässe"
+    },
+    "story-moving-day-without-losing-the-router": {
+      "title": "In welchem Karton ist der Router?",
+      "hook": "Der Umzugswagen kommt zu spät und der Aufzug ist nur für kurze Zeit reserviert.",
+      "steps": [
+        "Fürs Umzugswochenende kümmert sich Omar um die Versorger und den Parkplatz. Lina übernimmt die Beschriftung und die Schlüssel. In der gemeinsamen Aktivität liegen Grundriss, Checkliste und Telefonnummer der Umzugsfirma bereit.",
+        "Als der Wagen auf sich warten lässt, ruft Omar den Fahrer an. Lina passt die Erinnerung für den Aufzug an. Bevor die letzten Kartons nach unten gehen, halten sie in einer Notiz fest, dass der Router im Karton „Büro zuerst“ liegt.",
+        "Abends finden sie den Router, gehen online und haken das Wichtigste ab. Mitten zwischen den Kartons setzen sie unter „Unsere Orte“ eine neue Markierung. Zu Hause."
+      ],
+      "tool": "Gemeinsame Checklisten"
+    },
+    "story-date-night-that-actually-happened": {
+      "title": "Endlich ein Freitag für uns",
+      "hook": "Aus einem Ort, den sie vor Monaten gespeichert haben, wird ein Abend zu zweit am Fluss.",
+      "steps": [
+        "Am Montag fällt Lina auf, dass ihr letztes Date Wochen her ist. Zusammen mit Omar legt sie eine Aktivität für Freitag an. Zur Wahl stehen ein Abendessen, ein Kinobesuch und ein Spaziergang am Fluss.",
+        "Omar ergänzt Preise und Öffnungszeiten von Restaurants. Unter „Unsere Orte“ entdeckt Lina ein gespeichertes Lokal mit Tischen im Freien. Sie entscheiden sich dafür und tragen den Abend in den Kalender ein.",
+        "Am Freitag würden sie am liebsten zu Hause bleiben. Dann erscheint die Erinnerung. Alles ist schon geplant. Nach dem Essen markieren sie das Restaurant als besucht und speichern ihr Lieblingsfoto."
+      ],
+      "tool": "Gemeinsame Aktivitäten"
+    },
+    "story-a-hard-day-under-the-same-roof": {
+      "title": "Eine Umarmung wäre später schön",
+      "hook": "Manchmal hilft es am meisten, dem anderen erst mal etwas Ruhe zu gönnen.",
+      "steps": [
+        "Nach einem schwierigen Gespräch bei der Arbeit kommt Lina erschöpft nach Hause. Omar lässt ihr etwas Zeit für sich. In ihrem privaten Gefühlstagebuch schreibt sie auf, was passiert ist.",
+        "Über „Täglicher Austausch“ teilt sie nur einen Gedanken. „Eine Umarmung wäre später schön.“ Aus dem Nebenzimmer schickt Omar eine Geste. „Ich bin da, wenn du so weit bist.“",
+        "Bei einer Tasse Tee möchte Lina dann doch reden. Omar hört zu. Vor dem Schlafengehen schreibt sie noch eine Zeile darüber, wie nah sie sich auch in der Stille waren."
+      ],
+      "tool": "Gefühlstagebuch"
+    },
+    "story-the-leak-under-the-kitchen-sink": {
+      "title": "Eine Pfütze vor dem Frühstück",
+      "hook": "Die Küchenspüle ist undicht und Omar ist schon bei der Arbeit.",
+      "steps": [
+        "Lina entdeckt Wasser unter der Spüle. Sobald der Boden wieder trocken ist, legt sie eine gemeinsame Aktivität mit zwei Fotos und einer kurzen Beschreibung des Schadens an.",
+        "In seiner Pause trägt Omar drei Sanitärbetriebe und ihre Preise ein. Lina ruft an und holt Angebote ein. Sie vergleichen die Kosten und richten für den Termin am Nachmittag eine gemeinsame Erinnerung ein.",
+        "Lina zeigt dem Installateur die ersten Fotos. Bis zum Abendessen ist die Spüle wieder dicht. Sie speichert die Rechnung beim Angebot und hebt die Nummer fürs nächste Mal auf."
+      ],
+      "tool": "Gemeinsame Aktivitäten"
+    },
+    "story-the-childcare-week-that-kept-changing": {
+      "title": "Wer wartet am Schultor?",
+      "hook": "Erst beginnt der Schulausflug eine Stunde früher, dann fällt eine Besprechung genau in die Abholzeit.",
+      "steps": [
+        "Am Sonntag tragen Lina und Omar den Schulausflug am Donnerstag in den gemeinsamen Kalender ein. Lina übernimmt die Einverständniserklärung und das Pausenbrot. Omar kümmert sich um die Hinfahrt und das Abholen.",
+        "Die Schule ändert die Abfahrtszeit. Omar passt den Termin und die Erinnerung an. Dann wird seine Besprechung verschoben. Er hinterlässt einen Kommentar bei der Aufgabe fürs Abholen, damit sie eine Lösung finden.",
+        "Lina übernimmt das Abholen und aktualisiert die Checkliste. Am Donnerstag ist das Formular unterschrieben, das Pausenbrot eingepackt und am richtigen Ausgang wartet ein vertrautes Gesicht."
+      ],
+      "tool": "Gemeinsamer Kalender"
+    },
+    "story-hosting-both-families-without-exhaustion": {
+      "title": "Abendessen für zwölf",
+      "hook": "Der Nachtisch ist unterwegs. Der Kühlschrank ist schon voll.",
+      "steps": [
+        "Lina und Omar legen das Abendessen am Samstag als gemeinsamen Anlass an. Sie setzen ein Budget für zwölf Gäste fest und vergleichen Menüideen. Den Hauptgang kochen sie selbst, das Dessert bestellen sie.",
+        "Lina kümmert sich um die Einladungen und den Tisch. Omar übernimmt den Einkauf und holt das Dessert ab. Als eine Tante anbietet, Salat mitzubringen, streicht Lina die Zutaten von der gemeinsamen Liste.",
+        "Das Dessert braucht mehr Platz, als im Kühlschrank frei ist. Ein Nachbar räumt ein Fach für sie frei. Nach dem Essen rechnen Lina und Omar die Kosten zusammen und speichern ein Familienfoto."
+      ],
+      "tool": "Budget für Anlässe"
+    },
+    "story-planning-the-holiday-from-sofa-to-suitcase": {
+      "title": "Berge oder Meer?",
+      "hook": "Zwei ganz verschiedene Urlaubswünsche führen für eine Woche in denselben Küstenort.",
+      "steps": [
+        "Omar will in die Berge, Lina an den Strand. Auf dem Sofa legen sie eine gemeinsame Aktivität an, einigen sich auf ein Budget und halten zwei Tage zum Ausruhen frei.",
+        "Sie vergleichen drei Ziele und finden einen Küstenort mit Wanderwegen in der Nähe. Unter „Reisen“ hinterlegen sie die Buchung, teilen die Packliste auf und ergänzen ein Café, das Lina vor Monaten gespeichert hat.",
+        "Wieder zu Hause gestalten sie ein Erinnerungsalbum. Omar wählt für seine Seite den Blick auf die Berge, Lina einen Morgen am Meer. Beide Bilder stammen aus demselben Urlaub."
+      ],
+      "tool": "Reiseplaner"
+    },
+    "story-who-renewed-the-internet": {
+      "title": "Wird das Internet teurer?",
+      "hook": "Die langsame Verbindung erinnert sie daran, dass sich ihr Vertrag bald verlängert.",
+      "steps": [
+        "Omar ist sich ziemlich sicher, dass er die Rechnung bezahlt hat. Lina will wissen, was sie nächsten Monat zahlen. Sie legen eine gemeinsame Aktivität mit dem aktuellen Tarif und dem Verlängerungsdatum an.",
+        "Omar prüft den neuen Preis. Lina fügt zwei Angebote der Konkurrenz hinzu. Nach einem Vergleich der Wartezeiten für den Anschluss und der Gerätekosten entscheiden sie sich für einen anderen Tarif beim bisherigen Anbieter.",
+        "Lina ruft an und hängt die Bestätigung an. Omar hakt seine Rückfrage ab. Sie richten eine jährliche Erinnerung ein, damit sie vor der nächsten Verlängerung wieder vergleichen können."
+      ],
+      "tool": "Erinnerungen"
+    },
+    "story-the-scrapbook-that-became-our-story": {
+      "title": "Als das Zelt zusammenbrach",
+      "hook": "Ein altes Foto vom Campingplatz liefert den Anstoß für ein ganzes Buch voller Alltagsabenteuer.",
+      "steps": [
+        "An einem verregneten Samstag findet Lina auf ihren Geräten Fotos aus drei Jahren. Sie beginnt ein Erinnerungsalbum mit dem Titel „Unsere kleinen Abenteuer“ und lädt Omar ein, eigene Seiten zu gestalten.",
+        "Omar ergänzt den Campingausflug, bei dem ihr Zelt zusammenbrach. Unter „Unsere Orte“ findet Lina ein altes Café wieder. Sie erinnert sich an den furchtbaren Cappuccino, er daran, wie sehr sie gelacht haben.",
+        "Omar gestaltet die letzte Seite mit einem Brief über die vielen ganz normalen Morgen am Frühstückstisch. Als Freunde Wochen später nach dem Zelt fragen, schlagen sie ihr Album auf und erzählen gemeinsam die Geschichte."
+      ],
+      "tool": "Erinnerungsalben"
+    },
+    "story-everything-saved-in-one-place": {
+      "title": "Wo habe ich das Café gespeichert?",
+      "hook": "Sara sammelt vier verstreute Ideen fürs Wochenende an einem Ort.",
+      "steps": [
+        "Eine Serie im Chat, eine Lampe in einer Shopping-App, ein Café auf der Karte und ein Konzert in einer E-Mail. Sara teilt alle vier mit OneSpace.",
+        "Die Serie landet auf ihrer Watchlist, das Café unter „Unsere Orte“ und die Lampe in der Aktivität für ihre Wohnung. Für das Konzert richtet sie eine Erinnerung für Freitag ein.",
+        "Unter „Zum Sortieren“ wartet noch ein Topfset. Am Sonntag weiß Sara plötzlich, wer sich darüber freuen würde. Sie verschiebt es als Geschenkidee in die Geburtstagsplanung für ihre Schwester."
+      ],
+      "tool": "Intelligent teilen"
+    },
+    "story-a-move-without-forty-tabs": {
+      "title": "Die Wohnung mit den unscheinbaren Fotos",
+      "hook": "Eine Notiz von der Besichtigung ändert Saras Meinung darüber, welchen Schlüssel sie gern hätte.",
+      "steps": [
+        "Saras Mietvertrag endet in zwei Monaten. Sie legt eine Aktivität namens „Nächste Wohnung“ an. Dort sammelt sie drei Inserate, jeweils mit Miete, Fotos und Link.",
+        "In der Oak Street scheint morgens die Sonne herein. Von der River Road ist es nicht weit zur Arbeit, aber der Verkehr lässt die Fenster klirren. In der Park Lane misst Sara die winzige Küche aus. Ihr Tisch passt ans Fenster.",
+        "Sie wählt die Park Lane. Die Miete ist 150 Dollar im Monat günstiger als in der Oak Street, und Sara sieht sich schon am Fenster frühstücken. Sie lässt sich an die Kaution und die Kündigungsfrist erinnern."
+      ],
+      "tool": "Optionen vergleichen"
+    },
+    "story-a-friends-wedding-abroad": {
+      "title": "Eine Hochzeit in Lissabon",
+      "hook": "Auf Saras Packliste stehen Reisepass, Kleid und Tanzschuhe.",
+      "steps": [
+        "Saras beste Freundin heiratet in Lissabon. Sara fügt ihrer Reise drei Flüge hinzu und vergleicht Zwischenstopps, Gepäck und Preise. Dann bucht sie den Direktflug.",
+        "Sie speichert die Hotelbestätigung und trägt die Trauung in Lissabonner Ortszeit in den Kalender ein. Unter „Anlässe“ legt sie ein Geschenkbudget fest und lässt sich an die rechtzeitige Bestellung erinnern.",
+        "Am Morgen des Abflugs ist alles auf der Packliste abgehakt. Beim Empfang macht Sara ein Selfie mit der Braut und legt damit eine neue Fotoerinnerung an."
+      ],
+      "tool": "Reiseplaner"
+    },
+    "story-birthdays-she-never-misses": {
+      "title": "Welche Blumen liebt Mama?",
+      "hook": "Dank einer kleinen Notiz vom Januar muss Sara vor dem Hochzeitstag ihrer Eltern nicht lange überlegen.",
+      "steps": [
+        "Unter „Anlässe“ trägt Sara die Geburtstage ihrer Familie und den Hochzeitstag ihrer Eltern ein. Auf den Kontaktkarten hält sie die Schuhgrößen ihrer Neffen und die Lieblingsblumen ihrer Mutter fest.",
+        "Sara notiert jede Geschenkidee, sobald sie ihr einfällt, und prüft, ob der Preis ins jeweilige Budget passt. Ein Zähler zeigt ihr die Tage bis zum 40. Hochzeitstag ihrer Eltern. Für die Vorbereitungen nimmt sie sich einen Monat Zeit.",
+        "Als der Tag gekommen ist, sind die Blumen bestellt und der Tisch reserviert. Sara setzt sich zu ihren Eltern und kann sich ganz den beiden widmen."
+      ],
+      "tool": "Anlässe"
+    },
+    "story-a-year-in-selfies": {
+      "title": "Ein Jahr in kleinen Bildern",
+      "hook": "Mit jedem Selfie wird die neue Stadt ein bisschen vertrauter.",
+      "steps": [
+        "Neuer Job, neue Stadt. Sara beginnt, täglich ein Selfie zu machen. Der Fotokalender unter „Erinnerungen in Bildern“ füllt sich mit vertrauten Gesichtern und stillen Morgen. Hier und da bleibt eine Lücke.",
+        "An schwierigen Abenden schreibt sie eine private Zeile in ihr Gefühlstagebuch. Auf ihrer Karte merkt sie sich neue Entdeckungen, darunter eine Laufstrecke am Fluss und eine Buchhandlung mit einer Katze.",
+        "Am Jahresende gestaltet sie aus ihren Lieblingsfotos ein Erinnerungsalbum. Ihre Familie bekommt ein PDF von der Stadt, die Sara inzwischen liebt. Das Tagebuch bleibt privat."
+      ],
+      "tool": "Tägliche Selfies"
+    },
+    "story-when-someone-special-comes-along": {
+      "title": "Freitag ist Platz für zwei",
+      "hook": "Sara möchte ihre Wochenendpläne teilen und ihr Tagebuch für sich behalten.",
+      "steps": [
+        "Seit Monaten nutzt Sara OneSpace allein. Als sie die Wochenenden mit ihrem Partner Adam planen möchte, schickt sie ihm eine Einladung per E-Mail. Er nimmt sie in der App an.",
+        "Ihre bisherigen Listen, Budgetnotizen und das Tagebuch bleiben privat. Sie starten eine gemeinsame Watchlist für Freitagabende, planen einen Wochenendtrip und tragen einen Termin in beide Kalender ein.",
+        "Nach Saras Bewerbungsgespräch schickt Adam ihr vom anderen Ende der Stadt eine kleine Geste. „Ich bin stolz auf dich.“ Unter „Heute“ sieht Sara die gemeinsamen Freitagspläne neben ihren eigenen Erinnerungen."
+      ],
+      "tool": "Partner einladen"
+    }
+  }
+}

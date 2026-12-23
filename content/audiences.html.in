@@ -1,0 +1,128 @@
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="i-arr"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-ext"><path d="m6 18 12-12M7 6h11v11"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-down"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-back"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-next"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-caret"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-house"><path d="m2 10 10-8 10 8v10q0 2-2 2H4q-2 0-2-2z"/><path d="M8 15c-2-3 2-5 4-2 2-3 6-1 4 2l-4 4z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-search"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-solo"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0116 0Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-duo"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20a7 6 0 0114 0ZM15 4.2a3.5 3.5 0 010 6.5M17.5 14a6 6 0 014.5 6h-2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4.5 12 5 5 10-11"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-plus"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-globe"><circle r="10" cx="12" cy="12"/><ellipse rx="4.7" ry="10" cx="12" cy="12"/><path d="M2 12h20"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-replay"><path d="M4 11a8 8 0 118 9.2A8.4 8.4 0 014.8 16M4 4v7h6"/></symbol>
+<symbol viewBox="0 0 32 32" id="i-spark"><path fill="currentColor" stroke="none" d="M16 0C19 12 20 13 32 16 20 19 19 20 16 32 13 20 12 19 0 16 12 13 13 12 16 0Z"/></symbol></svg>
+  <section class="intro" aria-label="{{who}}">
+    <div class="wrap opening">
+      <div class="words">
+        <div class="choose" role="group" aria-label="{{choose}}">
+          %%tabs%%
+        </div>
+        <div id="pitch" class="enter">
+          <h1 id="headline">{{title.0}}<br><span>{{title.1}}</span></h1>
+          <p id="sub">{{sub}}</p>
+        </div>
+        <div class="links"><a class="pill" id="jump" href="#example"><span>{{jump}}</span><svg aria-hidden="true"><use href="#i-down"/></svg></a>
+          <a class="story-link" href="#shelf" id="read"><span>{{explore}}</span> <svg aria-hidden="true"><use href="#i-arr"/></svg></a>
+        </div>
+      </div>
+      <div class="scrap" aria-hidden="true">
+<!-- apart -->
+        <div class="pair collage enter">
+          <svg class="flight" viewBox="0 0 650 440">
+            <path d="M-45 151C16 66 77 107 53 139C30 169 5 98 73 57S227 72 314 51C371 37 341 6 317 36C281 83 360 97 421 57Q476 18 520 38"/>
+            <path d="M606 235Q707 327 619 372Q542 423 477 409"/>
+          </svg>
+          <figure class="print photo-a"><div class="portrait"></div><figcaption>{{cities.0}} <i>·</i> <span>{{times.0}}</span></figcaption></figure>
+          <figure class="print photo-b"><div class="portrait"></div><figcaption>{{cities.1}} <i>·</i> <span>{{times.1}}</span></figcaption></figure>
+          <img class="flying" src="/assets/space/plane.webp" alt="">
+          <img class="buddy" src="/assets/orbit/connect.webp" alt="">
+          <svg class="rays" viewBox="0 0 61 62"><path d="m6 21 3-16m11 22 15-17m-5 28 23-6"/></svg>
+        </div>
+<!-- end -->
+<!-- together -->
+        <div class="home collage enter">
+          <figure class="print wide"><img src="/assets/orbit/together.webp" alt=""><figcaption>{{friday}} <span>♡</span></figcaption></figure>
+          <div class="note"><b>{{note}}</b><span>{{cake}}</span></div>
+          <img class="gift" src="/assets/space/occasions.webp" alt="">
+          <img class="buddy" src="/assets/orbit/wave.webp" alt="">
+        </div>
+<!-- end -->
+<!-- solo -->
+        <div class="me collage enter">
+          <figure class="print wide"><img src="/assets/orbit/solo.webp" alt=""><figcaption>{{hood}}</figcaption></figure>
+          <figure class="print cafe"><img src="/assets/why/coffee.webp" alt=""><figcaption>{{coffee}}</figcaption></figure>
+          <img class="place-pin" src="/assets/space/places.webp" alt="">
+          <img class="buddy" src="/assets/orbit/library.webp" alt="">
+        </div>
+<!-- end -->
+      </div>
+    </div>
+  </section>
+  <section class="wrap experiment" id="example" aria-labelledby="question">
+    <div class="prompt">
+      <div class="kicker"><svg aria-hidden="true"><use href="#i-spark"/></svg><span id="demoLabel">{{tryIt}} · {{label}}</span></div>
+      <h2 id="question">{{question}}</h2>
+      <p id="storyIntro">{{story}}</p>
+      <div class="try-links" id="actions">%%action%%</div>
+    </div>
+    <div class="examples enter">
+<!-- apart -->
+      <div class="clock-box" id="clocks">
+        <div class="clabel"><span>{{saturday}}</span><span>{{delta}}</span></div>
+        <div class="city-clocks">
+          <div class="face" data-clock="0"><div class="weather"><img alt="" src="/assets/space/weather.webp"><span>{{cities.0}}</span></div><strong dir="ltr"></strong><small></small></div>
+          <div class="face" data-clock="1"><div class="weather"><img alt="" src="/assets/space/night.webp"><span>{{cities.1}}</span></div><strong dir="ltr"></strong><small></small></div>
+        </div>
+        <div class="time-control"><input type="range" aria-label="{{slider}}" id="time" min="0" max="47" step="1" value="28"><div class="axis"><span>{{axis.0}}</span><span>{{axis.1}}</span><span>{{axis.2}}</span><span>{{axis.3}}</span><span>{{axis.4}}</span></div></div>
+        <div class="feedback" role="status"><span class="light"></span><span id="match"></span></div>
+      </div>
+<!-- end -->
+<!-- together -->
+      <div class="schedule" id="week">
+        <div class="schedule-head"><span>{{plans}}</span><div class="person" role="group" aria-label="{{view}}"><button data-person="0" aria-pressed="true">{{people.0}}</button><button data-person="1" aria-pressed="false">{{people.1}}</button></div></div>
+        <div id="agenda"></div>
+        <div class="memo" id="visibility" role="status"></div>
+      </div>
+<!-- end -->
+<!-- solo -->
+      <div class="homes" id="flats">
+        <div class="schedule-head">{{shortlist}} <span class="private"><img alt="" src="/assets/space/lock.webp">{{me}}</span></div>
+        <div class="compare labels"><span>{{table.0}}</span><span>{{table.1}}</span><span>{{table.2}}</span><span></span></div>
+        <div id="options"></div>
+        <p id="outcome" role="status"></p>
+      </div>
+<!-- end -->
+    </div>
+  </section>
+  <div class="wrap" id="related" role="group" aria-label="{{related}}">%%related%%</div>
+  <section id="shelf" aria-labelledby="storyTitle">
+    <div class="wrap">
+      <div class="shelf-head"><div><div class="kicker"><svg aria-hidden="true"><use href="#i-spark"/></svg>{{real}}</div><h2 id="storyTitle">{{intro}}</h2></div><div class="page"><button class="round" data-page="-1" aria-label="{{prev}}"><svg aria-hidden="true"><use href="#i-back"/></svg></button><span id="counter" dir="ltr" aria-live="polite"></span><button class="round" data-page="1" aria-label="{{next}}"><svg aria-hidden="true"><use href="#i-next"/></svg></button></div></div>
+      <div id="cards" class="enter">%%cards%%</div>
+      <details class="journey-show-more">
+        <summary id="full" class="outlined"><span>{{browse}}</span> <svg aria-hidden="true"><use href="#i-caret"/></svg></summary>
+        <div id="list">
+          <div class="find"><div class="filters" role="group" aria-label="{{filter}}">%%filters%%</div>
+          <div class="query"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="q" type="search" aria-label="{{search}}" placeholder="{{search}}" autocomplete="off"></div></div>
+          <p class="sr" role="status" id="found"></p>
+          <div class="catalog">%%catalog%%<p id="empty" hidden>{{zero}} <button id="clear">{{clear}}</button></p></div>
+        </div>
+      </details>
+    </div>
+  </section>
+  <section class="wrap next" aria-labelledby="else"><h2 id="else">{{other}}</h2><div id="others">%%others%%</div></section>
+  <dialog id="reader" aria-labelledby="bookTitle">
+    <div class="controls"><span class="kicker" id="kind"></span><button id="close" class="round" aria-label="{{close}}"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <article id="chapter"></article>
+    <div class="pager"><button class="story-link" id="back"><svg aria-hidden="true"><use href="#i-back"/></svg>{{back}}</button><span id="position" dir="ltr"></span><button class="story-link" id="next">{{more}} <svg aria-hidden="true"><use href="#i-arr"/></svg></button></div>
+  </dialog>
+<section class="wrap" id="get-the-app" aria-labelledby="download">
+<div class="friend"><img loading="lazy" src="/assets/orbit/orbit-pip-small.webp" alt=""></div>
+<div class="ready"><h2 id="download">{{cta}}</h2><p>{{invite}}</p>
+<div class="stores">%%badges%%</div>
+</div></section>
+<script type="application/json" id="audience-data">%%data%%</script>

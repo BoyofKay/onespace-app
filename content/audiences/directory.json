@@ -1,0 +1,128 @@
+{
+  "apart": {
+    "story-reunion-from-flight-to-memory": {
+      "icon": "trips",
+      "link": "/trips/"
+    },
+    "story-our-first-shared-tv-night": {
+      "icon": "filmnight",
+      "link": "/watchlists/"
+    },
+    "story-anniversary-across-the-ocean": {
+      "icon": "letter",
+      "link": "/connect-care/#letters"
+    },
+    "story-different-time-zone-missed-call": {
+      "icon": "checkin",
+      "link": "/connect-care/#checkins"
+    },
+    "story-a-friend-she-needs-me-to-remember": {
+      "icon": "contacts",
+      "link": "/everyday/"
+    },
+    "story-saving-places-for-when-were-together": {
+      "icon": "places",
+      "link": "/smart-sharing/"
+    },
+    "story-course-together-across-time-zones": {
+      "icon": "compare",
+      "link": "/decide-together/"
+    },
+    "story-the-apartment-before-the-move": {
+      "icon": "activities",
+      "link": "/decide-together/"
+    },
+    "story-her-family-celebration-from-afar": {
+      "icon": "scrapbook",
+      "link": "/memories/"
+    },
+    "story-his-interview-her-quiet-support": {
+      "icon": "decision",
+      "link": "/decide-together/"
+    },
+    "story-the-paperwork-that-stayed-organized": {
+      "icon": "documents",
+      "link": "/everyday/"
+    },
+    "story-the-gift-delivery-that-went-wrong": {
+      "icon": "flower",
+      "link": "/occasions/"
+    }
+  },
+  "together": {
+    "story-the-birthday-she-never-saw-coming": {
+      "icon": "occasions",
+      "link": "/occasions/"
+    },
+    "story-a-sunday-that-didnt-belong-to-chores": {
+      "icon": "checklist",
+      "link": "/everyday/"
+    },
+    "story-date-night-that-actually-happened": {
+      "icon": "dinner",
+      "link": "/decide-together/"
+    },
+    "story-sofa-that-both-of-us-chose": {
+      "icon": "compare",
+      "link": "/decide-together/"
+    },
+    "story-moving-day-without-losing-the-router": {
+      "icon": "folder",
+      "link": "/everyday/"
+    },
+    "story-a-hard-day-under-the-same-roof": {
+      "icon": "hug",
+      "link": "/connect-care/#journal"
+    },
+    "story-planning-the-holiday-from-sofa-to-suitcase": {
+      "icon": "itinerary",
+      "link": "/trips/"
+    },
+    "story-who-renewed-the-internet": {
+      "icon": "reminders",
+      "link": "/everyday/"
+    },
+    "story-the-scrapbook-that-became-our-story": {
+      "icon": "scrapbook",
+      "link": "/memories/"
+    },
+    "story-the-leak-under-the-kitchen-sink": {
+      "icon": "contacts",
+      "link": "/decide-together/"
+    },
+    "story-the-childcare-week-that-kept-changing": {
+      "icon": "calendar",
+      "link": "/everyday/"
+    },
+    "story-hosting-both-families-without-exhaustion": {
+      "icon": "budget",
+      "link": "/occasions/"
+    }
+  },
+  "solo": {
+    "story-a-move-without-forty-tabs": {
+      "icon": "decision",
+      "link": "/decide-together/"
+    },
+    "story-a-friends-wedding-abroad": {
+      "icon": "flight",
+      "link": "/trips/"
+    },
+    "story-a-year-in-selfies": {
+      "icon": "selfie",
+      "link": "/memories/"
+    },
+    "story-everything-saved-in-one-place": {
+      "icon": "inbox",
+      "link": "/smart-sharing/"
+    },
+    "story-birthdays-she-never-misses": {
+      "icon": "flower",
+      "link": "/occasions/"
+    },
+    "story-when-someone-special-comes-along": {
+      "icon": "invite",
+      "link": "/faq/#start-invite"
+    }
+  }
+}
