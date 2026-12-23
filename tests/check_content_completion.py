@@ -7,6 +7,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
 from guide_additions_1 import GUIDE_ADDITIONS_1
 from guide_additions_2 import GUIDE_ADDITIONS_2
+from guide_examples import EXAMPLES
 from faq_additions import FAQ_ADDITIONS
 from faq_master import web_groups as _faq_web_groups, groups as _faq_groups
 from tutorial_additions import TUTORIAL_ADDITIONS
@@ -131,6 +132,18 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
             for step in guide['steps']:
                 rendered=BeautifulSoup(step[lang_idx],'html.parser').get_text(' ',strip=True)
                 assert rendered in tutorials.get_text(' ',strip=True),(lang,'tutorial step',guide['t'][0],rendered)
+    for slug, (feature, variants) in EXAMPLES.items():
+        example = variants[lang]
+        page = BeautifulSoup((ROOT / prefix / slug / 'index.html').read_text(encoding='utf8'), 'html.parser')
+        assert listing.select_one(f'a.art-card[href$="{slug}.html"] p').get_text(strip=True) == example.description, (lang,slug,'directory')
+        assert page.title.get_text() == page.select_one('meta[property="og:title"]')['content'] == example.title + ' — OneSpace'
+        schema = json.loads(page.main.select_one('script[type="application/ld+json"]').string)
+        assert page.select_one('meta[name=description]')['content'] == page.select_one('meta[property="og:description"]')['content'] == schema['description'] == example.description
+        heading = page.select_one('.article h2#worked-example')
+        assert heading and heading.get_text() == page.select_one('.toc a[href="#worked-example"]').get_text() == example.heading
+        assert tuple(item.get_text() for item in heading.find_next('ol').select('li')) == example.steps
+        link = heading.find_next('a')
+        assert link['href'] == f'/{prefix}{feature}/' and link.get_text() == example.link, (lang,slug,'feature')
     for guide in ALL_GUIDES:
         page=BeautifulSoup((ROOT/prefix/guide['slug']).read_text(encoding='utf8'),'html.parser')
         content=page.get_text(' ',strip=True)

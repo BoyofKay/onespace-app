@@ -1,6 +1,7 @@
 """Landing-page search and social snippets. Navigation labels stay compact."""
 import re
 from html import escape
+from guide_examples import EXAMPLES
 
 LANGS = ('en', 'ar', 'es', 'fr', 'de')
 # Keep the names of real tasks in search results, especially for abstract tab names.
@@ -59,6 +60,11 @@ DESCRIPTIONS = {
         'Gérez votre agenda, enregistrez des lieux pour votre prochain voyage et racontez vos photos. Utilisez OneSpace sans inviter de partenaire.',
         'Plane deine Termine, merke dir Orte für deine nächste Reise und halte die Geschichte zu jedem Foto fest. Du kannst OneSpace allein nutzen.'),
 }
+
+
+for article, (_, variants) in EXAMPLES.items():
+    TITLES[article] = tuple(variants[lang].title for lang in LANGS)
+    DESCRIPTIONS[article] = tuple(variants[lang].description for lang in LANGS)
 
 
 def optimize(root, languages):

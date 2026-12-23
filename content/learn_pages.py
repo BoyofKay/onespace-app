@@ -4,6 +4,7 @@ from html import escape
 import json
 
 from bs4 import BeautifulSoup
+from guide_examples import EXAMPLES
 from learn_copy import LOCALES, labels
 from tutorial_refresh import refresh_tutorials
 
@@ -235,25 +236,43 @@ def stories(soup, ui, audiences, directory):
     return ''.join(parts) + f'<p class="lk-fiction">{ui["fiction"]}</p>'
 
 
-def guide_index(soup, ui, audiences):
+def guide_index(soup, ui, audiences, lang):
     cards = []
     for i, (card, icon, group) in enumerate(zip(soup.main.select('a.art-card'), GUIDE_ICONS, GUIDE_GROUPS, strict=True)):
         # Use the full article destination even when scripting is disabled.
         minute = card.select_one('.muted').get_text(' ', strip=True)
+        page = card['href'].rsplit('/', 1)[-1].removesuffix('.html')
+        summary = str(card.p)
+        if page in EXAMPLES:
+            # The directory search matches visible text, including each practical example.
+            summary = f'<p>{escape(EXAMPLES[page][1][lang].description)}</p>'
         cards.append(f"""<a class="art-card" data-lk-group="{group}" href="{escape(card['href'])}">
             <div class="lk-cover lk-c{i%4}"><span>{escape(audiences[group])}</span>{art(icon)}
               <span class="lk-go" aria-hidden="true">↗</span></div>
-            {card.h3}{card.p}<small>{escape(minute)}</small></a>""")
+            {card.h3}{summary}<small>{escape(minute)}</small></a>""")
     return (filters(ui, audiences) + '<div class="lk-grid">' + ''.join(cards[:3]) + '</div>'
             + f'<details class="guide-show-more"><summary>{ui["more"]}</summary><div class="lk-grid">'
             + ''.join(cards[3:]) + '</div></details>')
 
 
-def article(soup, page, ui, base, titles):
+def article(soup, page, ui, base, titles, lang):
     section = soup.main.select_one('.article')
     headings = section.select('h2')
     for i, h in enumerate(headings, 1):
         h['id'] = f'part-{i}'
+    if page in EXAMPLES:
+        # Number the original headings first so published bookmarks remain stable.
+        feature, variants = EXAMPLES[page]
+        example = variants[lang]
+        steps = ''.join(f'<li>{escape(step)}</li>' for step in example.steps)
+        markup = (f'<h2 id="worked-example">{escape(example.heading)}</h2><ol>{steps}</ol>'
+                  f'<p><a href="{base}{feature}/">{escape(example.link)}</a></p>')
+        section.select_one('.tip').insert_before(BeautifulSoup(markup, 'html.parser'))
+        headings = section.select('h2')
+        schema = soup.main.select_one('script[type="application/ld+json"]')
+        data = json.loads(schema.string)
+        data['description'] = example.description
+        schema.string = json.dumps(data, ensure_ascii=False)
     follow = FOLLOW[page[len('guide-'):]]
     headings[-1].insert_before(BeautifulSoup(action(ui, titles[follow], base+'tutorials/#how-'+follow), 'html.parser'))
     banner = f"""<div class="ob-frame"><div class="ob-main lk-article-top">
@@ -291,7 +310,7 @@ def render_learn(root, languages, guides):
             soup = BeautifulSoup('<main '+main+'</main>', 'html.parser')
             before = before.replace('</head>', SCRIPTS + '\n</head>')
             if page.startswith('guide-'):
-                body = article(soup, page, ui, base, titles)
+                body = article(soup, page, ui, base, titles, lang)
                 body += str(soup.main.select_one('script[type="application/ld+json"]'))
                 kind = 'article'
             else:
@@ -306,7 +325,7 @@ def render_learn(root, languages, guides):
                 elif page == 'scenarios':
                     content = stories(soup, ui, names, directory)
                 elif page == 'guides':
-                    content = guide_index(soup, ui, names)
+                    content = guide_index(soup, ui, names, lang)
                 else:
                     content = updates(soup, ui, base)
                 empty = (f'<p id="lk-empty" hidden>{ui["none"]} <a href="{base}support/">{ui["support"]} ↗</a></p>'
