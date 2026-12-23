@@ -3,6 +3,7 @@ from bs4 import BeautifulSoup
 from check_features import check_all as check_features
 from check_learn import check_learn
 from check_focus import check_all as check_focus
+from check_discovery import check_all as check_discovery
 
 ROOT=Path(__file__).resolve().parents[1]
 required={'mega-features':{'features.html','smart-sharing.html','decide-together.html','trips.html',
@@ -134,3 +135,4 @@ print('PASS: five-language navigation, four tabs, Orbit, app screenshots, homepa
 check_features()
 check_learn()
 check_focus()
+check_discovery()

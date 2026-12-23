@@ -20,7 +20,7 @@ def localize_structured(soup, locale, canonical):
             script.string = json.dumps(data, ensure_ascii=False)
         elif kind == 'MobileApplication':
             data['description'] = soup.find('meta', attrs={'name': 'description'})['content']
-            data['inLanguage'] = locale
+            data['inLanguage'] = ['en', 'ar']
             data['url'] = canonical
             script.string = json.dumps(data, ensure_ascii=False)
         elif kind == 'FAQPage':

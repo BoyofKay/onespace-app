@@ -14,7 +14,6 @@ CHECKS = {
     "/guides/": "/guides/",
     "/tutorials/": "/tutorials/",
     "/features/": "/features/",
-    "/join/": "/join/",
     "/ar/privacy/": "/ar/privacy/",
     "/es/faq/": "/es/faq/",
     "/fr/terms/": "/fr/terms/",
@@ -24,7 +23,7 @@ CHECKS = {
 }
 LEGACY = {"/privacy.html": "/privacy/", "/terms.html": "/terms/",
           "/delete-account.html": "/delete-account/", "/faq.html": "/faq/",
-          "/join.html": "/join/", "/confirm.html": "/confirm/",
+          "/confirm.html": "/confirm/",
           "/unsubscribe.html": "/unsubscribe/"}
 
 
@@ -74,6 +73,23 @@ for old, new in LEGACY.items():
     except Exception as error:
         failures.append(f"{old}: {type(error).__name__}: {error}")
 
+# Old signup and Share Kit links have been retired. Both spellings should
+# keep campaign parameters and take visitors to the localized store badges.
+retired = 0
+for prefix in ("/", "/ar/", "/es/", "/fr/", "/de/"):
+    for slug in ("join/", "join.html", "share-kit/", "share-kit.html"):
+        path = prefix + slug
+        try:
+            status, html = get(path)
+            head = Head()
+            head.feed(html)
+            expected = "location.replace('" + prefix + "'+location.search+'#get-the-app')"
+            if status != 200 or not head.noindex or head.canonical != ROOT + prefix or expected not in html:
+                failures.append(f"{path}: incorrect retirement redirect, indexing or canonical")
+            retired += 1
+        except Exception as error:
+            failures.append(f"{path}: {type(error).__name__}: {error}")
+
 for path in ("/assets/os.css", "/assets/os.js"):
     try:
         status, _ = get(path)
@@ -86,4 +102,4 @@ if failures:
     for item in failures:
         print("FAIL:", item, file=sys.stderr)
     raise SystemExit(1)
-print(f"PASS: {len(CHECKS)} live clean routes, {len(LEGACY)} legacy routes, and 2 assets")
+print(f"PASS: {len(CHECKS)} live clean routes, {len(LEGACY)} legacy routes, {retired} retired routes and 2 assets")
