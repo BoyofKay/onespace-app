@@ -1,0 +1,65 @@
+<svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<symbol viewBox="0 0 24 24" id="i-arr"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-ext"><path d="m6 18 12-12M7 6h11v11"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-down"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-back"><path d="m14 6-6 6 6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-next"><path d="m9 6 6 6-6 6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-caret"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-close"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-menu"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-search"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-solo"><circle cx="12" cy="7" r="4"/><path d="M4 21a8 7 0 0116 0Z"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-duo"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20a7 6 0 0114 0ZM15 4.2a3.5 3.5 0 010 6.5M17.5 14a6 6 0 014.5 6h-2"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-check"><path d="m4.5 12 5 5 10-11"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-plus"><path d="M4 12h16M12 4v16"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-globe"><circle r="10" cx="12" cy="12"/><ellipse rx="4.7" ry="10" cx="12" cy="12"/><path d="M2 12h20"/></symbol>
+<symbol viewBox="0 0 24 24" id="i-replay"><path d="M4 11a8 8 0 118 9.2A8.4 8.4 0 014.8 16M4 4v7h6"/></symbol>
+<symbol viewBox="0 0 32 32" id="i-spark"><path fill="currentColor" stroke="none" d="M16 0C19 12 20 13 32 16 20 19 19 20 16 32 13 20 12 19 0 16 12 13 13 12 16 0Z"/></symbol></svg>
+<section class="wrap" id="explorer" aria-labelledby="title">
+<h1 class="editorial-hero-title" id="title">%%title%%</h1>
+<div class="switcher qa-jump" role="tablist" aria-label="{{tablist}}">%%tabs%%</div>
+<section id="stage" role="tabpanel" tabindex="0" aria-labelledby="today">
+<div class="copy">
+<div class="audience" role="group" aria-label="{{audience}}">
+<button data-mode="0" aria-pressed="true"><svg aria-hidden="true"><use href="#i-solo"/></svg>%%solo%%</button>
+<button data-mode="1" aria-pressed="false"><svg aria-hidden="true"><use href="#i-duo"/></svg>%%duo%%</button></div>
+<div class="intro"><h2 id="benefit">%%headline%%</h2><p id="blurb">%%intro%%</p></div>
+<a class="pill" href="#directory" id="go">%%cta%% <svg aria-hidden="true"><use href="#i-down"/></svg></a>
+</div>
+<div class="scene">
+<div class="sky"></div>
+<svg class="trail" viewBox="0 0 700 470" fill="none" aria-hidden="true"><path d="M70 115C96 9 467 5 628 169S550 456 301 429C71 403-42 300 48 166" stroke="currentColor" stroke-dasharray="5 8" stroke-linecap="round" stroke-width="1.6"/></svg>
+<div class="mascot"><img id="orbit" width="512" height="512" src="/assets/orbit/wave.webp" fetchpriority="high" alt="{{orbit}}"></div>
+<div class="sparkles" aria-hidden="true"><svg aria-hidden="true"><use href="#i-spark"/></svg><svg aria-hidden="true"><use href="#i-spark"/></svg><svg aria-hidden="true"><use href="#i-spark"/></svg></div>
+<div class="peek" aria-label="{{sample}}" role="group"></div>
+</div>
+</section>
+</section>
+<section class="wrap" id="directory" aria-labelledby="find">
+<div class="dirTitle">
+<div><div class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg> {{directory}}</div>
+<h2 id="find">{{find}}</h2></div>
+<form role="search" id="lookup"><svg aria-hidden="true"><use href="#i-search"/></svg><input autocomplete="off" id="query" type="search" aria-label="{{search}}" placeholder="{{placeholder}}"><button type="reset" hidden aria-label="{{clear}}"><svg aria-hidden="true"><use href="#i-close"/></svg></button></form></div>
+<div id="filters" role="group" aria-label="{{filter}}"></div>
+<div id="count" role="status" class="sr"></div>
+<div id="results">%%tools%%</div>
+%%utilities%%
+</section>
+<section id="smart-share" class="wrap" aria-labelledby="save">
+<div class="story">
+<div class="eyebrow"><svg aria-hidden="true"><use href="#i-spark"/></svg>{{smart}}</div>
+<h2 id="save">{{placeTitle}}</h2>
+<p>{{placeCopy}}</p>
+<div id="shareControls"></div>
+<a href="%%root%%smart-sharing/" class="more">{{how}} <svg aria-hidden="true"><use href="#i-ext"/></svg></a>
+</div>
+<div class="atlas"><img loading="lazy" src="/assets/why/lisbon.webp" alt="{{mapAlt}}"><div class="place" aria-live="polite"></div></div>
+</section>
+<section class="wrap" id="get-the-app" aria-labelledby="download">
+<div class="friend"><img loading="lazy" src="/assets/orbit/orbit-pip-small.webp" alt="{{friends}}"></div>
+<div class="ready"><h2 id="download">{{cta}}</h2><p>{{ctaCopy}}</p>
+<div class="stores">%%badges%%</div>
+</div></section>
+<dialog id="detail" aria-labelledby="name"><div class="sheet"></div></dialog>
+<div class="sr" id="status" role="status"></div>
+<script type="application/json" id="explorer-data">%%data%%</script>

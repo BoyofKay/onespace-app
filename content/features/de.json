@@ -1,0 +1,418 @@
+{
+  "ui": {
+    "title": "Entdecke OneSpace.",
+    "tablist": "Tabs der App entdecken",
+    "tabs": [
+      "Heute",
+      "Planen",
+      "Verbinden",
+      "Bibliothek"
+    ],
+    "audience": "Beispiel auswählen",
+    "modes": [
+      "Für mich",
+      "Zu zweit"
+    ],
+    "headings": {
+      "today": [
+        [
+          "Dein Tag<br>auf einen Blick.",
+          "Sieh, was als Nächstes ansteht und was noch offen ist. Lege gleich eine Erinnerung an, bevor du es vergisst."
+        ],
+        [
+          "Was steht<br>heute an?",
+          "Neben deinen Aufgaben siehst du auch eure gemeinsamen Pläne. Wenn ihr getrennt lebt, prüfe vor einem Anruf beide Ortszeiten."
+        ]
+      ],
+      "plan": [
+        [
+          "Große Pläne.<br>Kleine Details.",
+          "Vergleiche Flüge, plane einen Geburtstag oder hake deine Aufgaben für die Woche ab. Probiere aus, welche Geschenke ins Budget passen."
+        ],
+        [
+          "Zusammen<br>planen.",
+          "Plant ihr zusammen einen Geburtstag? Sammelt Ideen, vergleicht Preise und schaut, was in euer Budget passt."
+        ]
+      ],
+      "connect": [
+        [
+          "Wie war<br>dein Tag?",
+          "Nimm dir einen Moment für dich. Wähle ein Gefühl und schreib ein paar Worte darüber, was deinen Tag geprägt hat."
+        ],
+        [
+          "Jeden Tag<br>etwas näher.",
+          "Schick eine Umarmung zwischen zwei Terminen, schreib einen Brief für später oder sammelt eure Lieblingslieder in einer Playlist."
+        ]
+      ],
+      "library": [
+        [
+          "Behalte, was<br>dir wichtig ist.",
+          "Erzähl die Geschichte hinter deinen Fotos. Speichere Notizen, Lieblingsorte und kleine Details, die du wiederfinden möchtest."
+        ],
+        [
+          "Eure Geschichte.<br>Zwei Stimmen.",
+          "Haltet eure Erlebnisse, Notizen und Lieblingsorte gemeinsam fest. Ergänze deine Sicht, solange die Details noch frisch sind."
+        ]
+      ]
+    },
+    "explore": [
+      "„Heute“ entdecken",
+      "„Planen“ entdecken",
+      "„Verbinden“ entdecken",
+      "Bibliothek entdecken"
+    ],
+    "orbit": "Orbit, die blaue Figur von OneSpace",
+    "sample": "Interaktives Beispiel",
+    "directory": "Alle Funktionen",
+    "find": "Finde, was du brauchst.",
+    "search": "Funktionen suchen",
+    "placeholder": "Geschenke, Flüge, Fotos …",
+    "clear": "Suche löschen",
+    "filter": "Funktionen filtern",
+    "all": "Alle",
+    "found": "Treffer",
+    "empty": "Keine passende Funktion gefunden",
+    "tryTab": "Wechsle den Tab oder durchsuche alle Funktionen.",
+    "trySearch": "Versuche es mit „Flüge“, „Geschenke“ oder „Fotos“.",
+    "showAll": "Alle Funktionen anzeigen",
+    "close": "Funktionsdetails schließen",
+    "any": "In jedem Tab",
+    "example": "Zum Beispiel",
+    "prev": "Vorige Funktion",
+    "next": "Nächste Funktion",
+    "links": [
+      "Alltag planen",
+      "Reiseplaner",
+      "Anlässe und Geschenke",
+      "Gemeinsame Aktivitäten",
+      "Getrennt leben",
+      "Fotos und Erinnerungsalben",
+      "Intelligent teilen",
+      "Gemeinsame Erlebnisse",
+      "OneSpace-Anleitungen",
+      "In Kontakt bleiben"
+    ],
+    "today": "Als Nächstes",
+    "clocks": "New York 9 Uhr · Lissabon 14 Uhr",
+    "caughtUp": "Alles erledigt",
+    "remaining": "Heute noch offen",
+    "soloTasks": [
+      "Fotos abholen",
+      "Pflanzen gießen"
+    ],
+    "duoTasks": [
+      "Torte abholen",
+      "Zu Hause anrufen"
+    ],
+    "taskTags": [
+      "Aufgabe",
+      "Erinnerung",
+      "Nur ich",
+      "Wir beide"
+    ],
+    "add": "Erinnerung anlegen",
+    "edit": "Erinnerung bearbeiten",
+    "cancel": "Erinnerung abbrechen",
+    "remind": "Erinnerung an",
+    "flowers": "Blumen abholen",
+    "when": "Heute um",
+    "save": "Erinnerung speichern",
+    "noAlert": "Probiere es aus. Du erhältst keine Benachrichtigung.",
+    "saved": "Erinnerung im Beispiel gespeichert.",
+    "done": "Als erledigt markiert",
+    "reopened": "Wieder offen",
+    "soloGifts": [
+      "Kunstdrucke",
+      "Plattenspieler",
+      "Neues Kochbuch"
+    ],
+    "duoGifts": [
+      "Fotobuch",
+      "Konzertkarten",
+      "Essen zu zweit"
+    ],
+    "soloBudget": [
+      "Geschenke",
+      "Mein Budget"
+    ],
+    "duoBudget": [
+      "Geburtstag",
+      "Unser Budget"
+    ],
+    "spent": "{sum} von {budget}",
+    "left": "{amount} übrig",
+    "over": "{amount} zu viel",
+    "tapGift": "Tippe auf ein Geschenk, um den Preis einzurechnen.",
+    "moods": [
+      "Sehr mies",
+      "Mies",
+      "Okay",
+      "Gut",
+      "Super"
+    ],
+    "prompts": [
+      "Was würde dir jetzt helfen?",
+      "Was war heute schwer?",
+      "Was ist dir heute aufgefallen?",
+      "Was hat dich zum Lächeln gebracht?",
+      "Woran möchtest du dich erinnern?"
+    ],
+    "notes": [
+      "Ich drück dich ganz fest.",
+      "Ich liebe dich in jeder Zeitzone.",
+      "Wie schön, dass es dich gibt."
+    ],
+    "entry": "Heute",
+    "journal": "Gefühlstagebuch",
+    "local": "Nur in diesem Beispiel gespeichert.",
+    "chooseAgain": "Anderes Gefühl wählen",
+    "feel": "Wie geht’s dir?",
+    "choose": "Welches Gesicht passt zu deinem Tag?",
+    "log": "Gefühl speichern",
+    "withLove": "Von Herzen",
+    "littleLove": "Ein bisschen Liebe",
+    "gesture": "Vorschau der Geste",
+    "message": "Nachricht auswählen",
+    "noMessage": "Nur ein Beispiel. Es wurde keine Nachricht verschickt.",
+    "again": "Andere Geste testen",
+    "shuffle": "Geste ändern",
+    "preview": "Geste ansehen",
+    "soloMemories": [
+      [
+        "Sonntagsruhe",
+        "Ein Platz am Fenster, ein neues Notizbuch und eine Stunde für mich."
+      ],
+      [
+        "Gepresste Blumen",
+        "Die habe ich in meinem Lieblingsbuch entdeckt."
+      ],
+      [
+        "Sternennacht",
+        "Die erste Nacht der Reise. Ich konnte die ganze Bucht sehen."
+      ]
+    ],
+    "duoMemories": [
+      [
+        "Abendrot",
+        "Auf halbem Heimweg sind wir noch mal umgekehrt, um den Sonnenuntergang zu sehen."
+      ],
+      [
+        "Unser Stammcafé",
+        "Zwei Kaffee, ein Croissant und der Plan, jeden Sonntag wiederzukommen."
+      ],
+      [
+        "Sternenhimmel",
+        "Wir sind geblieben, bis uns die Hände kalt wurden."
+      ]
+    ],
+    "memory": "Erinnerungen",
+    "prevMemory": "Vorige Erinnerung",
+    "nextMemory": "Nächste Erinnerung",
+    "smart": "Intelligent teilen",
+    "placeTitle": "Da willst du<br>unbedingt hin?",
+    "placeCopy": "Teile den Ort aus deiner Karten-App mit OneSpace. Speichere ihn für später und plane deine Reise, wenn es so weit ist.",
+    "how": "So funktioniert „Intelligent teilen“",
+    "mapAlt": "Eine Straßenbahn und ein Aussichtspunkt in Lissabon auf einem gefalteten Stadtplan",
+    "alfama": "Aussichtspunkt in Alfama",
+    "sub": [
+      "Karte · Lissabon, Portugal",
+      "Unsere Orte · Wunschliste",
+      "Lissabon · Tag 1"
+    ],
+    "action": [
+      "In „Unsere Orte“ speichern",
+      "Zur Lissabon-Reise hinzufügen",
+      "Noch mal testen"
+    ],
+    "reset": "Beispiel zurücksetzen",
+    "cta": "Dein eigener Raum.",
+    "ctaCopy": "Organisiere deinen Alltag für dich. Lade deinen Partner ein, wann immer du möchtest.",
+    "friends": "Orbit und Pip blättern in ihrem Erinnerungsalbum"
+  },
+  "tools": {
+    "day": {
+      "title": "Dein Tag",
+      "summary": "Sieh auf einen Blick, was heute ansteht.",
+      "details": "Unter „Als Nächstes“ findest du anstehende Termine, Erinnerungen und Aufgaben. Schau nach, wann dein nächster Termin beginnt, oder öffne eine Erinnerung für mehr Details.",
+      "example": "Dein Zug fährt um sechs. Gleich daneben steht die Erinnerung, die Fahrkarten abzuholen.",
+      "path": "Als Nächstes",
+      "keywords": "zeitplan tagesplan agenda tag täglich tagesübersicht morgen kalender veranstaltungen termine aufgaben"
+    },
+    "attention": {
+      "title": "Offene Punkte",
+      "summary": "Finde überfällige Aufgaben und offene Entscheidungen.",
+      "details": "Hier siehst du, welche Aufgaben noch offen sind, welche Erinnerung du verpasst hast und wo deine Meinung gefragt ist. Öffne einen Eintrag und mach dort weiter, wo du aufgehört hast.",
+      "example": "Dein Partner hat ein zweites Hotel vorgeschlagen. Öffne den Vergleich und zeig, welches dir besser gefällt.",
+      "path": "Offene Punkte",
+      "keywords": "überfällig verpasst fällig antwort ausstehend offen entscheiden entscheidung abstimmen erledigen"
+    },
+    "cities": {
+      "title": "Uhrzeit und Wetter",
+      "summary": "Seht beide Ortszeiten, wenn ihr getrennt lebt.",
+      "details": "Wohnt ihr in verschiedenen Städten? Vor einem Anruf siehst du gleich, wie spät es bei euch beiden ist. Auf Wunsch kannst du auch das Wetter vor Ort einblenden.",
+      "example": "In New York ist Mittag, in Lissabon schon früher Abend. Bis zum Abendessen bleibt noch Zeit für einen Videoanruf.",
+      "path": "Ortszeiten",
+      "keywords": "zeitzone zeitzonen städte fernbeziehung distanz entfernung wetter vorhersage anruf partner uhrzeit"
+    },
+    "quick-add": {
+      "title": "Schnell hinzufügen",
+      "summary": "Halte Ideen über das Plus in der Mitte fest, egal in welchem Tab.",
+      "details": "Wähle aus, was du anlegen möchtest, etwa eine Erinnerung, eine Notiz oder einen Termin. Ergänze die Details und prüfe vor dem Speichern, wer den Eintrag sehen kann.",
+      "example": "Im Buchladen entdeckst du das perfekte Geburtstagsgeschenk. Speichere die Idee gleich unter „Nur ich“.",
+      "path": "+",
+      "keywords": "neu erstellen schnell hinzufügen plus geschenk eintrag aufgabe notiz termin schnellauswahl erfassen"
+    },
+    "calendar": {
+      "title": "Kalender",
+      "summary": "Behalte Termine, freie Tage und Feiertage im Blick.",
+      "details": "Schau dir einen Tag im Detail an oder verschaffe dir einen Überblick über die Woche. Trage Termine für dich ein oder teile sie mit deinem Partner.",
+      "example": "Halte dir den Vormittag frei und finde eine Zeit, zu der ihr beide zusammen essen gehen könnt.",
+      "path": "Kalender",
+      "keywords": "zeitplan agenda urlaub feiertage freie tage arbeit geburtstag termine datum woche"
+    },
+    "lists": {
+      "title": "Aufgabenlisten",
+      "summary": "Teile große Vorhaben in Schritte auf und hake sie ab.",
+      "details": "Lege für jedes Vorhaben eine Liste an. Wenn ihr sie teilt, seht ihr beide, was schon erledigt ist und was noch fehlt.",
+      "example": "Hake am Umzugstag nach und nach ab, was erledigt ist. Schlüssel abholen, Kartons einladen, Zählerstand ablesen.",
+      "path": "Aufgabenlisten",
+      "keywords": "checkliste checklisten aufgaben einkaufen einkaufsliste haushalt todo to do erledigungen"
+    },
+    "reminders": {
+      "title": "Erinnerungen",
+      "summary": "Lass dich einmalig oder regelmäßig erinnern.",
+      "details": "Lege fest, wann du erinnert werden möchtest. Für wiederkehrende Aufgaben kannst du die Erinnerung zum Beispiel jede Woche oder jeden Monat wiederholen.",
+      "example": "Jeden Sonntag die Pflanzen gießen, einmal einen Termin für die Vorsorge vereinbaren.",
+      "path": "Erinnerungen",
+      "keywords": "wecker alarm wiederkehrend wiederholen wiederholung aufgabe hinweis benachrichtigung mitteilungen routine"
+    },
+    "activities": {
+      "title": "Aktivitäten",
+      "summary": "Vergleicht Optionen und entscheidet gemeinsam.",
+      "details": "Speichert Links und Preise zusammen. Vergleicht die Details, besprecht Vor- und Nachteile und haltet die Entscheidung samt den nächsten Schritten fest.",
+      "example": "Ein Sofa passt besser ins Zimmer, das andere ist schneller lieferbar. Vor der Entscheidung könnt ihr beide eure Meinung dazu abgeben.",
+      "path": "Aktivitäten",
+      "keywords": "optionen auswahl vergleichen vergleich preis entscheiden entscheidungen gemeinsam zusammenarbeit projekt budget"
+    },
+    "trips": {
+      "title": "Reisen",
+      "summary": "Halte Flüge, Buchungen und Packlisten zusammen.",
+      "details": "Sammle passende Flüge mit den Preisen, die du gefunden hast. Plane den Reiseverlauf und speichere die Unterlagen direkt bei der Reise.",
+      "example": "Öffne deine Lissabon-Reise, prüfe die Ankunftszeit, ruf die Hotelbestätigung auf und hake den Adapter auf der Packliste ab.",
+      "path": "Reisen",
+      "keywords": "ferien urlaub reise reiseplan route flug flüge fluege packen packliste tickets reisepass hotel dokumente buchungen"
+    },
+    "occasions": {
+      "title": "Anlässe",
+      "summary": "Sammle Geschenkideen und behalte dein Budget im Blick.",
+      "details": "Plane einen Geburtstag oder Jahrestag. Vergleiche Geschenke, trage die Kosten ein und behalte Lieferungen im Blick. Mit „Nur ich“ bleibt die Überraschung geheim.",
+      "example": "Von deinen 80 $ hast du schon 35 $ ausgegeben. Für Blumen und eine Karte bleiben noch 45 $.",
+      "path": "Anlässe",
+      "keywords": "geschenk geschenke überraschung budget kosten feier party feiertage wunschliste geburtstag geburtstage jahrestag jubiläum lieferung ausgaben"
+    },
+    "letters": {
+      "title": "Briefe",
+      "summary": "Schreib heute und bestimme, wann dein Brief geöffnet werden kann.",
+      "details": "Dein Entwurf bleibt privat, bis du ihn abschickst. Wähle ein Datum, ab dem dein Partner den Brief lesen kann.",
+      "example": "Schreib vor der Abreise ein paar Zeilen, die dein Partner am ersten Morgen in der Ferne öffnen kann.",
+      "path": "Briefe",
+      "keywords": "nachricht post datum später senden verschicken zeitversetzt liebe liebesbrief entwurf"
+    },
+    "gestures": {
+      "title": "Ein bisschen Liebe",
+      "summary": "Schick eine Umarmung oder ein paar liebe Worte. Einfach so.",
+      "details": "Wähle eine Geste, finde deine eigenen Worte und schick sie deinem Partner. Im Verlauf könnt ihr diese kleinen Momente wieder aufleben lassen.",
+      "example": "Vor dem Vorstellungsgespräch noch schnell ein „Du schaffst das!“ schicken.",
+      "path": "Ein bisschen Liebe",
+      "keywords": "herz liebe umarmung denke an dich kuss geste liebesgeste überraschung"
+    },
+    "checkins": {
+      "title": "Täglicher Austausch",
+      "summary": "Nehmt euch Zeit, einander nach dem Tag zu fragen.",
+      "details": "Frag nach, wie es deinem Partner geht, auch wenn eure Tagesabläufe ganz verschieden sind. Lies die Antwort, sobald du Zeit hast.",
+      "example": "Heute Spätschicht? Antworte in der Pause und redet beim Frühstück weiter.",
+      "path": "Täglicher Austausch",
+      "keywords": "gefühl check-in check in täglich frage antwort partner routine nachfragen"
+    },
+    "journal": {
+      "title": "Gefühlstagebuch",
+      "summary": "Halte fest, wie du dich fühlst und wie dein Tag war.",
+      "details": "Wähle die Stimmung, die gerade zu dir passt. Schreib auf, was dahintersteckt, und lies später in deinen früheren Einträgen.",
+      "example": "Nach einem schwierigen Vormittag hat dir ein Spaziergang gutgetan. Notiere, was dir geholfen hat.",
+      "path": "Tagebuch",
+      "keywords": "tagebuch stimmung protokoll privat rückblick täglich gefühle emotionen"
+    },
+    "experiences": {
+      "title": "Gemeinsame Erlebnisse",
+      "summary": "Sammle Filme, Musik, Bücher und Ausflugsideen.",
+      "details": "Speichere Titel und Links von verschiedenen Plattformen in einer Sammlung. Zu zweit könnt ihr eure Favoriten vergleichen und eigene Bewertungen abgeben.",
+      "example": "Du merkst dir am Dienstag einen Film vor. Am Freitag siehst du, ob ihr beide Lust darauf habt.",
+      "path": "Gemeinsame Erlebnisse",
+      "keywords": "filme musik songs lieder playlist wiedergabeliste tv merkliste watchlist streaming serien spiele restaurants bücher bewertungen favoriten empfehlungen"
+    },
+    "scrapbooks": {
+      "title": "Erinnerungsalben",
+      "summary": "Gestalte ein Album aus Fotos und eigenen Texten.",
+      "details": "Wähle eine Vorlage, füge Fotos ein und erzähle, was du erlebt hast. Ergänze weitere Seiten und exportiere das fertige Album als PDF.",
+      "example": "Setze das erste und das letzte Foto aus Lissabon nebeneinander und erzähle, was dich auf der Reise am meisten überrascht hat.",
+      "path": "Erinnerungsalben",
+      "keywords": "fotos bilder album alben fotobuch vorlagen layout pdf gestaltung bildunterschriften erinnerungen"
+    },
+    "selfies": {
+      "title": "Selfie-Kalender",
+      "summary": "Finde deine Alltagsfotos über das Datum wieder.",
+      "details": "Speichere ein Selfie zu einem bestimmten Tag. Blättere später durch den Kalender und entdecke die kleinen Momente zwischen den großen Ereignissen wieder.",
+      "example": "Schau dir den ersten Tag in deiner neuen Wohnung an, als die Kartons noch alle zu waren.",
+      "path": "Selfie-Kalender",
+      "keywords": "kamera täglich fotos selfies bilder datum verlauf rückblick"
+    },
+    "memories": {
+      "title": "Erinnerungen in Bildern",
+      "summary": "Bewahre zu jedem Foto die Geschichte dahinter auf.",
+      "details": "Gib dem Moment einen Titel und schreib ein paar Zeilen dazu, solange er noch frisch ist. Entscheide, ob du ihn für dich behältst oder mit deinem Partner teilst.",
+      "example": "Zwei Tassen auf einem Foto erzählen davon, wie ihr den Zug verpasst und euer Lieblingscafé gefunden habt.",
+      "path": "Erinnerungen in Bildern",
+      "keywords": "bilder fotos geschichte album geschichten tagebuch momente"
+    },
+    "notes": {
+      "title": "Notizen",
+      "summary": "Halte Ideen, Quellen und kleine Details fest.",
+      "details": "Schreib etwas für dich auf oder teile eine Notiz, die ihr beide bearbeiten könnt. Über die Suche findest du sie wieder, sobald du sie brauchst.",
+      "example": "Schreib direkt zum Rezept, wie viel Zitrone du beim letzten Mal verwendet hast.",
+      "path": "Notizen",
+      "keywords": "text schreiben privat ideen liste ändern bearbeiten gemeinsam zusammenarbeit suche"
+    },
+    "places": {
+      "title": "Unsere Orte",
+      "summary": "Sieh deine Lieblingsorte und Wunschziele auf der Karte.",
+      "details": "Speichere künftige Ziele auf deiner Wunschliste und markiere besuchte Orte mit „Schon dort gewesen“. Auf der Karte siehst du, was in der Nähe liegt.",
+      "example": "Speichere einen Aussichtspunkt in Lissabon aus deiner Karten-App. Sobald der Reisetermin steht, fügst du ihn deinem Reiseplan hinzu.",
+      "path": "Unsere Orte",
+      "keywords": "karten maps standort pin gespeichert wunschliste besucht favoriten restaurant café reise"
+    },
+    "contacts": {
+      "title": "Kontaktkarten",
+      "summary": "Finde wichtige Nummern und Dienstleister schnell wieder.",
+      "details": "Speichere Namen und Kontaktdaten, die du später noch brauchen könntest. Teile die Karte mit deinem Partner, wenn ihr beide den Kontakt nutzt.",
+      "example": "Ihr wisst beide, wer zuletzt die Spüle repariert hat und unter welcher Nummer ihr den Betrieb erreicht.",
+      "path": "Kontaktkarten",
+      "keywords": "telefon telefonnummern kontakte dienstleistungen dienstleister details adresse reparatur firma"
+    },
+    "counters": {
+      "title": "Zähler",
+      "summary": "Zähle die Tage bis zu einem Datum oder seitdem.",
+      "details": "Freu dich auf kommende Ereignisse und schau auf der Zeitleiste zurück auf das, was du schon erlebt hast.",
+      "example": "Sieh auf einen Blick, wie viele Tage bis zur nächsten Reise bleiben und wie viele Jahre seit der ersten vergangen sind.",
+      "path": "Zähler",
+      "keywords": "jahrestag datum meilenstein countdown tage zeitleiste dauer geburtstag zeit"
+    },
+    "sort": {
+      "title": "Zum Sortieren",
+      "summary": "Speichere einen Link jetzt und ordne ihn später ein.",
+      "details": "Geh in Ruhe durch, was du unterwegs gespeichert hast. Prüfe die Details und entscheide, wohin der jeweilige Eintrag gehört.",
+      "example": "Der Link von heute Mittag führt zu einem Hotel. Verschiebe ihn in die Reise, die du gerade planst.",
+      "path": "Zum Sortieren",
+      "keywords": "eingang organisieren unsortiert gespeichert intelligent teilen links sortieren später"
+    }
+  }
+}
