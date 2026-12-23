@@ -4,7 +4,7 @@ from html import escape
 import json
 
 from bs4 import BeautifulSoup
-from learn_copy import labels
+from learn_copy import LOCALES, labels
 from tutorial_refresh import refresh_tutorials
 
 # Page, directory icon, Orbit pose, floating objects.
@@ -37,6 +37,87 @@ FOLLOW = {
 GUIDE_GROUPS = ('apart', 'together', 'solo', 'together', 'apart', 'apart', 'apart',
                 'apart', 'together', 'together', 'together', 'together', 'together')
 GUIDE_ICONS = 'letters checklist inbox event trips time hug photo tasks compare filmnight budget scrapbook'.split()
+
+# Shared by tutorials and feature details. Describe the actual capture in the reader's language.
+SCREEN_TEXT = {
+    'quick-add': (
+        'Quick add offers reminders, tasks, events, notes and letters.',
+        'تتيح الإضافة السريعة إنشاء تذكيرات ومهام ومواعيد وملاحظات ورسائل.',
+        'El menú rápido permite añadir recordatorios, tareas, eventos, notas y cartas.',
+        'Le menu d’ajout rapide propose des rappels, des tâches, des événements, des notes et des lettres.',
+        'Über die Schnellauswahl lassen sich Erinnerungen, Aufgaben, Termine, Notizen und Briefe anlegen.'),
+    'checklist': (
+        'Three of five items are checked off the shopping list.',
+        'شُطبت ثلاثة أصناف من أصل خمسة في قائمة التسوق.',
+        'Tres de los cinco artículos de la lista de la compra están marcados.',
+        'Trois articles sur cinq sont cochés sur la liste de courses.',
+        'Drei von fünf Einträgen auf der Einkaufsliste sind abgehakt.'),
+    'activity': (
+        'Two weekend classes to compare and two steps left to complete.',
+        'خياران لدورة في عطلة نهاية الأسبوع وخطوتان متبقيتان.',
+        'Dos cursos de fin de semana para comparar y dos pasos pendientes.',
+        'Deux ateliers du week-end à comparer et deux étapes à terminer.',
+        'Zwei Wochenendkurse zum Vergleichen und zwei offene Schritte.'),
+    'trip': (
+        'Lisbon bookings include flights, a guesthouse and dinner by the river.',
+        'حجوزات رحلة لشبونة تشمل الطيران وبيت ضيافة وعشاءً على ضفة النهر.',
+        'Las reservas de Lisboa incluyen vuelos, alojamiento y una cena junto al río.',
+        'Les réservations à Lisbonne incluent les vols, une maison d’hôtes et un dîner au bord du fleuve.',
+        'Buchungen für Lissabon mit Flügen, Pension und Abendessen am Fluss.'),
+    'gift': (
+        'A dinner budget with two gift ideas, flowers for $18 or a printed keepsake for $12.',
+        'ميزانية عشاء مع فكرتين لهدية، زهور بسعر ١٨ دولارًا أو تذكار مطبوع بسعر ١٢ دولارًا.',
+        'Presupuesto para una cena con dos ideas de regalo, flores por 18 dólares o un recuerdo impreso por 12.',
+        'Budget du dîner avec deux idées de cadeau, des fleurs à 18 dollars ou un souvenir imprimé à 12 dollars.',
+        'Budget fürs Abendessen mit zwei Geschenkideen, Blumen für 18 Dollar oder ein Andenken für 12 Dollar.'),
+    'connect': (
+        'Connect shows the letter inbox, drafts and five mood choices.',
+        'يعرض تبويب «تواصل» الرسائل الواردة والمسودات وخمسة خيارات للتعبير عن المشاعر.',
+        'Conectar muestra las cartas recibidas, los borradores y cinco estados de ánimo.',
+        'Connexion affiche les lettres reçues, les brouillons et cinq choix d’humeur.',
+        'Posteingang für Briefe, Entwürfe und fünf Stimmungen zur Auswahl.'),
+    'gesture': (
+        'A heart with a love note about languages and time zones.',
+        'قلب مع رسالة حب عن اختلاف اللغات والمناطق الزمنية.',
+        'Un corazón con una nota de amor sobre idiomas y husos horarios.',
+        'Un cœur et un mot d’amour sur les langues et les fuseaux horaires.',
+        'Ein Herz mit einer Liebesbotschaft über Sprachen und Zeitzonen.'),
+    'shared': (
+        'Shared collections for films, TV shows, music, books and games.',
+        'مجموعات مشتركة للأفلام والمسلسلات والموسيقى والكتب والألعاب.',
+        'Colecciones compartidas de películas, series, música, libros y juegos.',
+        'Collections partagées de films, séries, musique, livres et jeux.',
+        'Gemeinsame Sammlungen für Filme, Serien, Musik, Bücher und Spiele.'),
+    'library': (
+        'The Library groups memories, notes, places, contact cards, counters and items to sort.',
+        'تضم المكتبة الذكريات والملاحظات والأماكن وبطاقات التواصل والعدّادات وعناصر للفرز.',
+        'La biblioteca reúne recuerdos, notas, lugares, contactos, contadores y elementos por clasificar.',
+        'La bibliothèque regroupe souvenirs, notes, lieux, fiches de contact, compteurs et éléments à trier.',
+        'Die Bibliothek zeigt Erinnerungen, Notizen, Orte, Kontaktkarten, Zähler und unsortierte Einträge.'),
+    'scrapbook': (
+        'Scrapbook layouts for love letters, a first date and a night out.',
+        'قوالب ألبوم لرسائل الحب واللقاء الأول وأمسية لشخصين.',
+        'Plantillas de álbum para cartas de amor, una primera cita y una noche en pareja.',
+        'Modèles d’album pour des lettres d’amour, un premier rendez-vous et une soirée à deux.',
+        'Albumvorlagen für Liebesbriefe, das erste Date und einen Abend zu zweit.'),
+    'counter': (
+        'A shared countdown shows two days until Lisbon.',
+        'عدّاد مشترك يبيّن أن يومين يفصلانكما عن رحلة لشبونة.',
+        'La cuenta atrás compartida indica que faltan dos días para viajar a Lisboa.',
+        'Le compte à rebours partagé affiche deux jours avant le départ pour Lisbonne.',
+        'Der gemeinsame Countdown zeigt noch zwei Tage bis zur Reise nach Lissabon.'),
+    'place': (
+        'A lookout in Lisbon is selected from the wish list for a trip.',
+        'اختيرت نقطة تَطلّ على لشبونة من قائمة الأمنيات للتخطيط لرحلة.',
+        'Un mirador de Lisboa seleccionado de la lista de deseos para un viaje.',
+        'Un belvédère de Lisbonne choisi dans la liste d’envies pour un voyage.',
+        'Ein Aussichtspunkt in Lissabon ist von der Wunschliste für eine Reise ausgewählt.'),
+}
+
+
+def screen_alt(asset, lang):
+    key = asset.rsplit('/', 1)[-1].split('.')[0]
+    return escape(SCREEN_TEXT[key][LOCALES.index(lang)])
 
 
 def art(icon, cls=''):
@@ -99,7 +180,7 @@ def action(ui, title, href):
             f'<b>{escape(title)}</b></span><span aria-hidden="true">↗</span></a>')
 
 
-def references(soup, ui, tutorials):
+def references(soup, ui, tutorials, lang):
     groups = soup.main.select('.faq-group')
     if tutorials:
         for heading in groups:
@@ -115,14 +196,12 @@ def references(soup, ui, tutorials):
             summary.attrs.pop('data-i18n', None)
             summary.insert(0, BeautifulSoup(art(icon), 'html.parser').img)
             # The earlier recordings show retired navigation. Match these steps to the current app.
-            screens = {'quick-add': 'quick-add', 'gesture': 'gesture', 'activity': 'activity',
-                       'trip': 'trip', 'counter': 'counter', 'place': 'place'}
-            if key in screens:
+            if key in ('quick-add', 'gesture', 'activity', 'trip', 'counter', 'place'):
                 frame = entry.select_one('.device')
                 block = frame.parent
                 block.attrs = {'class': 'lk-show'}
                 block.ol.attrs.pop('style', None)
-                img = f'<img src="/assets/app/focus/{screens[key]}.webp" alt="" loading="lazy">'
+                img = f'<img src="/assets/app/focus/{key}.webp" alt="{screen_alt(key, lang)}" loading="lazy">'
                 frame.replace_with(BeautifulSoup(img, 'html.parser').img)
     body = ''.join(str(h) + str(h.find_next_sibling()) for h in groups)
     output = ('<div class="with-toc lk-references">' + contents(ui, groups)
@@ -221,9 +300,9 @@ def render_learn(root, languages, guides):
                     refresh_tutorials(soup, lang)
                     titles = {key: d.summary.get_text(' ', strip=True) for key, d in
                               zip(TUTORIALS, soup.select('details[data-faq]'), strict=True)}
-                    content = references(soup, ui, True)
+                    content = references(soup, ui, True, lang)
                 elif page == 'faq':
-                    content = references(soup, ui, False) + str(soup.main.select_one('script[type="application/ld+json"]'))
+                    content = references(soup, ui, False, lang) + str(soup.main.select_one('script[type="application/ld+json"]'))
                 elif page == 'scenarios':
                     content = stories(soup, ui, names, directory)
                 elif page == 'guides':

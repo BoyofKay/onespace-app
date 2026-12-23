@@ -8,7 +8,7 @@ from bs4 import BeautifulSoup
 from feature_explorer import TABS
 from focus_copy import copy_for, labels
 from focus_demo import demo
-from learn_pages import download_block
+from learn_pages import download_block, screen_alt
 
 # Existing URL, its primary feature, illustration, walkthrough and two related pages.
 FOCUS = {
@@ -91,7 +91,7 @@ def render_focus(root, languages):
             shot = ''
             if key in SHOTS:
                 asset, focus = SHOTS[key]
-                shot = (f'<div class="fx-capture"><img loading="lazy" alt="" src="/assets/app/{asset}" '
+                shot = (f'<div class="fx-capture"><img loading="lazy" alt="{screen_alt(asset, lang)}" src="/assets/app/{asset}" '
                         f'style="object-position:50% {focus}%"></div>')
             return f"""<article id="{key}" class="fx-feature{'' if shot else ' fx-small'}">
                 <div class="fx-text">

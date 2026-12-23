@@ -183,6 +183,14 @@ def head(page, title, title_ar, desc, desc_ar=''):
         link('index.html#get-the-app','Get the app','حمّل التطبيق')
     ]
     home = page == 'index.html'
+    # Existing printed and campaign links used the removed home pricing section.
+    # Resolve before analytics, preserving campaign attribution and locale.
+    pricing = '''<script id="legacy-pricing">
+if (location.hash === '#plans') {
+  var localeRoot = location.pathname.match(/^[/](?:(?:ar|fr|es|de)[/])?/)[0];
+  location.replace(localeRoot + 'faq/' + location.search + '#subscriptions-price');
+}
+</script>''' if home else ''
     why = page == 'compare.html'
     explorer = page == 'features.html'
     audience = page in ('long-distance.html', 'living-together.html', 'on-my-own.html')
@@ -207,7 +215,7 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <html lang="en" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1">{pricing}
 <meta name="apple-itunes-app" content="app-id={APP_STORE_ID}">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
@@ -1291,7 +1299,7 @@ def page_index():
     chips = ''.join(f'<span class="chip">{i} {T(e, a)}</span>' for i, e, a in marquee_items)
     app_ld = {'@context': 'https://schema.org', '@type': 'MobileApplication', 'name': 'OneSpace', 'operatingSystem': 'Android, iOS',
               'applicationCategory': 'LifestyleApplication', 'description': description,
-              'inLanguage': 'en', 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
+              'inLanguage': ['en', 'ar'], 'url': BASE, 'downloadUrl': [PLAY_URL, APP_STORE_URL], 'installUrl': [PLAY_URL, APP_STORE_URL]}
     def label(key, tag='span', cls=''):
         return T(*HOME[key][:2], tag, cls)
 
@@ -1854,8 +1862,29 @@ def guide_page(g):
     for st, st_ar, tips in g['sections'] + [(*heading, tips) for heading, tips in GUIDE_MORE.get(g['slug'], [])]:
         body += f'{T(st, st_ar, "h2")}<ol>{"".join(f"<li>{T(x, y)}</li>" for x, y in tips)}</ol>'
     ld = {'@context': 'https://schema.org', '@type': 'Article', 'headline': t_en, 'description': g['desc'][0], 'inLanguage': 'en',
-          'publisher': {'@type': 'Organization', 'name': 'OneSpace'}, 'datePublished': '2026-11-16', 'mainEntityOfPage': BASE + g['slug']}
-    others = ''.join(f'<li><a href="{o["slug"]}">{T(o["title"][0], o["title"][1])}</a></li>' for o in [other for other in GUIDES if other is not g][:4])
+          'publisher': {'@type': 'Organization', 'name': 'OneSpace'}, 'mainEntityOfPage': BASE + g['slug']}
+    # Match topics independently of the translated titles or guide index order.
+    topics = {
+        'long-distance-ideas': {'apart', 'time', 'connection', 'dates'},
+        'mental-load': {'home', 'routines', 'decisions', 'communication'},
+        'one-place-for-everything': {'planning', 'routines', 'home', 'memories'},
+        'anniversary-planning': {'celebrations', 'planning', 'dates', 'memories'},
+        'reunion-trip-checklist': {'apart', 'time', 'planning', 'budget'},
+        'time-zone-routines': {'apart', 'time', 'routines', 'communication'},
+        'difficult-conversations-apart': {'apart', 'connection', 'communication', 'decisions'},
+        'family-moments-across-distance': {'apart', 'connection', 'memories', 'celebrations'},
+        'recurring-home-checklists': {'home', 'planning', 'routines'},
+        'choose-big-purchases-together': {'home', 'decisions', 'budget', 'planning'},
+        'date-night-at-home': {'home', 'dates', 'connection', 'celebrations'},
+        'surprise-budgets': {'celebrations', 'budget', 'planning', 'dates'},
+        'photo-scrapbook-story': {'memories', 'celebrations', 'connection', 'dates'},
+    }
+    def tags(guide):
+        return topics[guide['slug'].removeprefix('guide-').removesuffix('.html')]
+
+    current = tags(g)
+    related = sorted((o for o in GUIDES if o is not g), key=lambda o: len(tags(o) & current), reverse=True)
+    others = ''.join(f'<li><a href="{o["slug"]}">{T(*o["title"])}</a></li>' for o in related[:4])
     return h + f"""<section class="page-hero"><div class="narrow">
   <div class="crumbs"><a href="./">{T('Home', 'الرئيسية')}</a> › <a href="guides.html">{T('Guides', 'الأدلة')}</a></div>
   <div style="font-size:56px;margin-top:16px">{g['emoji']}</div>{T(t_en, t_ar, 'h1')}
@@ -2169,6 +2198,7 @@ def arabic_page(html, name):
 
 
 def llms_txt():
+    from pretty_routes import pretty_site_url
     lines = ['# OneSpace', '', '> ' + TAGLINE, '', '> ' + _nov_ar(TAGLINE), '',
              HOME['description'][0] + ' ' +
              'The app supports English and Arabic. The website also supports Spanish, French and German.', '',
@@ -2177,8 +2207,8 @@ def llms_txt():
     for n, (_, p, _c) in PAGES.items():
         if n in ('privacy.html', 'terms.html', 'delete-account.html'):
             continue
-        lines.append(f'- [{n.replace(".html", "").replace("-", " ").title() if n != "index.html" else "Home"}]({BASE}{"" if n == "index.html" else n})')
-    lines += ['', '## Languages', f'- [العربية]({BASE}ar/)', f'- [Español]({BASE}es/)', f'- [Français]({BASE}fr/)', f'- [Deutsch]({BASE}de/)', '', '## Legal', f'- [Privacy]({BASE}privacy.html)', f'- [Terms]({BASE}terms.html)', '']
+        lines.append(f'- [{n.replace(".html", "").replace("-", " ").title() if n != "index.html" else "Home"}]({pretty_site_url(n)})')
+    lines += ['', '## Languages', f'- [العربية]({BASE}ar/)', f'- [Español]({BASE}es/)', f'- [Français]({BASE}fr/)', f'- [Deutsch]({BASE}de/)', '', '## Legal', f'- [Privacy]({BASE}privacy/)', f'- [Terms]({BASE}terms/)', '']
     return '\n'.join(lines)
 
 
@@ -2313,17 +2343,19 @@ def main():
     render_help(ROOT, LANGS)
     from focus_pages import render_focus
     render_focus(ROOT, LANGS)
+    from discovery import optimize
+    optimize(ROOT, LANGS)
     print(f'Localized {count} complete pages from source')
     refresh_legal_revisions()
     urls = ''
-    for n, (_, p, c) in PAGES.items():
+    # Do not report a new modification date for every page on every build.
+    for n in PAGES:
         slug = '' if n == 'index.html' else n
         alt = ''.join(f'<xhtml:link rel="alternate" hreflang="{lang}" href="{BASE}{"" if lang == "en" else lang+"/"}{slug}"/>' for lang in LANGS)
         alt += f'<xhtml:link rel="alternate" hreflang="x-default" href="{BASE}{slug}"/>'
         for lang in LANGS:
             loc = BASE+('' if lang=='en' else lang+'/')+slug
-            priority = p if lang=='en' else f'{max(float(p)-0.1,0.1):.1f}'
-            urls += f'  <url><loc>{loc}</loc><lastmod>{TODAY}</lastmod><changefreq>{c}</changefreq><priority>{priority}</priority>{alt}</url>\n'
+            urls += f'  <url><loc>{loc}</loc>{alt}</url>\n'
     (ROOT / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                       f'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n{urls}</urlset>\n', encoding='utf-8')
     (ROOT / 'robots.txt').write_text(f'User-agent: *\nAllow: /\nDisallow: /v4.html\nDisallow: /v4-tutorial.html\nDisallow: /confirm.html\nDisallow: /ar/confirm.html\nDisallow: /unsubscribe.html\nDisallow: /ar/unsubscribe.html\nDisallow: /es/confirm.html\nDisallow: /fr/confirm.html\nDisallow: /de/confirm.html\nDisallow: /es/unsubscribe.html\nDisallow: /fr/unsubscribe.html\nDisallow: /de/unsubscribe.html\n\nSitemap: {BASE}sitemap.xml\n', encoding='utf-8')
