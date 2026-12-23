@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Render the marketing images in assets/press/ (needs Playwright + Chrome).
     python3 tools/render_press.py [file ...]
-The share-*.jpg link previews repeat the homepage hero, so run build.py first.
+The share-*.jpg link previews repeat the page heroes, so run build.py first.
 """
 import asyncio, shutil, sys
 from pathlib import Path
@@ -134,7 +134,82 @@ def share_images():
     return out
 
 
-IMAGES = {**share_images(), **store_images(), **campaign_images('en'), **campaign_images('ar')}
+PHOTO_CSS = """<style>
+.shot{position:absolute;background:#fff;padding:13px 13px 46px;border-radius:5px;box-shadow:0 22px 48px #1119322e}
+.shot div{width:100%;height:100%;background-size:cover}
+.fit{position:absolute;top:172px;width:var(--w);max-height:385px;letter-spacing:-.05em;line-height:1.04;margin:0}
+[dir=rtl] .fit{letter-spacing:0;line-height:1.28}
+.fit span{color:var(--accent)}
+.fit.lines{white-space:nowrap}
+</style>"""
+# Shrink a long translated headline until it fits its column.
+FIT = """<script>document.fonts.ready.then(()=>{const h=document.querySelector('.fit');let s=94;
+do h.style.fontSize=s+'px';while((h.scrollWidth>h.clientWidth+1||h.offsetHeight>330)&&--s>40)})</script>"""
+
+
+def page_share_images():
+    """Link previews for the pages in SHARE_PAGES: each page's own headline and artwork."""
+    from bs4 import BeautifulSoup
+    out = {}
+    tints = {'living-together': '#FFF3E9', 'long-distance': '#EDF1FF', 'on-my-own': '#E6F8F3'}
+    for slug in build.SHARE_PAGES:
+        for lang in build.LANGS:
+            page = ROOT / ('' if lang == 'en' else lang) / f'{slug}.html'
+            soup = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser')
+            ar = lang == 'ar'
+            side, other = ('right', 'left') if ar else ('left', 'right')
+            flip = 'transform:scaleX(-1);' if ar else ''
+            font = "'IBM Plex Sans Arabic'" if ar else 'Inter'
+            headline = soup.h1.decode_contents()
+
+            def art(src, width, offset, top, css=flip):
+                return f'<img src="{src}" style="position:absolute;width:{width}px;max-width:none;{other}:{offset}px;top:{top}px;{css}">'
+
+            def shot(src, w, h, offset, top, tilt, pos='center', size='cover'):
+                return (f'<div class="shot" style="width:{w}px;height:{h}px;{other}:{offset}px;top:{top}px;transform:rotate({-tilt if ar else tilt}deg)">'
+                        f'<div style="background:url({src}) {pos}/{size}"></div></div>')
+
+            def phone(name, width, offset, top, tilt):
+                src = (ROOT / 'assets/app/en/home' / f'{name}.webp').as_uri()
+                return (f'<div class="device" style="position:absolute;{other}:{offset}px;top:{top}px;width:{width}px;--bezel:{round(width * .024)}px;'
+                        f'transform:rotate({-tilt if ar else tilt}deg)"><img src="{src}" loading="eager"></div>')
+
+            dark = slug not in tints
+            if dark:
+                bg = f"radial-gradient(60% 88% at {'14%' if ar else '86%'} 66%,#0c1f4d 0%,rgba(4,16,43,0) 83%),#050912"
+                ink, accent = '#fff', '#7FB0FF'
+            else:
+                bg, ink, accent = tints[slug], '#111932', '#155BF5'
+            if slug == 'features':
+                tagline = (build._nov_ar(build.TAGLINE) if ar else build.TAGLINE).split('. ', 1)
+                headline = f'{tagline[0]}.<br><span>{tagline[1]}</span>'
+                label = ' · '.join(a.get_text(strip=True) for a in soup.select('.switcher a'))
+                scene = phone('library', 232, 262, 74, -5) + phone('connect', 232, 38, 112, 5) + art('assets/orbit/wave.webp', 240, 352, 380)
+            elif slug == 'trips':
+                scene = art('assets/orbit/plan.webp', 590, 10, 30)
+            elif slug == 'memories':
+                scene = phone('scrapbook', 262, 44, 76, 5) + art('assets/orbit/library.webp', 430, 214, 190)
+            elif slug == 'living-together':
+                scene = shot('assets/orbit/together.webp', 520, 385, 46, 70, 4) + art('assets/orbit/wave.webp', 250, 420, 350)
+            elif slug == 'long-distance':
+                scene = (shot('assets/orbit/two-cities.webp', 258, 366, 316, 58, -7, '0 50%', '200% auto')
+                         + shot('assets/orbit/two-cities.webp', 258, 366, 40, 140, 7, '100% 50%', '200% auto')
+                         + art('assets/orbit/connect.webp', 236, 470, 376))
+            else:
+                scene = shot('assets/orbit/solo.webp', 520, 385, 46, 70, 4) + art('assets/orbit/library.webp', 250, 420, 356)
+            if dark and slug != 'features':
+                label = soup.select_one('.lk-kicker').find(string=True, recursive=False).strip()
+            elif not dark:
+                label = soup.select_one('.choose [aria-current]').get_text(strip=True)
+            out[f'share-{slug}-{lang}.jpg'] = (1200, 630, '#fff', f'''{PHOTO_CSS}
+                <div lang="{lang}" dir="{'rtl' if ar else 'ltr'}" style="position:absolute;inset:0;overflow:hidden;color:{ink};--accent:{accent};--w:{510 if dark else 520}px;background:{bg}">{scene}
+                  <div dir="ltr" style="position:absolute;top:58px;{side}:64px;display:inline-flex;align-items:center;gap:14px;font:800 38px/1 Inter,sans-serif;letter-spacing:-.05em"><img src="assets/mark.svg" style="width:56px;height:56px">OneSpace</div>
+                  <h1 class="fit{' lines' if '<br' in headline else ''}" style="{side}:64px;font-family:{font},sans-serif;font-weight:{700 if ar else 800};color:{ink}">{headline}</h1>
+                  <div style="position:absolute;bottom:56px;{side}:64px;font:600 {22 if slug == 'features' else 27}px/1.3 {font},sans-serif;color:{'#c3ccde' if dark else '#46506a'}"><span style="color:#ff9b34">✦</span>&nbsp; {label}</div></div>{FIT}''')
+    return out
+
+
+IMAGES = {**share_images(), **page_share_images(), **store_images(), **campaign_images('en'), **campaign_images('ar')}
 
 
 async def main():

@@ -8,6 +8,7 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 MAIN=['index.html','support.html','faq.html','scenarios.html',
       'living-together.html','long-distance.html','compare.html','tutorials.html']
+SHARED=('features','trips','memories','living-together','long-distance','on-my-own')
 LANGS=('en','ar','es','fr','de')
 for lang in LANGS:
     prefix='' if lang=='en' else lang+'/'
@@ -32,12 +33,6 @@ for lang in LANGS:
         assert title and title.get_text(strip=True), (lang,page,'title')
         canonical=soup.find('link',rel='canonical')
         assert canonical and canonical.get('href','').startswith('https://onespace.live/'), (lang,page,'canonical')
-        # Chat apps cache previews by address: the picture must exist and carry its own content hash.
-        share=soup.find('meta',property='og:image')['content']
-        picture=ROOT/'assets'/'press'/f'share-{lang}.jpg'
-        digest=hashlib.sha256(picture.read_bytes()).hexdigest()[:10]
-        assert share==f'https://onespace.live/assets/press/{picture.name}?v={digest}', (lang,page,'link preview image')
-        assert picture.stat().st_size<300_000, (lang,'link preview image is too heavy for chat apps')
         alternate={a.get('hreflang') for a in soup.find_all('link',rel='alternate')}
         assert set(LANGS).issubset(alternate), (lang,page,'hreflang parity')
         assert soup.html.get('lang')==lang, (lang,page,'wrong locale')
@@ -47,6 +42,16 @@ for lang in LANGS:
         for a in soup.select('a[target="_blank"]'):
             assert 'noopener' in a.get('rel',[]), (lang,page,'external link opener access')
         assert not re.search(r'(?i)sb_secret_|SUPABASE_SERVICE_ROLE_KEY',html), (lang,page,'privileged key reference')
+    # Chat apps cache previews by address: each picture must exist and carry its own content hash.
+    for page in ['index.html','privacy.html','faq.html']+[slug+'.html' for slug in SHARED]:
+        slug=page.removesuffix('.html')
+        picture=ROOT/'assets'/'press'/f"share-{slug+'-' if slug in SHARED else ''}{lang}.jpg"
+        digest=hashlib.sha256(picture.read_bytes()).hexdigest()[:10]
+        assert picture.stat().st_size<300_000, (lang,page,'link preview image is too heavy for chat apps')
+        for route in (page,'index.html' if page=='index.html' else slug+'/index.html'):
+            soup=BeautifulSoup((ROOT/prefix/route).read_text(encoding='utf-8'),'html.parser')
+            share=soup.find('meta',property='og:image')['content']
+            assert share==f'https://onespace.live/assets/press/{picture.name}?v={digest}', (lang,route,'link preview image')
     # Old bookmarks should reach the public download buttons, never the private dashboard.
     for suffix in ('share-kit/index.html', 'share-kit.html'):
         kit = BeautifulSoup((ROOT/prefix/suffix).read_text(encoding='utf-8'), 'html.parser')

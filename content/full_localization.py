@@ -219,9 +219,14 @@ def translations_for(root, locale):
         raise RuntimeError('Missing committed reviewed translation catalogue: '+str(file))
     return json.loads(file.read_text(encoding='utf-8'))
 
-def share_image(locale):
+# Pages people share on purpose carry their own link preview. Every other page uses the homepage one.
+SHARE_PAGES = ('features', 'trips', 'memories', 'living-together', 'long-distance', 'on-my-own')
+
+
+def share_image(locale, page='index.html'):
     """Link preview image. Chat apps cache it by address, so new artwork gets a new one."""
-    rel = f'assets/press/share-{locale}.jpg'
+    slug = page.removesuffix('.html')
+    rel = f'assets/press/share-{slug + "-" if slug in SHARE_PAGES else ""}{locale}.jpg'
     digest = hashlib.sha256((Path(__file__).resolve().parent.parent / rel).read_bytes()).hexdigest()[:10]
     return f'{BASE}{rel}?v={digest}'
 
@@ -324,7 +329,7 @@ def localize_html(src, name, locale, translated):
     if c:c['href']=canonical
     for p,value in (('og:title',soup.title.get_text(strip=True) if soup.title else None),
                     ('og:description',head.find('meta',attrs={'name':'description'}).get('content') if head.find('meta',attrs={'name':'description'}) else None),
-                    ('og:url',canonical),('og:locale',locale),('og:image',share_image(locale))):
+                    ('og:url',canonical),('og:locale',locale),('og:image',share_image(locale,name))):
         tag=head.find('meta',attrs={'property':p})
         if not tag:
             tag=soup.new_tag('meta')
