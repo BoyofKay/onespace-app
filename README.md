@@ -1,5 +1,11 @@
 # OneSpace website — https://onespace.live
 
+**Organize your life. Plan together. Stay connected.**
+
+Start with your own space and invite your partner whenever you're ready.
+
+OneSpace brings your calendar, tasks, notes and memories together. When a partner joins, you each keep your personal space and get a separate space to share plans.
+
 The public website of OneSpace. The English tagline is **All You Need. OneSpace.** and the Arabic tagline is **كل ما تحتاجه. في مكان واحد.** English at `/page.html`, Arabic at `/ar/page.html`, Spanish at `/es/page.html`, French at `/fr/page.html`, and German at `/de/page.html`. All languages reuse the same full site layout and media. Served free by GitHub Pages on the custom domain **onespace.live** (`CNAME`).
 
 ## Public URLs and legacy compatibility
