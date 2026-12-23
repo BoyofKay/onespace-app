@@ -1,0 +1,240 @@
+"""Compose Learn after localization so original article copy and deep links remain authoritative."""
+from functools import lru_cache
+from html import escape
+import json
+
+from bs4 import BeautifulSoup
+from learn_copy import labels
+from tutorial_refresh import refresh_tutorials
+
+# Page, directory icon, Orbit pose, floating objects.
+PAGES = {
+    'tutorials': ('checklist', 'plan', 'tick', 'notes'),
+    'guides': ('book', 'orbit-pip-small', 'letter', 'places'),
+    'scenarios': ('filmnight', 'pip-scenes', 'photo', 'airmail'),
+    'faq': ('support', 'orbit-small', 'message', 'lock'),
+    'whats-new': ('bell', 'wave', 'plane', 'medal'),
+}
+SCRIPTS = """<link rel="stylesheet" href="/assets/orbit.css">
+<link rel="stylesheet" href="/assets/learn.css">
+<script src="/assets/orbit.js" defer></script>
+<script src="/assets/learn.js" defer></script>"""
+TUTORIALS = """invite solo living appearance updates living-mode quick-add calendar gesture
+repeat contacts reminder activity trip occasion options photo documents counter place scrapbook
+collaborate surprise anniversary privacy data sign-in sharing reunion furniture""".split()
+TOOL_ICONS = """invite profile counters display bell together plus calendar gestures tasks contacts
+reminders activities trips occasions compare photo documents counters places scrapbook scrapbook
+sealed event lock privacy support decision flight checklist""".split()
+# Permanent tutorial anchors associated with the 13 guide slugs.
+FOLLOW = {
+    'long-distance-ideas': 'gesture', 'mental-load': 'repeat', 'one-place-for-everything': 'quick-add',
+    'anniversary-planning': 'anniversary', 'reunion-trip-checklist': 'reunion',
+    'time-zone-routines': 'calendar', 'difficult-conversations-apart': 'gesture',
+    'family-moments-across-distance': 'collaborate', 'recurring-home-checklists': 'repeat',
+    'choose-big-purchases-together': 'furniture', 'date-night-at-home': 'activity',
+    'surprise-budgets': 'occasion', 'photo-scrapbook-story': 'scrapbook',
+}
+GUIDE_GROUPS = ('apart', 'together', 'solo', 'together', 'apart', 'apart', 'apart',
+                'apart', 'together', 'together', 'together', 'together', 'together')
+GUIDE_ICONS = 'letters checklist inbox event trips time hug photo tasks compare filmnight budget scrapbook'.split()
+
+
+def art(icon, cls=''):
+    return f'<img class="{cls}" alt="" src="/assets/space/{icon}.webp" loading="lazy">'
+
+
+@lru_cache(maxsize=5)
+def download_block(root, prefix):
+    feature = BeautifulSoup((root/prefix/'features.html').read_text(encoding='utf-8'), 'html.parser')
+    block = feature.select_one('#get-the-app')
+    block['class'] = 'learn-download'
+    block.select_one('.friend img')['src'] = '/assets/orbit/library.webp'
+    block.select_one('.friend img')['alt'] = ''
+    if len(block.select('a.store-badge')) != 2:
+        raise ValueError('Incomplete store links')
+    return str(block)
+
+
+def navbar(ui, base, page):
+    links = []
+    for slug, (icon, *_) in PAGES.items():
+        active = ' aria-current="page"' if page == slug else ''
+        links.append(f'<a href="{base}{slug}/"{active}>{art(icon)}<span>{ui[slug]}</span></a>')
+    return f'<nav class="learn-nav" aria-label="{ui["learn"]}">' + ''.join(links) + '</nav>'
+
+
+def hero(ui, page, base):
+    _, pose, a, b = PAGES[page]
+    h, accent = map(escape, ui[page+'_title'].split('|'))
+    if page == 'whats-new':
+        control = f'<a class="lk-action" href="{base}features/#smart-share">{ui["share"]} <span aria-hidden="true">↗</span></a>'
+    else:
+        search = escape(ui[page+'_search'])
+        control = f"""<div class="lk-find" role="search" hidden>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <input id="learn-search" type="search" autocomplete="off" placeholder="{search}" aria-label="{search}">
+            <button type="button" id="lk-clear" aria-label="{ui['clear']}" hidden>×</button>
+            <button type="button" id="lk-submit" aria-label="{search}"><span aria-hidden="true">↓</span></button>
+        </div><p id="lk-count" aria-live="polite"></p>"""
+    scene = ('<div class="lk-cinema"></div>' if page == 'scenarios' else
+             f'<img class="lk-orbit" alt="" src="/assets/orbit/{pose}.webp" fetchpriority="high">')
+    return f"""<div class="ob-frame"><div class="ob-main lk-hero">
+        <div class="lk-copy"><div class="lk-kicker">{ui[page]}</div>
+        <h1>{h} <span>{accent}</span></h1><p>{escape(ui[page+'_intro'])}</p>{control}</div>
+        <div class="lk-stage" aria-hidden="true">
+          <svg class="lk-track" viewBox="0 0 540 390" fill="none">
+            <ellipse cx="270" cy="206" rx="277" ry="121" transform="rotate(-21 270 206)"/>
+            <path d="M51 122q16-1 16-17 1 16 16 17-16 1-16 17 0-16-16-17M453 290q21 0 21-23 1 23 22 23-22 2-22 24 0-22-21-24"/>
+          </svg>{scene}{art(a,'lk-float')}{art(b,'lk-float')}
+        </div></div></div>"""
+
+
+def contents(ui, headings):
+    links = ''.join(f'<a href="#{h["id"]}">{escape(h.get_text(" ", strip=True))}</a>' for h in headings)
+    return f'<nav class="toc" aria-label="{ui["contents"]}">{links}</nav>'
+
+
+def action(ui, title, href):
+    return (f'<a class="lk-next" href="{href}">{art("checklist")}<span><small>{ui["try"]}</small>'
+            f'<b>{escape(title)}</b></span><span aria-hidden="true">↗</span></a>')
+
+
+def references(soup, ui, tutorials):
+    groups = soup.main.select('.faq-group')
+    if tutorials:
+        for heading in groups:
+            label = heading.get_text(' ',strip=True)
+            if heading.span:
+                label = heading.span.get_text(' ',strip=True)
+            heading.clear()
+            heading.string = label
+        entries = soup.main.select('details[data-faq]')
+        for entry, key, icon in zip(entries, TUTORIALS, TOOL_ICONS, strict=True):
+            entry['id'] = 'how-'+key
+            summary = entry.summary
+            summary.attrs.pop('data-i18n', None)
+            summary.insert(0, BeautifulSoup(art(icon), 'html.parser').img)
+            # The earlier recordings show retired navigation. Match these steps to the current app.
+            screens = {'quick-add': 'quick-add', 'gesture': 'gesture', 'activity': 'activity',
+                       'trip': 'trip', 'counter': 'counter', 'place': 'place'}
+            if key in screens:
+                frame = entry.select_one('.device')
+                block = frame.parent
+                block.attrs = {'class': 'lk-show'}
+                block.ol.attrs.pop('style', None)
+                img = f'<img src="/assets/app/focus/{screens[key]}.webp" alt="" loading="lazy">'
+                frame.replace_with(BeautifulSoup(img, 'html.parser').img)
+    body = ''.join(str(h) + str(h.find_next_sibling()) for h in groups)
+    output = ('<div class="with-toc lk-references">' + contents(ui, groups)
+              + f'<div class="faq-sections">{body}</div></div>')
+    if tutorials:
+        strip = soup.main.select_one('.story-case-strip')
+        for i, a in enumerate(strip.select('a.journey-preview')):
+            a['class'] = 'lk-case'
+            a.select_one('.journey-preview-number').replace_with(BeautifulSoup(art(('trips','activities')[i%2]), 'html.parser').img)
+        output += f'<div class="lk-cases">{strip.h2}{strip.select_one(".story-cases")}</div>'
+    return output
+
+
+def filters(ui, audiences):
+    names = {'all': ui['all'], **audiences}
+    buttons = ''.join(f'<button data-lk-filter="{k}" aria-pressed="{str(k=="all").lower()}">{escape(v)}</button>'
+                      for k, v in names.items())
+    return ('<div class="lk-tools" hidden><div class="lk-filters">' + buttons + '</div>'
+            f'<button class="lk-random" type="button">{art("great")}{ui["pick"]}</button></div>')
+
+
+def stories(soup, ui, audiences, directory):
+    parts = [filters(ui, audiences)]
+    for section, mode in zip(soup.select('.journey-season'), audiences, strict=True):
+        section['data-lk-section'] = mode
+        for item in section.select('details.journey-episode'):
+            item['data-lk-group'] = mode
+            icon = directory[mode][item['id']]['icon']
+            item.select_one('.journey-number').replace_with(BeautifulSoup(art(icon, 'lk-story-icon'), 'html.parser').img)
+        parts.append(str(section))
+    return ''.join(parts) + f'<p class="lk-fiction">{ui["fiction"]}</p>'
+
+
+def guide_index(soup, ui, audiences):
+    cards = []
+    for i, (card, icon, group) in enumerate(zip(soup.main.select('a.art-card'), GUIDE_ICONS, GUIDE_GROUPS, strict=True)):
+        # Use the full article destination even when scripting is disabled.
+        minute = card.select_one('.muted').get_text(' ', strip=True)
+        cards.append(f"""<a class="art-card" data-lk-group="{group}" href="{escape(card['href'])}">
+            <div class="lk-cover lk-c{i%4}"><span>{escape(audiences[group])}</span>{art(icon)}
+              <span class="lk-go" aria-hidden="true">↗</span></div>
+            {card.h3}{card.p}<small>{escape(minute)}</small></a>""")
+    return (filters(ui, audiences) + '<div class="lk-grid">' + ''.join(cards[:3]) + '</div>'
+            + f'<details class="guide-show-more"><summary>{ui["more"]}</summary><div class="lk-grid">'
+            + ''.join(cards[3:]) + '</div></details>')
+
+
+def article(soup, page, ui, base, titles):
+    section = soup.main.select_one('.article')
+    headings = section.select('h2')
+    for i, h in enumerate(headings, 1):
+        h['id'] = f'part-{i}'
+    follow = FOLLOW[page[len('guide-'):]]
+    headings[-1].insert_before(BeautifulSoup(action(ui, titles[follow], base+'tutorials/#how-'+follow), 'html.parser'))
+    banner = f"""<div class="ob-frame"><div class="ob-main lk-article-top">
+       <div><a href="{base}guides/" class="lk-back"><span aria-hidden="true">←</span> {ui['guides']}</a>
+       {soup.h1}{soup.select_one('.page-hero .muted')}</div>{soup.select_one('.page-hero img')}</div></div>"""
+    return (banner + navbar(ui, base, 'guides')
+            + '<div class="lk-body with-toc lk-reading">' + contents(ui, headings) + str(section)
+            + '</div><progress class="lk-progress" max="100" value="0" aria-hidden="true"></progress>')
+
+
+def updates(soup, ui, base):
+    timeline = soup.main.select_one('.timeline')
+    for entry, icon in zip(timeline.select('article'), ('plane','profile','places','gestures','calendar')):
+        entry['class'] = 'lk-update'
+        entry.insert(0, BeautifulSoup(art(icon), 'html.parser').img)
+    return (f'<div id="status" class="lk-updates"><h2>{ui["timeline"]}</h2>{timeline}'
+            f'<div class="lk-actions"><a href="{base}faq/#subscriptions-price">{ui["price"]} ↗</a>'
+            f'<a href="{base}support/?topic=idea">{ui["feedback"]} ↗</a></div></div>')
+
+
+def render_learn(root, languages, guides):
+    folder = root / 'content' / 'audiences'
+    directory = json.loads((folder/'directory.json').read_text(encoding='utf8'))
+    for lang in languages:
+        prefix = '' if lang == 'en' else lang + '/'
+        base, ui = '/' + prefix, labels(lang)
+        modes = json.loads((folder/(lang+'.json')).read_text(encoding='utf8'))['ui']['scenes']
+        names = dict(zip(directory, (m['name'] for m in modes), strict=True))
+        js = {k: ui[k] for k in ('all', 'results', 'none', 'copy', 'copied', 'steps', 'reset', 'more', 'less')}
+        for page in [*PAGES, *(g['slug'][:-5] for g in guides)]:
+            path = root / prefix / (page+'.html')
+            source = path.read_text(encoding='utf8')
+            before, main = source.split('<main ', 1)
+            main, after = main.split('</main>', 1)
+            soup = BeautifulSoup('<main '+main+'</main>', 'html.parser')
+            before = before.replace('</head>', SCRIPTS + '\n</head>')
+            if page.startswith('guide-'):
+                body = article(soup, page, ui, base, titles)
+                body += str(soup.main.select_one('script[type="application/ld+json"]'))
+                kind = 'article'
+            else:
+                kind = page
+                if page == 'tutorials':
+                    refresh_tutorials(soup, lang)
+                    titles = {key: d.summary.get_text(' ', strip=True) for key, d in
+                              zip(TUTORIALS, soup.select('details[data-faq]'), strict=True)}
+                    content = references(soup, ui, True)
+                elif page == 'faq':
+                    content = references(soup, ui, False) + str(soup.main.select_one('script[type="application/ld+json"]'))
+                elif page == 'scenarios':
+                    content = stories(soup, ui, names, directory)
+                elif page == 'guides':
+                    content = guide_index(soup, ui, names)
+                else:
+                    content = updates(soup, ui, base)
+                empty = (f'<p id="lk-empty" hidden>{ui["none"]} <a href="{base}support/">{ui["support"]} ↗</a></p>'
+                         if page != 'whats-new' else '')
+                body = (hero(ui, page, base) + navbar(ui, base, page)
+                        + f'<div class="lk-body" id="lk-results">{empty}{content}</div>')
+            payload = json.dumps(js, ensure_ascii=False).replace('<', r'\u003c')
+            path.write_text(before + f'<main id="main" class="learn-page" data-learn="{kind}">' + body
+                            + download_block(root, prefix) + f'<script type="application/json" id="lk-ui">{payload}</script>'
+                            + '</main>' + after, encoding='utf8')

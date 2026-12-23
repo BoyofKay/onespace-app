@@ -28,8 +28,8 @@ JOURNEYS = [
     ],
     "stages": [
       [
-        "At six on Friday morning Lina finds water pooling under the kitchen sink. Omar has already left for work. She turns off the local valve, dries the floor and creates a shared activity in Coordinate titled “Kitchen leak — urgent.” She adds two photos, a short description and a note about what she has already done so he doesn't repeat the same steps.",
-        "في السادسة صباح الجمعة تجد لينا ماءً يتجمع تحت حوض المطبخ بينما عمر في العمل. تغلق الصمام المحلي وتجفف الأرض وتنشئ نشاطًا مشتركًا عاجلًا في «نسّق» بعنوان «تسريب المطبخ». تضيف صورتين ووصفًا وملاحظة بما فعلته حتى لا يكرر عمر الإجراءات نفسها.",
+        "At six on Friday morning Lina finds water pooling under the kitchen sink. Omar has already left for work. She turns off the local valve, dries the floor and creates a shared activity in Plan titled “Kitchen leak — urgent.” She adds two photos, a short description and a note about what she has already done so he doesn't repeat the same steps.",
+        "في السادسة صباح الجمعة تجد لينا ماءً يتجمع تحت حوض المطبخ بينما عمر في العمل. تغلق الصمام المحلي وتجفف الأرض وتنشئ نشاطًا مشتركًا عاجلًا في «الخطة» بعنوان «تسريب المطبخ». تضيف صورتين ووصفًا وملاحظة بما فعلته حتى لا يكرر عمر الإجراءات نفسها.",
         "El viernes a las seis Lina descubre agua bajo el fregadero mientras Omar trabaja. Cierra la válvula, seca el suelo y crea «Fuga en la cocina» con fotos y lo que ya ha hecho, para que Omar no repita pasos.",
         "Vendredi à six heures, Lina découvre une fuite sous l’évier, Omar étant au travail. Elle ferme la vanne, sèche le sol et crée une activité urgente avec photos et mesures déjà prises.",
         "Freitag um sechs entdeckt Lina Wasser unter der Spüle, während Omar arbeitet. Sie dreht den Hahn zu, trocknet den Boden und erstellt eine dringende Aktivität mit Fotos und den bereits erledigten Schritten."

@@ -43,7 +43,7 @@ UI = {
     "متباعدان · 12 حكاية",
     "A distancia · 12 historias",
     "À distance · 12 histoires",
-    "Getrennt leben · 12 Geschichten"
+    "Fernbeziehung · 12 Geschichten"
   ],
   "together": [
     "Living together · 12 journeys",
@@ -302,11 +302,11 @@ FEATURES = {
     "occasions.html"
   ],
   "themes": [
-    "Anniversary themes & accents",
-    "سمات الذكرى والألوان المميزة",
-    "Temas y colores de aniversario",
-    "Thèmes et couleurs d’anniversaire",
-    "Jahrestagsdesigns und Akzentfarben",
+    "Backgrounds & appearance",
+    "الخلفيات والمظهر",
+    "Fondos y apariencia",
+    "Fonds et apparence",
+    "Hintergründe und Darstellung",
     "features.html#me"
   ],
   "privacy": [

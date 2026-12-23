@@ -186,7 +186,9 @@ def head(page, title, title_ar, desc, desc_ar=''):
     why = page == 'compare.html'
     explorer = page == 'features.html'
     audience = page in ('long-distance.html', 'living-together.html', 'on-my-own.html')
-    if why or explorer or audience:
+    learn = page in ('support.html', 'privacy.html', 'terms.html', 'delete-account.html', 'tutorials.html', 'guides.html', 'scenarios.html', 'faq.html', 'whats-new.html') or page.startswith('guide-')
+    focus = page == 'connect-care.html' or any(page == d['slug'] for d in DEEP)
+    if why or explorer or audience or learn or focus:
         menu.insert(0, f'<a href="./">{T(*HOME["home"][:2])}</a>')
         menu[-1] = link('#get-the-app', 'Get the app', 'حمّل التطبيق')
     if home:
@@ -233,14 +235,14 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <link rel="stylesheet" href="assets/os.css">{analytics}
 <script type="application/ld+json">{site_ld}</script>
 </head>
-<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ' class="orbit-home orbit-why"' if why else ' class="orbit-home orbit-features"' if explorer else ' class="orbit-home orbit-audience"' if audience else ''}>
+<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ' class="orbit-home orbit-why"' if why else ' class="orbit-home orbit-features"' if explorer else ' class="orbit-home orbit-audience"' if audience else ' class="orbit-home orbit-learn"' if learn else ' class="orbit-home orbit-learn orbit-focus"' if focus else ''}>
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
-  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="{'#get-the-app' if why or explorer or audience else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a></nav>
+  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="{'#get-the-app' if why or explorer or audience or learn or focus else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a></nav>
   <div class="actions">
     <details class="os-intl-languages"><summary aria-label="Languages / اللغات">🌐 Language</summary><div class="os-intl-languages-list"><a href="{canonical}" data-language-switch="en" lang="en">English</a><a href="{BASE}ar/{'' if page == 'index.html' else page}" data-language-switch="ar" lang="ar">العربية</a><a href="{BASE}es/{'' if page == 'index.html' else page}" data-language-switch="es" lang="es">Español</a><a href="{BASE}fr/{'' if page == 'index.html' else page}" data-language-switch="fr" lang="fr">Français</a><a href="{BASE}de/{'' if page == 'index.html' else page}" data-language-switch="de" lang="de">Deutsch</a></div></details>
-    <a class="btn btn-primary btn-sm nav-join" href="{'#get-the-app' if why or explorer or audience else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a>
+    <a class="btn btn-primary btn-sm nav-join" href="{'#get-the-app' if why or explorer or audience or learn or focus else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </div></header>
@@ -268,9 +270,9 @@ def foot():
       </div>
       <p class="footer-social-note">{T('Social channels coming soon', 'حسابات التواصل الاجتماعي قريبًا')}</p>
     </div>
-    {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد'), ('whats-new.html#status', 'Availability', 'التوفر')])}
+    {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد')])}
     {col('Who it’s for', _nov_ar('Who it’s for'), [('long-distance.html', 'Living apart', 'متباعدان'), ('living-together.html', 'Living together', 'تحت سقف واحد'), ('on-my-own.html', 'On my own', _nov_ar('On my own'))])}
-    {col('Help', 'المساعدة', [('guides.html', 'Guides', _nov_ar('Guides')), ('faq.html', 'FAQ', 'الأسئلة الشائعة'), ('support.html', 'Contact & support', 'التواصل والدعم'), ('support.html#signin', "Can't sign in?", 'لا تستطيع الدخول؟'), ('share-kit.html', 'Share kit', 'مواد المشاركة')])}
+    {col('Help', 'المساعدة', [('guides.html', 'Guides', _nov_ar('Guides')), ('faq.html', 'FAQ', 'الأسئلة الشائعة'), ('support.html', 'Contact & support', 'التواصل والدعم'), ('support.html#signin', "Can't sign in?", 'لا تستطيع الدخول؟')])}
     {col('Legal', 'قانوني', [('privacy.html', 'Privacy policy', 'سياسة الخصوصية'), ('terms.html', 'Terms of use', 'شروط الاستخدام'), ('delete-account.html', 'Delete your account', 'حذف حسابك')])}
   </div>
   <div class="foot-bottom">
@@ -2023,61 +2025,6 @@ def legal_page(page, kind):
 </div></section>''' + foot()
 
 
-def store_shots():
-    if not (ROOT / 'assets' / 'press' / 'store-en-1.png').exists():
-        return ''
-    imgs = ''.join(f'<a href="assets/press/store-en-{i}.png" download data-ar-href="assets/press/store-ar-{i}.png"><img src="assets/press/store-en-{i}.png" data-en-src="assets/press/store-en-{i}.png" data-ar-src="assets/press/store-ar-{i}.png" alt="Store screenshot {i}" loading="lazy" width="1080" height="1920"></a>' for i in range(1, 7))
-    return f'''<section><div class="wrap"><div class="sec-head">{T('App store screenshots', 'لقطات متجر التطبيقات', 'h2')}{T('Real screens from the app with the fictional couple Omar and Lina. 1080×1920, English and Arabic (switch the page language).', 'شاشات حقيقية من التطبيق مع الزوجين الافتراضيين عمر ولينا. 1080×1920 بالعربية والإنجليزية (بدّل لغة الصفحة).', 'p', 'muted')}</div>
-  <div class="grid assets-grid store-grid">{imgs}</div></div></section>'''
-
-
-def _press_previews(html):
-    # Show light previews; the links still download the full-size PNGs.
-    return re.sub(r'((?:src|data-en-src|data-ar-src)=")assets/press/([\w-]+)\.png"', r'\1assets/press/preview/\2.webp"', html)
-
-
-def page_share_kit():
-    h = head('share-kit.html', 'OneSpace share kit', 'مواد مشاركة OneSpace',
-             'Logos, colours, descriptions in English and Arabic, social images and ready-to-send messages for telling people about OneSpace.',
-             'الشعارات والألوان والأوصاف بالعربية والإنجليزية وصور التواصل ورسائل جاهزة للتعريف بـ OneSpace.')
-    copies = [
-        ('one-liner', 'One line', 'سطر واحد', TAGLINE),
-        ('short', 'Short description (store, 80 characters)', 'وصف قصير (المتجر، 80 حرفًا)', 'All You Need. OneSpace. Organize your life on your own or with a partner.'),
-        ('long', 'Long description', 'وصف طويل', 'Plan your day in OneSpace. Compare options for a decision, keep your trip details together, plan a gift budget and record the story behind a photo. Use your private space on your own. If you invite a partner, you each keep your personal space alongside a shared one.'),
-        ('whatsapp', 'Message to a friend', 'رسالة لصديق', 'All You Need. OneSpace. Organize your day, make decisions and save memories, solo or with a partner. https://onespace.live/'),
-    ]
-    copy_html = ''
-    for cid, t, tar, en in copies:
-        copy_html += f'''<div class="kit-copy card reveal">{T(t, tar, 'h3')}<button class="btn btn-ghost btn-sm copy" type="button" data-copy="c-{cid}">{T('Copy', 'انسخ')}</button><pre id="c-{cid}">{N(en)}</pre></div>'''
-    colours = [('#155BF5', 'Blue'), ('#FF9B34', 'Amber'), ('#111932', 'Ink'), ('#F7F8FC', 'Paper'), ('#DB1D60', 'Rose'), ('#00BA88', 'Jade')]
-    col_html = ''.join(f'<div class="card" style="padding:14px"><div style="height:70px;border-radius:12px;background:{c};border:1px solid var(--line)"></div><b style="display:block;margin-top:10px">{qa.text(T,n)}</b><code>{c}</code></div>' for c, n in colours)
-    return h + page_hero('Share kit', 'مواد المشاركة', 'Tell people about OneSpace.', 'عرّف الناس بـ OneSpace.',
-                         'Ready-made words, images and colours for friends, testers, app stores and the press. Everything here may be used to talk about OneSpace.',
-                         'كلمات وصور وألوان جاهزة للأصدقاء والمختبرين ومتاجر التطبيقات والصحافة. يمكن استخدام كل ما هنا للحديث عن OneSpace.') + f'''
-<section style="padding-top:20px"><div class="wrap">
-  <div class="sec-head">{T('Words', 'الكلمات', 'h2')}{T('Copy them as they are. Arabic appears when you switch language.', 'انسخها كما هي. تظهر العربية عند تبديل اللغة.', 'p', 'muted')}</div>
-  <div class="grid g2">{copy_html}</div>
-</div></section>
-<section class="tint"><div class="wrap">
-  <div class="sec-head">{T('Images', 'الصور', 'h2')}{T('Right-click or long-press to save.', 'انقر بزر الفأرة الأيمن أو اضغط مطولًا للحفظ.', 'p', 'muted')}</div>
-  <div class="grid g3 assets-grid">
-    <a href="assets/press/og-image.png" download><img src="assets/press/og-image.png" alt="OneSpace link preview image, 1200 by 630" loading="lazy" width="1200" height="630">{T('Link preview · 1200×630', 'معاينة الرابط · 1200×630', 'p', 'muted')}</a>
-    <a href="assets/press/social-square.png" download><img src="assets/press/social-square.png" alt="OneSpace square social post, 1080 by 1080" loading="lazy" width="1080" height="1080">{T('Square post · 1080×1080', 'منشور مربع · 1080×1080', 'p', 'muted')}</a>
-    <a href="assets/press/social-story.png" download><img src="assets/press/social-story.png" alt="OneSpace story image, 1080 by 1920" loading="lazy" width="1080" height="1920" style="max-height:420px;width:auto;margin:auto">{T('Story · 1080×1920', 'قصة · 1080×1920', 'p', 'muted')}</a>
-    <a href="assets/press/store-feature.png" download><img src="assets/press/store-feature.png" alt="OneSpace store feature graphic, 1024 by 500" loading="lazy" width="1024" height="500">{T('Play Store feature graphic · 1024×500', 'صورة مميزة لمتجر Play · 1024×500', 'p', 'muted')}</a>
-    <a href="assets/icon-512.png" download><img src="assets/icon-512.png" alt="OneSpace app icon" loading="lazy" width="512" height="512" style="max-width:200px;margin:auto">{T('App icon · 512×512', 'أيقونة التطبيق · 512×512', 'p', 'muted')}</a>
-    <a href="assets/mark.svg" download><img src="assets/mark.svg" alt="OneSpace mark (SVG)" loading="lazy" width="200" height="200" style="max-width:200px;margin:auto">{T('Logo mark · SVG', 'رمز الشعار · SVG', 'p', 'muted')}</a>
-  </div>
-</div></section>
-{store_shots()}
-<section><div class="wrap">
-  <div class="sec-head">{T('Colours', 'الألوان', 'h2')}</div>
-  <div class="grid g3" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">{col_html}</div>
-  <div class="note-box" style="margin-top:28px">{T('Please write the name as <b>OneSpace</b> — one word, capital O and S. Don’t change the logo’s colours or shape. Questions? <a href="support.html">Contact us</a>.', 'يُرجى كتابة الاسم <b>OneSpace</b> — كلمة واحدة بحرفي O وS كبيرين. لا تغيّر ألوان الشعار أو شكله. أسئلة؟ <a href="support.html">تواصل معنا</a>.')}</div>
-</div></section>
-''' + foot()
-
-
 def page_confirm():
     h = head('confirm.html', 'Confirm your email — OneSpace Founders', 'تأكيد بريدك — مؤسسو OneSpace',
              'Confirm your email to check your OneSpace Founder status.', _nov_ar('Confirm your email to check your OneSpace Founder status.'))
@@ -2158,7 +2105,7 @@ PAGES = {
     'on-my-own.html': (page_solo, '0.8', 'monthly'),
     'whats-new.html': (page_whats_new, '0.7', 'weekly'),
     'scenarios.html': (page_scenarios, '0.8', 'monthly'), 'faq.html': (page_faq, '0.7', 'monthly'), 'compare.html': (page_compare, '0.8', 'monthly'), 'tutorials.html': (page_tutorials, '0.7', 'monthly'), 'guides.html': (page_guides, '0.8', 'weekly'),
-    'support.html': (page_support, '0.6', 'monthly'), 'share-kit.html': ((lambda: _press_previews(page_share_kit())), '0.4', 'monthly'),
+    'support.html': (page_support, '0.6', 'monthly'),
     'privacy.html': (lambda: legal_page('privacy.html', 'privacy'), '0.4', 'yearly'),
     'terms.html': (lambda: legal_page('terms.html', 'terms'), '0.4', 'yearly'),
     'delete-account.html': (page_delete, '0.4', 'yearly'),
@@ -2360,6 +2307,12 @@ def main():
     # English, Arabic and ES/FR/DE retain exactly the same prose.
     journey_links = linkify_journeys(ROOT, JOURNEYS, JOURNEY_FEATURES)
     print('Scenario feature links by locale:', journey_links)
+    from learn_pages import render_learn
+    render_learn(ROOT, LANGS, GUIDES)
+    from help_pages import render_help
+    render_help(ROOT, LANGS)
+    from focus_pages import render_focus
+    render_focus(ROOT, LANGS)
     print(f'Localized {count} complete pages from source')
     refresh_legal_revisions()
     urls = ''
@@ -2397,6 +2350,7 @@ def main():
             track = f'srclang="{lang}"'
             homepage.write_text(markup.replace(track, track + ' default', 1), encoding='utf-8')
         for slug, target, label in [('join', home + '#get-the-app', 'Get the app'),
+                                    ('share-kit', home + '#get-the-app', 'Get the app'),
                                     ('how-it-works', home + 'features/', 'Explore features')]:
             page = redirect(target, ROWS_BY_EN[label][i], lang=lang, keep_hash=False)
             folder = ROOT / prefix / slug
@@ -2407,11 +2361,11 @@ def main():
                 (ROOT / 'v4-tutorial.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
-    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','why.css','why.js','features.css','features.js','audiences.css','audiences.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
+    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','why.css','why.js','features.css','features.js','audiences.css','audiences.js','learn.css','learn.js','help.css','focus.css','focus-demo.css','focus-demo.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
     for f in list(ROOT.glob('*.html')) + [p for lang in ('ar',)+NEW_LANGS for p in (ROOT/lang).rglob('*.html')] + list(p for p in ROOT.glob('*/index.html') if p.parent.name not in ('ar','es','fr','de')):
         t = f.read_text(encoding='utf-8')
         t = replace_ui_icons(t)
-        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|why\.css|why\.js|features\.css|features\.js|audiences\.css|audiences\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
+        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|why\.css|why\.js|features\.css|features\.js|audiences\.css|audiences\.js|learn\.css|learn\.js|help\.css|focus\.css|focus-demo\.css|focus-demo\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
         f.write_text(u, encoding='utf-8')
     # ChatGPT business profile verification belongs only on the canonical homepage.
     homepage = ROOT / 'index.html'

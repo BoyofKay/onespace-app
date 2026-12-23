@@ -50,11 +50,11 @@ JOURNEY_TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Start a shared Coordinate activity for the furniture you want to choose.",
-          "أنشئا نشاطًا مشتركًا في «نسّق» لاختيار قطعة الأثاث.",
-          "Cread una actividad compartida para elegir el mueble.",
-          "Créez une activité commune pour choisir le meuble.",
-          "Erstellt eine gemeinsame Aktivität zur Möbelauswahl."
+          "Open Plan → Activities and start a shared activity for the furniture you want to choose.",
+          "افتح «الخطة» ← «الأنشطة» وأنشئ نشاطًا مشتركًا لاختيار الأثاث.",
+          "En Plan → Actividades, cread una actividad compartida para elegir los muebles.",
+          "Dans Plan → Activités, créez une activité partagée pour choisir vos meubles.",
+          "Erstellt unter Plan → Aktivitäten eine geteilte Aktivität für die Möbelauswahl."
         ],
         [
           "Save candidate links, prices, room measurements, photos and pros or cons.",

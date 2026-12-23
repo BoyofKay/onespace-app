@@ -2,13 +2,13 @@
   "day": {
     "tab": "today",
     "icon": "morning",
-    "page": "everyday/",
+    "page": "everyday/#day",
     "link": 0
   },
   "attention": {
     "tab": "today",
     "icon": "decision",
-    "page": "decide-together/",
+    "page": "decide-together/#attention",
     "link": 3
   },
   "cities": {
@@ -20,13 +20,13 @@
   "quick-add": {
     "tab": "today",
     "icon": "plus",
-    "page": "tutorials/",
+    "page": "tutorials/#how-quick-add",
     "link": 8
   },
   "calendar": {
     "tab": "plan",
     "icon": "event",
-    "page": "everyday/",
+    "page": "everyday/#calendar",
     "link": 0
   },
   "lists": {
@@ -38,7 +38,7 @@
   "reminders": {
     "tab": "plan",
     "icon": "reminders",
-    "page": "everyday/",
+    "page": "everyday/#reminders",
     "link": 0
   },
   "activities": {
@@ -92,13 +92,13 @@
   "scrapbooks": {
     "tab": "connect",
     "icon": "scrapbook",
-    "page": "memories/",
+    "page": "memories/#scrapbooks",
     "link": 5
   },
   "selfies": {
     "tab": "connect",
     "icon": "selfie",
-    "page": "memories/",
+    "page": "memories/#selfies",
     "link": 5
   },
   "memories": {
@@ -110,25 +110,25 @@
   "notes": {
     "tab": "library",
     "icon": "notes",
-    "page": "everyday/",
+    "page": "everyday/#notes",
     "link": 0
   },
   "places": {
     "tab": "library",
     "icon": "places",
-    "page": "smart-sharing/",
+    "page": "smart-sharing/#places",
     "link": 6
   },
   "contacts": {
     "tab": "library",
     "icon": "contacts",
-    "page": "everyday/",
+    "page": "everyday/#contacts",
     "link": 0
   },
   "counters": {
     "tab": "library",
     "icon": "counters",
-    "page": "memories/",
+    "page": "memories/#counters",
     "link": 5
   },
   "sort": {

@@ -91,9 +91,9 @@ JOURNEYS = [
     ],
     "stages": [
       [
-        "Their old sofa has finally given up, and Lina wants something compact while Omar prefers a deep corner seat. At breakfast they agree on a spending limit and create a Coordinate activity called “Living room sofa.” They add the room measurements and a photograph so they are comparing furniture against the same real space.",
-        "تلفت أريكتهما القديمة، وتريد لينا خيارًا مدمجًا بينما يفضل عمر أريكة زاوية عميقة. في الإفطار يتفقان على حد للإنفاق وينشئان نشاط «أريكة غرفة المعيشة» في «نسّق». يضيفان مقاسات الغرفة وصورتها ليقارنا القطع وفق المساحة نفسها.",
-        "El sofá viejo ya no sirve. Lina quiere uno compacto; Omar prefiere uno esquinero. Durante el desayuno fijan un límite de gasto y crean «Sofá del salón» en Coordinar, con medidas y foto de la habitación.",
+        "Their old sofa has finally given up, and Lina wants something compact while Omar prefers a deep corner seat. At breakfast they agree on a spending limit and start a shared activity in Plan called “Living room sofa.” They add the room measurements and a photograph so they are comparing furniture against the same real space.",
+        "تلفت أريكتهما القديمة، وتريد لينا خيارًا مدمجًا بينما يفضل عمر أريكة زاوية عميقة. في الإفطار يتفقان على حد للإنفاق وينشئان نشاط «أريكة غرفة المعيشة» في «الخطة». يضيفان مقاسات الغرفة وصورتها ليقارنا القطع وفق المساحة نفسها.",
+        "El sofá viejo ya no sirve. Lina quiere uno compacto; Omar prefiere uno esquinero. Durante el desayuno fijan un límite de gasto y crean «Sofá del salón» en Planificar, con medidas y foto de la habitación.",
         "Leur vieux canapé est à remplacer. Lina veut du compact ; Omar préfère un modèle profond. Au petit déjeuner, ils fixent un budget et créent une activité « Canapé du salon » avec mesures et photo de la pièce.",
         "Das alte Sofa ist kaputt. Lina möchte etwas Kompaktes, Omar ein tiefes Ecksofa. Beim Frühstück vereinbaren sie eine Ausgabengrenze und erstellen die Aktivität „Wohnzimmersofa“ mit Raummaßen und Foto."
       ],
@@ -219,7 +219,7 @@ JOURNEYS = [
     ],
     "stages": [
       [
-        "Lina and Omar are moving into a larger home next Saturday. They create a shared Coordinate activity called “Moving weekend,” attach their floor plan and list the big decisions still open: internet provider, storage unit and which room will be the office. Each decision lives beside its discussion, rather than in a different chat thread.",
+        "Lina and Omar are moving into a larger home next Saturday. They start a shared activity in Plan called “Moving weekend,” attach their floor plan and list the big decisions still open: internet provider, storage unit and which room will be the office. Each decision lives beside its discussion, rather than in a different chat thread.",
         "تنتقل لينا وعمر إلى بيت أكبر السبت القادم. ينشئان نشاطًا مشتركًا «عطلة الانتقال» ويرفقان مخطط البيت ويحددان القرارات المفتوحة: شركة الإنترنت والمخزن وغرفة المكتب. تبقى كل مسألة بجوار نقاشها بدل التشتت بين محادثات مختلفة.",
         "Lina y Omar se mudan el sábado. Crean una actividad «Fin de semana de mudanza», adjuntan plano y anotan decisiones pendientes: internet, trastero y despacho. Cada tema queda con su conversación, no perdido en chats.",
         "Lina et Omar déménagent samedi. Ils créent une activité « Week-end déménagement », ajoutent le plan et les décisions en attente : internet, stockage et bureau. Chaque décision reste près de sa discussion.",

@@ -40,17 +40,22 @@ for lang in LANGS:
         for a in soup.select('a[target="_blank"]'):
             assert 'noopener' in a.get('rel',[]), (lang,page,'external link opener access')
         assert not re.search(r'(?i)sb_secret_|SUPABASE_SERVICE_ROLE_KEY',html), (lang,page,'privileged key reference')
-    kit = BeautifulSoup((ROOT/prefix/'share-kit/index.html').read_text(encoding='utf-8'), 'html.parser')
-    assert kit.select_one('#c-one-liner').get_text(strip=True) == tagline, (lang, 'share kit tagline')
-    if lang in ('en', 'ar'):
-        short = kit.select_one('#c-short').get_text(strip=True)
-        assert short == ('All You Need. OneSpace. Organize your life on your own or with a partner.' if lang == 'en' else 'كل ما تحتاجه. في مكان واحد. نظّم حياتك بمفردك أو مع شريكك.'), lang
-        assert len(short) <= 80
-    for link in kit.select('.assets-grid a[download]'):
-        for url in (link['href'], link.img['src']):
-            assert (ROOT/url.partition('?')[0].lstrip('/')).is_file(), (lang, 'missing press image', url)
-        if lang == 'ar' and 'assets/press/' in link['href']:
-            assert '-ar' in link['href'] and '-ar' in link.img['src'], link['href']
+    # Old bookmarks should reach the public download buttons, never the private dashboard.
+    for suffix in ('share-kit/index.html', 'share-kit.html'):
+        kit = BeautifulSoup((ROOT/prefix/suffix).read_text(encoding='utf-8'), 'html.parser')
+        assert kit.select_one('meta[name=robots]')['content']=='noindex'
+        assert kit.a['href']=='/'+prefix+'#get-the-app'
+        assert not kit.select('a[download], #c-one-liner')
+    for filename in ('sitemap.xml','llms.txt'):
+        assert '/share-kit' not in (ROOT/filename).read_text()
+    for slug in ('index','support','terms','privacy','delete-account','guides','faq','tutorials','scenarios','whats-new'):
+        markup = (ROOT/prefix/(slug+'.html')).read_text()
+        assert 'share-kit' not in markup and 'whats-new/#status' not in markup and 'whats-new.html#status' not in markup
+        if slug in ('support','terms','privacy','delete-account'):
+            view = BeautifulSoup(markup, 'html.parser')
+            assert len(view.select('#get-the-app .store-badge'))==2
+            if slug == 'support':
+                assert view.select_one('#signin') and view.select_one('form[data-form]')
     home=(ROOT/prefix/'index.html').read_text(encoding='utf-8')
     assert 'id="reviews-preview"' not in home and 'data-testimonial-carousel' not in home, (lang,'fake reviews exposed')
     for sensitive in ('confirm.html','unsubscribe.html'):

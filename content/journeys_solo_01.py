@@ -70,18 +70,18 @@ JOURNEYS = [
     "features": ["activities", "comparison", "reminders", "checklists"],
     "stages": [
       [
-        "Sara’s lease ends in two months. She creates an activity called “Next flat” in Coordinate and shares three listings into it from the property app. Each becomes an option with its rent, size, photos and a link back to the listing.",
-        "ينتهي عقد إيجار سارة بعد شهرين. تنشئ نشاطًا باسم «الشقة القادمة» في «نسّق» وتشارك فيه ثلاثة إعلانات من تطبيق العقارات. يصبح كل إعلان خيارًا بإيجاره ومساحته وصوره ورابطه.",
-        "El contrato de Sara termina en dos meses. Crea una actividad llamada «Próximo piso» en Organizar y comparte en ella tres anuncios desde la app inmobiliaria. Cada uno se convierte en una opción con alquiler, metros, fotos y enlace.",
-        "Le bail de Sara se termine dans deux mois. Elle crée une activité « Prochain appartement » dans Organiser et y partage trois annonces depuis l’application immobilière. Chacune devient une option avec loyer, surface, photos et lien.",
-        "Saras Mietvertrag endet in zwei Monaten. Sie erstellt in Planen eine Aktivität „Nächste Wohnung“ und teilt drei Inserate aus der Immobilien-App hinein. Jedes wird eine Option mit Miete, Größe, Fotos und Link."
+        "Sara’s lease ends in two months. She creates an activity called “Next apartment” in Plan and shares three listings into it from the property app. Each becomes an option with its rent, size, photos and a link back to the listing.",
+        "ينتهي عقد إيجار سارة بعد شهرين. تنشئ نشاطًا باسم «شقتي المقبلة» في «الخطة» وتشارك فيه ثلاثة إعلانات من تطبيق العقارات. يصبح كل إعلان خيارًا بإيجاره ومساحته وصوره ورابطه.",
+        "El contrato de Sara termina en dos meses. Crea una actividad llamada «Mi próximo piso» en Planificar y comparte en ella tres anuncios desde la app inmobiliaria. Cada uno se convierte en una opción con alquiler, metros, fotos y enlace.",
+        "Le bail de Sara se termine dans deux mois. Elle crée une activité « Prochain appartement » dans Planifier et y partage trois annonces depuis l’application immobilière. Chacune devient une option avec loyer, surface, photos et lien.",
+        "Saras Mietvertrag endet in zwei Monaten. Unter „Planen“ legt sie die Aktivität „Nächste Wohnung“ an. Aus der Immobilien-App teilt sie drei Inserate, jeweils mit Miete, Größe, Fotos und Link."
       ],
       [
-        "After each viewing she adds a short note to the option: noisy street, great light, small kitchen. Seeing the three side by side, the second flat is clearly the best value, even though its photos were the least impressive.",
-        "بعد كل معاينة تضيف ملاحظة قصيرة إلى الخيار: شارع مزعج، إضاءة رائعة، مطبخ صغير. وحين ترى الخيارات الثلاثة جنبًا إلى جنب يتضح أن الشقة الثانية الأفضل قيمة، رغم أن صورها كانت الأقل إبهارًا.",
-        "Tras cada visita añade una nota breve a la opción: calle ruidosa, mucha luz, cocina pequeña. Al ver las tres en paralelo, el segundo piso es claramente el que más compensa, aunque sus fotos eran las menos llamativas.",
-        "Après chaque visite, elle ajoute une note courte à l’option : rue bruyante, belle lumière, cuisine petite. En voyant les trois côte à côte, le deuxième appartement est clairement le meilleur rapport qualité-prix, même si ses photos étaient les moins flatteuses.",
-        "Nach jeder Besichtigung ergänzt sie eine kurze Notiz: laute Straße, tolles Licht, kleine Küche. Nebeneinander betrachtet ist die zweite Wohnung klar das beste Angebot, obwohl ihre Fotos am wenigsten beeindruckten."
+        "Sara adds a note after each viewing. Oak Street gets the morning sun. River Road is close to work, but the traffic rattles the windows. Park Lane looked dull in the photos. In person, she measures the little kitchen and finds her table will fit by the window. She compares the rents side by side. Park Lane costs $150 less a month than Oak Street, and she can already picture breakfast there.",
+        "تضيف سارة ملاحظة بعد كل زيارة. تملأ شمس الصباح شقة أوك ستريت. وشقة ريفر رود قريبة من العمل، لكن ضجيج السيارات يهزّ النوافذ. أما شقة بارك لين فلم تلفت نظرها في الصور. تقيس المطبخ الصغير فتجد مكانًا لطاولتها بجوار النافذة. تقارن الإيجارات فتجد أن بارك لين أقل من أوك ستريت بمقدار ١٥٠ دولارًا شهريًا. تتخيّل نفسها تتناول الإفطار هناك.",
+        "Sara añade una nota después de cada visita. En Oak Street entra el sol por la mañana. River Road está cerca del trabajo, pero el tráfico hace vibrar las ventanas. Park Lane apenas le llamó la atención en las fotos. Cuando mide la cocina, ve que su mesa cabe junto a la ventana. Al comparar los alquileres descubre que Park Lane cuesta 150 $ menos al mes que Oak Street. Ya se imagina desayunando allí.",
+        "Sara ajoute une note après chaque visite. À Oak Street, le soleil entre le matin. À River Road, le bureau est tout près, mais la circulation fait vibrer les vitres. L’appartement de Park Lane ne payait pas de mine en photo. Elle mesure la petite cuisine. Sa table tient près de la fenêtre. En comparant les loyers, elle voit qu’à Park Lane elle paiera 150 $ de moins par mois qu’à Oak Street. Elle s’y voit déjà prendre son petit déjeuner.",
+        "Sara ergänzt nach jeder Besichtigung eine Notiz. In der Oak Street scheint morgens die Sonne herein. Von der River Road ist es nicht weit zur Arbeit, aber der Verkehr lässt die Fenster klirren. Die Wohnung in der Park Lane wirkte auf den Fotos unscheinbar. Sara misst die kleine Küche aus. Ihr Tisch passt ans Fenster. Beim Vergleich der Mieten sieht sie, dass die Park Lane monatlich 150 Dollar günstiger ist als die Oak Street. Sie sieht sich schon dort frühstücken."
       ],
       [
         "She records her decision in the activity and adds two reminders from it: pay the deposit by Thursday and give notice to her landlord. Both are linked back to the decision, so she can always see why she chose that flat.",
@@ -266,11 +266,11 @@ JOURNEYS = [
     "features": ["privacy", "today", "gestures", "calendar"],
     "stages": [
       [
-        "Sara has used OneSpace on her own for months. When she starts seeing Adam seriously, she invites him by email from Me. He accepts the invitation in the app, and from now on they can choose what to share.",
-        "استخدمت سارة OneSpace بمفردها لأشهر. وعندما تصبح علاقتها بآدم جادة، تدعوه بالبريد الإلكتروني من «أنا». يقبل الدعوة في التطبيق، ومن الآن يستطيعان اختيار ما يتشاركانه.",
-        "Sara lleva meses usando OneSpace por su cuenta. Cuando empieza a ir en serio con Adam, le invita por correo desde «Yo». Él acepta en la app y, a partir de ahí, pueden elegir qué compartir.",
-        "Sara utilise OneSpace seule depuis des mois. Quand son histoire avec Adam devient sérieuse, elle l’invite par e-mail depuis Moi. Il accepte dans l’application, et ils peuvent désormais choisir quoi partager.",
-        "Sara nutzt OneSpace seit Monaten allein. Als es mit Adam ernst wird, lädt sie ihn unter Ich per E-Mail ein. Er nimmt die Einladung in der App an, und ab jetzt können sie wählen, was sie teilen."
+        "Sara has used OneSpace on her own for months. When she starts seeing Adam seriously, she opens Today and sends him an invitation by email. He accepts the invitation in the app, and from now on they can choose what to share.",
+        "استخدمت سارة OneSpace بمفردها لأشهر. وعندما تصبح علاقتها بآدم جادة، تفتح «اليوم» وترسل إليه دعوة بالبريد الإلكتروني. يقبل الدعوة في التطبيق، ومن الآن يستطيعان اختيار ما يتشاركانه.",
+        "Sara lleva meses usando OneSpace por su cuenta. Cuando empieza a ir en serio con Adam, abre Hoy y le envía una invitación por correo electrónico. Él acepta en la app y, a partir de ahí, pueden elegir qué compartir.",
+        "Sara utilise OneSpace seule depuis des mois. Quand son histoire avec Adam devient sérieuse, elle ouvre l’onglet Aujourd’hui et lui envoie une invitation par e-mail. Il accepte dans l’application, et ils peuvent désormais choisir quoi partager.",
+        "Sara nutzt OneSpace seit Monaten allein. Als es mit Adam ernst wird, öffnet sie „Heute“ und lädt ihn per E-Mail ein. Er nimmt die Einladung in der App an, und ab jetzt können sie wählen, was sie teilen."
       ],
       [
         "Her journal, her budget notes and her own lists stay exactly where they were — Only me, visible to nobody else. Adam sees only what Sara decides to share from now on, item by item.",
@@ -280,11 +280,11 @@ JOURNEYS = [
         "Ihr Tagebuch, ihre Budgetnotizen und ihre eigenen Listen bleiben genau, wo sie waren – „Nur ich“, für niemanden sonst sichtbar. Adam sieht nur, was Sara ab jetzt bewusst teilt, Eintrag für Eintrag."
       ],
       [
-        "Their first shared things are small: a watchlist for Friday nights, a weekend trip and a calendar event marked for both of them. Today now shows her plans, his plans and what they do together side by side.",
-        "أولى الأشياء المشتركة بينهما صغيرة: قائمة مشاهدة لليالي الجمعة، ورحلة عطلة نهاية أسبوع، وموعد في التقويم محدد لكليهما. والآن يعرض «اليوم» خططها وخططه وما يفعلانه معًا جنبًا إلى جنب.",
-        "Lo primero que comparten es pequeño: una lista para los viernes por la noche, una escapada de fin de semana y un evento marcado para los dos. Ahora Hoy muestra sus planes, los de él y lo que hacen juntos en paralelo.",
-        "Leurs premiers partages sont modestes : une liste de films pour le vendredi soir, un week-end et un événement marqué pour eux deux. Aujourd’hui affiche désormais ses projets, ceux d’Adam et ce qu’ils font ensemble, côte à côte.",
-        "Das Erste, was sie teilen, ist klein: eine Watchlist für Freitagabende, ein Wochenendtrip und ein Termin für beide. Heute zeigt jetzt ihre Pläne, seine Pläne und Gemeinsames nebeneinander."
+        "Their first shared things are small: a watchlist for Friday nights, a weekend trip and a calendar event marked for both of them. In Today, Sara sees their Friday plans alongside her own reminders.",
+        "أولى الأشياء المشتركة بينهما صغيرة: قائمة مشاهدة لليالي الجمعة، ورحلة عطلة نهاية أسبوع، وموعد في التقويم محدد لكليهما. وفي «اليوم» ترى سارة خططهما ليوم الجمعة بجوار تذكيراتها الخاصة.",
+        "Lo primero que comparten es pequeño: una lista para los viernes por la noche, una escapada de fin de semana y un evento marcado para los dos. En Hoy, Sara ve sus recordatorios personales junto a los planes que comparten para el viernes.",
+        "Leurs premiers partages sont modestes : une liste de films pour le vendredi soir, un week-end et un événement marqué pour eux deux. Dans l’onglet Aujourd’hui, Sara voit ses rappels personnels à côté de leurs projets du vendredi.",
+        "Das Erste, was sie teilen, ist klein: eine Watchlist für Freitagabende, ein Wochenendtrip und ein Termin für beide. Unter „Heute“ sieht Sara ihre eigenen Erinnerungen neben den gemeinsamen Plänen für Freitag."
       ],
       [
         "One evening Adam sends a little love from across town: “Proud of you for the interview today.” The app that once held only Sara’s life now holds a bit of theirs — and her own corner is still there, just as she left it.",
