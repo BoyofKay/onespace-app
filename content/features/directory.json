@@ -1,0 +1,140 @@
+{
+  "day": {
+    "tab": "today",
+    "icon": "morning",
+    "page": "everyday/",
+    "link": 0
+  },
+  "attention": {
+    "tab": "today",
+    "icon": "decision",
+    "page": "decide-together/",
+    "link": 3
+  },
+  "cities": {
+    "tab": "today",
+    "icon": "apart",
+    "page": "long-distance/",
+    "link": 4
+  },
+  "quick-add": {
+    "tab": "today",
+    "icon": "plus",
+    "page": "tutorials/",
+    "link": 8
+  },
+  "calendar": {
+    "tab": "plan",
+    "icon": "event",
+    "page": "everyday/",
+    "link": 0
+  },
+  "lists": {
+    "tab": "plan",
+    "icon": "tasks",
+    "page": "everyday/",
+    "link": 0
+  },
+  "reminders": {
+    "tab": "plan",
+    "icon": "reminders",
+    "page": "everyday/",
+    "link": 0
+  },
+  "activities": {
+    "tab": "plan",
+    "icon": "activities",
+    "page": "decide-together/",
+    "link": 3
+  },
+  "trips": {
+    "tab": "plan",
+    "icon": "trips",
+    "page": "trips/",
+    "link": 1
+  },
+  "occasions": {
+    "tab": "plan",
+    "icon": "occasions",
+    "page": "occasions/",
+    "link": 2
+  },
+  "letters": {
+    "tab": "connect",
+    "icon": "letters",
+    "page": "connect-care/#letters",
+    "link": 9
+  },
+  "gestures": {
+    "tab": "connect",
+    "icon": "gestures",
+    "page": "connect-care/#gestures",
+    "link": 9
+  },
+  "checkins": {
+    "tab": "connect",
+    "icon": "checkin",
+    "page": "connect-care/#checkins",
+    "link": 9
+  },
+  "journal": {
+    "tab": "connect",
+    "icon": "feelings",
+    "page": "connect-care/#journal",
+    "link": 9
+  },
+  "experiences": {
+    "tab": "connect",
+    "icon": "experiences",
+    "page": "watchlists/",
+    "link": 7
+  },
+  "scrapbooks": {
+    "tab": "connect",
+    "icon": "scrapbook",
+    "page": "memories/",
+    "link": 5
+  },
+  "selfies": {
+    "tab": "connect",
+    "icon": "selfie",
+    "page": "memories/",
+    "link": 5
+  },
+  "memories": {
+    "tab": "library",
+    "icon": "memories",
+    "page": "memories/",
+    "link": 5
+  },
+  "notes": {
+    "tab": "library",
+    "icon": "notes",
+    "page": "everyday/",
+    "link": 0
+  },
+  "places": {
+    "tab": "library",
+    "icon": "places",
+    "page": "smart-sharing/",
+    "link": 6
+  },
+  "contacts": {
+    "tab": "library",
+    "icon": "contacts",
+    "page": "everyday/",
+    "link": 0
+  },
+  "counters": {
+    "tab": "library",
+    "icon": "counters",
+    "page": "memories/",
+    "link": 5
+  },
+  "sort": {
+    "tab": "library",
+    "icon": "inbox",
+    "page": "smart-sharing/",
+    "link": 6
+  }
+}

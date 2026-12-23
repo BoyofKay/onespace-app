@@ -184,7 +184,8 @@ def head(page, title, title_ar, desc, desc_ar=''):
     ]
     home = page == 'index.html'
     why = page == 'compare.html'
-    if why:
+    explorer = page == 'features.html'
+    if why or explorer:
         menu.insert(0, f'<a href="./">{T(*HOME["home"][:2])}</a>')
         menu[-1] = link('#get-the-app', 'Get the app', 'حمّل التطبيق')
     if home:
@@ -231,18 +232,18 @@ def head(page, title, title_ar, desc, desc_ar=''):
 <link rel="stylesheet" href="assets/os.css">{analytics}
 <script type="application/ld+json">{site_ld}</script>
 </head>
-<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ' class="orbit-home orbit-why"' if why else ''}>
+<body data-paper-home="{qa.paper_for(page)}"{' class="orbit-home" id="home"' if home else ' class="orbit-home orbit-why"' if why else ' class="orbit-home orbit-features"' if explorer else ''}>
 <a class="skip" href="#main">{T('Skip to content', 'انتقل إلى المحتوى')}</a>
 <header class="top"><div class="wrap">
   <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
-  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="{'#get-the-app' if why else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a></nav>
+  <nav class="menu" aria-label="Main">{''.join(menu)}<a class="btn btn-primary menu-cta" href="{'#get-the-app' if why or explorer else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a></nav>
   <div class="actions">
     <details class="os-intl-languages"><summary aria-label="Languages / اللغات">🌐 Language</summary><div class="os-intl-languages-list"><a href="{canonical}" data-language-switch="en" lang="en">English</a><a href="{BASE}ar/{'' if page == 'index.html' else page}" data-language-switch="ar" lang="ar">العربية</a><a href="{BASE}es/{'' if page == 'index.html' else page}" data-language-switch="es" lang="es">Español</a><a href="{BASE}fr/{'' if page == 'index.html' else page}" data-language-switch="fr" lang="fr">Français</a><a href="{BASE}de/{'' if page == 'index.html' else page}" data-language-switch="de" lang="de">Deutsch</a></div></details>
-    <a class="btn btn-primary btn-sm nav-join" href="{'#get-the-app' if why else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a>
+    <a class="btn btn-primary btn-sm nav-join" href="{'#get-the-app' if why or explorer else './#get-the-app'}" data-track="nav_get_app">{N('Get the app')}</a>
     <button class="burger" type="button" aria-label="Menu" aria-expanded="false">☰</button>
   </div>
 </div></header>
-<main id="main"{' class="why-page"' if why else ''}>
+<main id="main"{' class="why-page"' if why else ' class="feature-page"' if explorer else ''}>
 '''
 
 
@@ -1346,8 +1347,22 @@ def feature_block(anchor, eyebrow, eyebrow_ar, h2, h2_ar, lead, lead_ar, items, 
 
 
 def page_features():
+    """Localize the source material and shared layout before rendering the explorer.
+    Keep existing translation keys stable for previously cached pages.
+    """
     h = head('features.html', 'Features — OneSpace', 'المزايا — OneSpace',
              *qa.WORDS['meta'][:2])
+    styles = '''<link rel="stylesheet" href="assets/orbit.css">
+<link rel="stylesheet" href="assets/features.css">
+<script src="assets/orbit.js" defer></script>
+<script src="assets/features.js" defer></script>'''
+    h = h.replace('</head>', styles + '\n</head>')
+    N("Browse tutorials")  # Keep the cached Features translation in the shared bundle.
+    # The shared locale pipeline already selects the appropriate badge files.
+    badges = (store_badge(APP_STORE_URL, 'store_iphone_appstore',
+                          'app-store-en.svg', 'Download on the App Store', 120, 40) +
+              store_badge(PLAY_URL, 'store_android_play',
+                          'google-play-en.png', 'Get it on Google Play', 478, 142))
     return (h + page_hero('Features', 'المزايا', 'Everything you need, nothing you don’t.', _nov_ar('Everything you need, nothing you don’t.'),
                          *qa.WORDS['meta'][:2], extra=qa.jump_links(T),
                          headline_html=N('Everything you need,') + ' <span class="serif accent">' + T('nothing you don’t.', 'ولا شيء زائد.') + '</span>') +
@@ -1378,7 +1393,7 @@ def page_features():
   <ul class="ticks"><li>{T('<b>Notifications that explain themselves</b> — who, what and when, grouped by day.', '<b>إشعارات واضحة</b> — من وماذا ومتى، مجمعة حسب اليوم.')}</li>
   <li>{T('<b>Help without signing in</b> — contact us even if you are locked out.', '<b>مساعدة دون تسجيل الدخول</b> — تواصل معنا حتى لو لم تستطع الدخول.')}</li></ul></div>
   <div class="qa-profile">{qa.art("profile",130)}{qa.art("settings",112)}{qa.art("display",112)}</div>
-</div></section>''' + cta_band(secondary=('tutorials', 'Browse tutorials')) + foot())
+</div></section>''' + badges + foot().replace('href="./#get-the-app"', 'href="#get-the-app"'))
 
 
 def journey_text(translations, tag='span', cls=''):
@@ -2336,6 +2351,8 @@ def main():
     count = build_locales(ROOT, list(PAGES) + ['confirm.html', 'unsubscribe.html'])
     from why_interactive import render_why
     render_why(ROOT, LANGS)
+    from feature_explorer import render_features
+    render_features(ROOT, LANGS)
     # Link contextual feature mentions only after each narrative is fully localized.
     # English, Arabic and ES/FR/DE retain exactly the same prose.
     journey_links = linkify_journeys(ROOT, JOURNEYS, JOURNEY_FEATURES)
@@ -2387,11 +2404,11 @@ def main():
                 (ROOT / 'v4-tutorial.html').write_text(page, encoding='utf-8')
     print(f'Published {count_clean} clean localized routes and legacy redirects')
     # Cache-busting: each page asks for os.css / os.js / ar.js by content hash, so a change reaches browsers at once.
-    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','why.css','why.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
+    ver = {a: hashlib.sha256((ROOT / 'assets' / a).read_bytes()).hexdigest()[:10] for a in ('os.css','home.css','orbit.css','orbit.js','why.css','why.js','features.css','features.js','os.js','ar.js','mark.svg','icon-512.png','apple-touch-icon.png','favicon-32.png')}
     for f in list(ROOT.glob('*.html')) + [p for lang in ('ar',)+NEW_LANGS for p in (ROOT/lang).rglob('*.html')] + list(p for p in ROOT.glob('*/index.html') if p.parent.name not in ('ar','es','fr','de')):
         t = f.read_text(encoding='utf-8')
         t = replace_ui_icons(t)
-        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|why\.css|why\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
+        u = re.sub(r'assets/(os\.css|home\.css|orbit\.css|orbit\.js|why\.css|why\.js|features\.css|features\.js|os\.js|ar\.js|mark\.svg|icon-512\.png|apple-touch-icon\.png|favicon-32\.png)(\?v=[0-9a-f]+)?"', lambda m: f'assets/{m.group(1)}?v={ver[m.group(1)]}"', t)
         f.write_text(u, encoding='utf-8')
     # ChatGPT business profile verification belongs only on the canonical homepage.
     homepage = ROOT / 'index.html'

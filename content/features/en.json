@@ -1,0 +1,418 @@
+{
+  "ui": {
+    "title": "Explore OneSpace.",
+    "tablist": "Explore app tabs",
+    "tabs": [
+      "Today",
+      "Plan",
+      "Connect",
+      "Library"
+    ],
+    "audience": "See an example for",
+    "modes": [
+      "Just me",
+      "With a partner"
+    ],
+    "headings": {
+      "today": [
+        [
+          "Your day,<br>at a glance.",
+          "See what’s coming up and what needs your attention. Add a reminder before it slips your mind."
+        ],
+        [
+          "Your plans<br>side by side.",
+          "See your own tasks alongside plans you share. When you’re apart, check both local times before you call."
+        ]
+      ],
+      "plan": [
+        [
+          "Big plans.<br>Small details.",
+          "Compare flights, plan a birthday or get through your weekly list. Try picking gifts that fit your budget."
+        ],
+        [
+          "Plan it<br>together.",
+          "Planning a birthday together? Add ideas, compare prices and see what fits your budget."
+        ]
+      ],
+      "connect": [
+        [
+          "How was<br>your day?",
+          "Check in with yourself. Pick a feeling and keep a few words about the moment that shaped your day."
+        ],
+        [
+          "A little closer,<br>every day.",
+          "Send a hug between meetings, write a letter for later or make a playlist of songs you both love."
+        ]
+      ],
+      "library": [
+        [
+          "Keep what<br>matters.",
+          "Give your photos a story. Save notes, favorite places and the little details you want to find again."
+        ],
+        [
+          "Your story,<br>in both voices.",
+          "Keep shared memories, notes and places together. Add your side of the story while the details are fresh."
+        ]
+      ]
+    },
+    "explore": [
+      "Explore Today",
+      "Explore Plan",
+      "Explore Connect",
+      "Explore Library"
+    ],
+    "orbit": "Orbit, the blue OneSpace character",
+    "sample": "Interactive example",
+    "directory": "Feature directory",
+    "find": "Find what you need.",
+    "search": "Search features",
+    "placeholder": "Search gifts, flights, photos…",
+    "clear": "Clear search",
+    "filter": "Filter directory",
+    "all": "All",
+    "found": "Results",
+    "empty": "No matching features",
+    "tryTab": "Try another tab or search all features.",
+    "trySearch": "Try “flights”, “gifts” or “photos”.",
+    "showAll": "Show all features",
+    "close": "Close feature",
+    "any": "Any tab",
+    "example": "For example",
+    "prev": "Previous feature",
+    "next": "Next feature",
+    "links": [
+      "Everyday planning",
+      "Trip planner",
+      "Occasions & gifts",
+      "Shared activities",
+      "Living apart",
+      "Memories & scrapbooks",
+      "Smart Share",
+      "Shared experiences",
+      "OneSpace tutorials",
+      "Connect & care"
+    ],
+    "today": "Up next",
+    "clocks": "New York 9 AM · Lisbon 2 PM",
+    "caughtUp": "All caught up",
+    "remaining": "Left today",
+    "soloTasks": [
+      "Collect the prints",
+      "Water the plants"
+    ],
+    "duoTasks": [
+      "Pick up the cake",
+      "Call home"
+    ],
+    "taskTags": [
+      "To-do",
+      "Reminder",
+      "Only me",
+      "Both of us"
+    ],
+    "add": "Add a reminder",
+    "edit": "Edit reminder",
+    "cancel": "Cancel reminder",
+    "remind": "Remind me to",
+    "flowers": "Pick up flowers",
+    "when": "Today at",
+    "save": "Save reminder",
+    "noAlert": "Try it here. No alert will be sent.",
+    "saved": "Reminder saved in this example.",
+    "done": "Marked complete",
+    "reopened": "Reopened",
+    "soloGifts": [
+      "Art prints",
+      "Record player",
+      "New cookbook"
+    ],
+    "duoGifts": [
+      "Photo book",
+      "Concert tickets",
+      "Dinner for two"
+    ],
+    "soloBudget": [
+      "Birthday gifts",
+      "My budget"
+    ],
+    "duoBudget": [
+      "Family birthday",
+      "Shared budget"
+    ],
+    "spent": "{sum} of {budget}",
+    "left": "{amount} left",
+    "over": "{amount} over",
+    "tapGift": "Tap a gift to include its cost.",
+    "moods": [
+      "Very low",
+      "Low",
+      "Okay",
+      "Good",
+      "Great"
+    ],
+    "prompts": [
+      "What would help right now?",
+      "What was hard today?",
+      "What stood out today?",
+      "What made you smile?",
+      "What do you want to remember?"
+    ],
+    "notes": [
+      "Sending you the biggest hug.",
+      "I love you, in every time zone.",
+      "I’m so glad it’s you."
+    ],
+    "entry": "Today’s entry",
+    "journal": "Feelings journal",
+    "local": "Saved in this example only.",
+    "chooseAgain": "Choose another feeling",
+    "feel": "How do you feel?",
+    "choose": "Choose the face that fits today.",
+    "log": "Log feeling",
+    "withLove": "With love",
+    "littleLove": "A little love",
+    "gesture": "Gesture preview",
+    "message": "Choose a message",
+    "noMessage": "Just an example. No message was sent.",
+    "again": "Try another",
+    "shuffle": "Change gesture",
+    "preview": "Preview gesture",
+    "soloMemories": [
+      [
+        "A slow Sunday",
+        "The window seat, a fresh notebook and an hour all to myself."
+      ],
+      [
+        "Pressed flowers",
+        "I found these tucked inside my favorite book."
+      ],
+      [
+        "Under the stars",
+        "The first night of the trip. I could see the entire bay."
+      ]
+    ],
+    "duoMemories": [
+      [
+        "Last light",
+        "We were halfway home when we decided to turn back for the sunset."
+      ],
+      [
+        "Our Sunday spot",
+        "Two coffees, one croissant and a plan to come back every week."
+      ],
+      [
+        "A sky full of stars",
+        "We stayed until our hands got cold."
+      ]
+    ],
+    "memory": "Memories",
+    "prevMemory": "Previous memory",
+    "nextMemory": "Next memory",
+    "smart": "Smart Share",
+    "placeTitle": "Found a place<br>you’d love to go?",
+    "placeCopy": "Share it from your maps app to OneSpace. Save it for later, then build a trip around it when you’re ready.",
+    "how": "How Smart Share works",
+    "mapAlt": "Illustration of a Lisbon tram and lookout on a folded map",
+    "alfama": "Alfama lookout",
+    "sub": [
+      "Maps · Lisbon, Portugal",
+      "Our places · Bucket list",
+      "Lisbon trip · Day 1"
+    ],
+    "action": [
+      "Save to Our places",
+      "Add to Lisbon trip",
+      "Try again"
+    ],
+    "reset": "Reset example",
+    "cta": "Make it yours.",
+    "ctaCopy": "Start your own space. Invite your partner whenever you like.",
+    "friends": "Orbit and Pip looking through their scrapbook"
+  },
+  "tools": {
+    "day": {
+      "title": "Your day",
+      "summary": "See upcoming events, reminders and to-dos together.",
+      "details": "Start with Up next. Check the time of your next event or open a reminder to see the details.",
+      "example": "Your train leaves at six. The reminder to pick up your tickets sits right beside it.",
+      "path": "Up next",
+      "keywords": "schedule agenda daily overview next morning calendar events"
+    },
+    "attention": {
+      "title": "Needs your attention",
+      "summary": "Catch overdue tasks and decisions waiting for you.",
+      "details": "Come back to an unfinished task, a missed reminder or a shared activity that needs your input. Open the item to pick up where you left off.",
+      "example": "Your partner added a second hotel. Open the options and let them know which one you prefer.",
+      "path": "Needs your attention",
+      "keywords": "overdue late missed response action pending decision"
+    },
+    "cities": {
+      "title": "Clocks & weather",
+      "summary": "See both local times when you live apart.",
+      "details": "When you and your partner live in different cities, check both clocks before calling. You can turn on local weather, too.",
+      "example": "It’s lunchtime in New York and early evening in Lisbon. There’s still time for a video call before dinner.",
+      "path": "Local times",
+      "keywords": "zone different cities long distance weather forecast call partner time"
+    },
+    "quick-add": {
+      "title": "Quick add",
+      "summary": "Capture a thought from any tab with the center plus.",
+      "details": "Pick a reminder, note, event or another item. Add the details, then check who can see it before saving.",
+      "example": "Spot a book for a birthday gift? Save the idea as Only me while you’re still in the shop.",
+      "path": "+",
+      "keywords": "create fast gift add new item quick task shortcut capture"
+    },
+    "calendar": {
+      "title": "Calendar",
+      "summary": "Plan around events, days off and important dates.",
+      "details": "Look at a day in detail or scan the week ahead. Add an event for yourself or share it with your partner.",
+      "example": "Block out a quiet morning, then find a time that works for both of you to meet for lunch.",
+      "path": "Calendar",
+      "keywords": "schedule agenda holidays work birthday appointments days off"
+    },
+    "lists": {
+      "title": "To-do lists",
+      "summary": "Break big projects into steps you can check off.",
+      "details": "Keep a separate list for each project. Share a list so you can both see what’s done and what still needs doing.",
+      "example": "For moving day, tick off the keys, the boxes and the final meter reading as you go.",
+      "path": "To-do lists",
+      "keywords": "checklist tasks shopping chores todo to do grocery errands"
+    },
+    "reminders": {
+      "title": "Reminders",
+      "summary": "Set a one-off nudge or a repeating routine.",
+      "details": "Choose when a reminder is due. Set it to repeat for the things that come around every week or month.",
+      "example": "Water the plants every Sunday and book the annual checkup just once.",
+      "path": "Reminders",
+      "keywords": "alarm recurring repeat task alert notification routine"
+    },
+    "activities": {
+      "title": "Activities",
+      "summary": "Compare options, add your picks and agree on a plan.",
+      "details": "Save links and prices together. Compare the details side by side, discuss the trade-offs and keep the decision with your next steps.",
+      "example": "One sofa fits the room. The other delivers sooner. Each of you can add an opinion before you decide.",
+      "path": "Activities",
+      "keywords": "options choices comparing compare price decide decisions shared collaboration project budget"
+    },
+    "trips": {
+      "title": "Trips",
+      "summary": "Keep flights, bookings and packing lists together.",
+      "details": "Collect flight options and the prices you find, map out the itinerary and keep travel documents with the trip.",
+      "example": "Open Lisbon to check the arrival time, find the hotel confirmation and tick the adapter off your packing list.",
+      "path": "Trips",
+      "keywords": "holidays vacation travel itinerary flights packing lists tickets passport plans hotel documents booking"
+    },
+    "occasions": {
+      "title": "Occasions",
+      "summary": "Save gift ideas and keep an eye on your budget.",
+      "details": "Plan a birthday or anniversary. Compare gifts, record costs and follow deliveries. Keep a surprise private with Only me.",
+      "example": "With $80 set aside and $35 already spent, you know you have $45 left for flowers and a card.",
+      "path": "Occasions",
+      "keywords": "gifts present surprise budget cost party holidays celebrations wishlist birthdays anniversary delivery expenses"
+    },
+    "letters": {
+      "title": "Letters",
+      "summary": "Write now and choose when your partner can open it.",
+      "details": "Keep a draft to yourself until you’re ready. Send the letter to your partner with a day in mind for them to read it.",
+      "example": "Write a note before your partner leaves and give them something to open on the first morning away.",
+      "path": "Letters",
+      "keywords": "message mail date later send timed love draft"
+    },
+    "gestures": {
+      "title": "A little love",
+      "summary": "Send a hug or a few words just because.",
+      "details": "Choose a gesture, make the words your own and send it to your partner. Revisit the little moments in your history.",
+      "example": "A tap and a “You’ve got this” before the big interview.",
+      "path": "A little love",
+      "keywords": "heart love hug thinking of you kiss gesture surprise"
+    },
+    "checkins": {
+      "title": "Daily check-ins",
+      "summary": "Make time to ask about each other’s day.",
+      "details": "Check in with your partner even when your schedules don’t line up. Come back to their answer when you have a moment.",
+      "example": "On a late shift? Answer when you have a break and pick up the conversation over breakfast.",
+      "path": "Daily check-ins",
+      "keywords": "feel check in daily question answer partner routine"
+    },
+    "journal": {
+      "title": "Feelings journal",
+      "summary": "Name a feeling and add a few words about your day.",
+      "details": "Pick the mood that fits right now. Write down what’s behind it and look back at past entries when you want to reflect.",
+      "example": "A quiet walk turned a hard morning around. Make a note of what helped.",
+      "path": "Journal",
+      "keywords": "diary mood log private reflection daily feelings emotions"
+    },
+    "experiences": {
+      "title": "Shared experiences",
+      "summary": "Collect films, songs, books and ideas for days out.",
+      "details": "Save titles and links from different services in one collection. With a partner, compare picks and leave your own ratings.",
+      "example": "One of you saves a film on Tuesday. By Friday you can see whether you both want to watch it.",
+      "path": "Shared experiences",
+      "keywords": "movies music songs playlists tv watchlist streaming shows games restaurants books reviews picks recommendations"
+    },
+    "scrapbooks": {
+      "title": "Scrapbooks",
+      "summary": "Turn photos and captions into a book you can keep.",
+      "details": "Choose a page layout, add photos and write the words that belong with them. Add pages and export the finished book as a PDF.",
+      "example": "Pair the first and last photos from Lisbon and write down the unexpected highlight of the trip.",
+      "path": "Scrapbooks",
+      "keywords": "photos pictures album book template layouts pdf design captions memories"
+    },
+    "selfies": {
+      "title": "Selfie calendar",
+      "summary": "Look back at everyday photos by date.",
+      "details": "Save a selfie for a day, then browse the calendar to rediscover the ordinary moments between the big occasions.",
+      "example": "Look back at the first day in your new apartment, before the boxes were even unpacked.",
+      "path": "Selfie calendar",
+      "keywords": "camera daily photos selfies pictures date history"
+    },
+    "memories": {
+      "title": "Memories",
+      "summary": "Keep the story behind a photo with the photo.",
+      "details": "Add a title and a few words while the moment is fresh. Choose whether it stays in your space or belongs to both of you.",
+      "example": "A picture of two cups becomes the story of how you missed the train and found your favorite café.",
+      "path": "Memories",
+      "keywords": "images photos pictures story album stories journal moments"
+    },
+    "notes": {
+      "title": "Notes",
+      "summary": "Give ideas, references and little details a home.",
+      "details": "Write something down for yourself or keep a shared note you can both update. Search for it again when you need it.",
+      "example": "Keep the recipe and your changes together so you remember how much lemon you used last time.",
+      "path": "Notes",
+      "keywords": "text write private ideas writing list edit collaborate search"
+    },
+    "places": {
+      "title": "Our places",
+      "summary": "Map the places you love and those still on your list.",
+      "details": "Keep future stops on your bucket list and places you visited under Been there. Switch to the map to see what’s nearby.",
+      "example": "Save a Lisbon lookout from Maps today and add it to your itinerary once you’ve picked your dates.",
+      "path": "Our places",
+      "keywords": "maps location pin saved bucket list visited favorites restaurant café travel"
+    },
+    "contacts": {
+      "title": "Contact cards",
+      "summary": "Keep useful numbers and services easy to find.",
+      "details": "Save the name and details of someone you might need again. Share the card with your partner if you both use the service.",
+      "example": "You both know who fixed the kitchen sink last time and how to get in touch.",
+      "path": "Contact cards",
+      "keywords": "phone numbers contacts services details address repair business"
+    },
+    "counters": {
+      "title": "Counters",
+      "summary": "Count down to a date or see how long it’s been.",
+      "details": "Look ahead to events you’re excited about and keep a timeline of the milestones you’ve already passed.",
+      "example": "Keep the days until your next trip next to the years since your first one.",
+      "path": "Counters",
+      "keywords": "anniversary date milestone countdown days timeline duration birthday time"
+    },
+    "sort": {
+      "title": "Items to sort",
+      "summary": "Save a link now and give it a home later.",
+      "details": "Come back to items you saved in a hurry. Check the details and choose the right place for each one.",
+      "example": "That link from lunch turns out to be a hotel. Move it into the trip you’re planning.",
+      "path": "Items to sort",
+      "keywords": "inbox organize unsorted saved smart share links sort later"
+    }
+  }
+}
