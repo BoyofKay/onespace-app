@@ -1,7 +1,8 @@
-"""Acceptance tests for the 24 realistic, fully localized OneSpace journeys."""
+"""Acceptance tests for the 30 realistic, fully localized OneSpace journeys."""
 from pathlib import Path
 from bs4 import BeautifulSoup
 import sys
+import json
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'content'))
 from journeys_apart_01 import JOURNEYS as A1
@@ -33,6 +34,38 @@ for lang in ('en','ar','es','fr','de'):
         mode_page=BeautifulSoup((ROOT/prefix/slug).read_text(encoding='utf8'),'html.parser')
         assert len(mode_page.select('a.journey-preview'))==count,(lang,mode)
         assert len(mode_page.select('details.journey-show-more'))==1,(lang,mode)
+        route = '/' + prefix
+        assert mode_page.main.get('data-for') == mode
+        assert mode_page.select_one('.choose a[aria-current="page"]')['href'] == route + slug[:-5] + '/'
+        assert len(mode_page.select('.choose a')) == 3
+        assert len(mode_page.select('#get-the-app .store-badge')) == 2
+        assert mode_page.select_one('#' + {'apart':'clocks', 'together':'week', 'solo':'flats'}[mode])
+        assert len(mode_page.select('#cards .book:not([hidden])')) == 3
+        catalog = mode_page.select('.catalog .entry')
+        data = json.loads(mode_page.select_one('#audience-data').string)
+        stories = data['stories']
+        assert len(catalog) == len(stories) == 30
+        assert {a['data-story'] for a in catalog} == stories.keys()
+        assert {a['data-story'] for a in mode_page.select('#cards .book')} == {
+            'story-'+j['slug'] for j in J if j['mode'] == mode}
+        assert mode_page.select_one('#actions a')['data-story'] in {
+            a['data-story'] for a in mode_page.select('#cards .book')}
+        assert len(mode_page.select('#related a')) == 4
+        for a in mode_page.select('a[data-story]'):
+            key = a['data-story']
+            assert a['href'] == route+'scenarios/#'+key, (lang,mode,key)
+            assert doc.find(id=key), (lang,mode,key)
+        for a in catalog:
+            story = stories[a['data-story']]
+            assert a.b.get_text() == story['title']
+            assert len(story['steps']) == 3 and all(story['steps'])
+            assert (ROOT/'assets'/'space'/(story['icon']+'.webp')).is_file()
+            page, _, fragment = story['link'].partition('#')
+            assert page.startswith(route) and '..' not in page
+            target = ROOT / page.strip('/') / 'index.html'
+            assert target.is_file(), target
+            if fragment:
+                assert f'id="{fragment}"' in target.read_text(encoding='utf8'), (lang,story['link'])
         more = mode_page.select_one('details.journey-show-more summary')
         assert more,(lang,mode)
         assert more.get_text(' ',strip=True).strip()[-1] not in ['+','−','×','x'],(lang,mode,'extra manual icon')
