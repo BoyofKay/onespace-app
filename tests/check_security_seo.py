@@ -1,6 +1,7 @@
 """Non-destructive website security and search-discovery regression checks."""
 from pathlib import Path
 from bs4 import BeautifulSoup
+import hashlib
 import json
 import re
 
@@ -31,6 +32,12 @@ for lang in LANGS:
         assert title and title.get_text(strip=True), (lang,page,'title')
         canonical=soup.find('link',rel='canonical')
         assert canonical and canonical.get('href','').startswith('https://onespace.live/'), (lang,page,'canonical')
+        # Chat apps cache previews by address: the picture must exist and carry its own content hash.
+        share=soup.find('meta',property='og:image')['content']
+        picture=ROOT/'assets'/'press'/f'share-{lang}.jpg'
+        digest=hashlib.sha256(picture.read_bytes()).hexdigest()[:10]
+        assert share==f'https://onespace.live/assets/press/{picture.name}?v={digest}', (lang,page,'link preview image')
+        assert picture.stat().st_size<300_000, (lang,'link preview image is too heavy for chat apps')
         alternate={a.get('hreflang') for a in soup.find_all('link',rel='alternate')}
         assert set(LANGS).issubset(alternate), (lang,page,'hreflang parity')
         assert soup.html.get('lang')==lang, (lang,page,'wrong locale')

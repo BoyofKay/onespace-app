@@ -36,7 +36,7 @@ import sys as _sys
 _sys.path.insert(0, str(ROOT / 'content'))
 from deep_pages import DEEP, COMPARE  # noqa: E402
 from arabic_copy_overrides import revise
-from full_localization import NEW_LANGS, LANGS, build_locales, GLOSSARY as _GLOSSARY
+from full_localization import NEW_LANGS, LANGS, build_locales, share_image, GLOSSARY as _GLOSSARY
 import faq_master  # 27 Nov 2026: one FAQ for website and app (content/faq/*.json)
 faq_master.register_translations(_GLOSSARY)
 import qa_design as qa
@@ -231,7 +231,10 @@ if (location.hash === '#plans') {
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{BASE}assets/press/og-image.png">
+<meta property="og:image" content="{share_image('en')}">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#155BF5">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
@@ -2184,9 +2187,12 @@ def arabic_page(html, name):
     for b in soup.find_all('button', class_='lang'):
         b.string = 'English'
         b['aria-label'] = 'Switch to English'
+    share = soup.find('meta', property='og:image')
+    if share is not None:
+        share['content'] = share_image('ar')
     # Arabic social cards have their own typeset artwork. Keep downloads and previews in sync.
-    for asset in soup.select('meta[property="og:image"], .assets-grid [download], .assets-grid img'):
-        attr = {'meta': 'content', 'a': 'href', 'img': 'src'}[asset.name]
+    for asset in soup.select('.assets-grid [download], .assets-grid img'):
+        attr = {'a': 'href', 'img': 'src'}[asset.name]
         if asset.has_attr('data-ar-href'):
             asset[attr] = asset['data-ar-href']
         elif 'assets/press/' in asset.get(attr, '') and not asset.has_attr('data-ar-src'):

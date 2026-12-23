@@ -4,6 +4,7 @@ Every translated page is built from the exact original English DOM. No reduced
 templates, no missing tutorials, demo cards, screenshot assets or theme controls.
 JSON translations are committed; a release NEVER calls a translation service.
 """
+import hashlib
 import json
 import re
 from pathlib import Path
@@ -218,6 +219,13 @@ def translations_for(root, locale):
         raise RuntimeError('Missing committed reviewed translation catalogue: '+str(file))
     return json.loads(file.read_text(encoding='utf-8'))
 
+def share_image(locale):
+    """Link preview image. Chat apps cache it by address, so new artwork gets a new one."""
+    rel = f'assets/press/share-{locale}.jpg'
+    digest = hashlib.sha256((Path(__file__).resolve().parent.parent / rel).read_bytes()).hexdigest()[:10]
+    return f'{BASE}{rel}?v={digest}'
+
+
 def localized_path(name, locale):
     return BASE+locale+'/' + ('' if name == 'index.html' else name)
 
@@ -316,7 +324,7 @@ def localize_html(src, name, locale, translated):
     if c:c['href']=canonical
     for p,value in (('og:title',soup.title.get_text(strip=True) if soup.title else None),
                     ('og:description',head.find('meta',attrs={'name':'description'}).get('content') if head.find('meta',attrs={'name':'description'}) else None),
-                    ('og:url',canonical),('og:locale',locale)):
+                    ('og:url',canonical),('og:locale',locale),('og:image',share_image(locale))):
         tag=head.find('meta',attrs={'property':p})
         if not tag:
             tag=soup.new_tag('meta')
