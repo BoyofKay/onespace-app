@@ -36,7 +36,7 @@ import sys as _sys
 _sys.path.insert(0, str(ROOT / 'content'))
 from deep_pages import DEEP, COMPARE  # noqa: E402
 from arabic_copy_overrides import revise
-from full_localization import NEW_LANGS, LANGS, build_locales, share_image, GLOSSARY as _GLOSSARY
+from full_localization import NEW_LANGS, LANGS, build_locales, share_image, SHARE_PAGES, GLOSSARY as _GLOSSARY
 import faq_master  # 27 Nov 2026: one FAQ for website and app (content/faq/*.json)
 faq_master.register_translations(_GLOSSARY)
 import qa_design as qa
@@ -231,7 +231,7 @@ if (location.hash === '#plans') {
 <meta property="og:description" content="{escape(desc)}">
 <meta property="og:url" content="{canonical}">
 <meta property="og:type" content="website">
-<meta property="og:image" content="{share_image('en')}">
+<meta property="og:image" content="{share_image('en', page)}">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -2189,7 +2189,7 @@ def arabic_page(html, name):
         b['aria-label'] = 'Switch to English'
     share = soup.find('meta', property='og:image')
     if share is not None:
-        share['content'] = share_image('ar')
+        share['content'] = share_image('ar', name)
     # Arabic social cards have their own typeset artwork. Keep downloads and previews in sync.
     for asset in soup.select('.assets-grid [download], .assets-grid img'):
         attr = {'a': 'href', 'img': 'src'}[asset.name]
