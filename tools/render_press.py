@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Render the marketing images in assets/press/ (needs Playwright + Chrome).
-    python3 tools/render_press.py
+    python3 tools/render_press.py [file ...]
+The share-*.jpg link previews repeat the homepage hero, so run build.py first.
 """
 import asyncio, shutil, sys
 from pathlib import Path
@@ -14,7 +15,8 @@ CSS = (ROOT / 'assets' / 'os.css').read_text()
 # Brand fonts bundled in tools/fonts (SIL Open Font License), so images never fall back to a default serif.
 FONT_DIR = Path(__file__).resolve().parent / 'fonts'
 FONTS = ''.join(f"@font-face{{font-family:'Plus Jakarta Sans';font-weight:{w};src:url('{(FONT_DIR / f'plus-jakarta-sans-latin-{w}-normal.woff2').as_uri()}') format('woff2')}}" for w in (400, 500, 600, 700, 800)) + \
-    ''.join(f"@font-face{{font-family:'IBM Plex Sans Arabic';font-weight:{w};src:url('{(FONT_DIR / f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2').as_uri()}') format('woff2')}}" for w in (400, 600, 700))
+    ''.join(f"@font-face{{font-family:'IBM Plex Sans Arabic';font-weight:{w};src:url('{(FONT_DIR / f'ibm-plex-sans-arabic-arabic-{w}-normal.woff2').as_uri()}') format('woff2')}}" for w in (400, 600, 700)) + \
+    f"@font-face{{font-family:Inter;font-weight:400 800;src:url('{(FONT_DIR / 'inter-latin-variable-normal.woff2').as_uri()}') format('woff2')}}"
 
 
 def doc(w, h, inner, bg):
@@ -91,10 +93,6 @@ def campaign_images(lang):
         return f'<div style="position:absolute;{other}:{offset}px;top:{top}px">{real_device(name, lang, width)}</div>'
 
     layout = {
-        'og-image': (1200, 630, HERO_BG, f'''
-            <div {attr} style="position:absolute;top:72px;{side}:68px;width:570px">{brand(34)}
-                {headline(72)}{copy(536, 28)}</div>
-            {phone('counters', 210, 325, 134)}{phone('calendar', 254, 48, 38)}'''),
         'social-square': (1080, 1080, HERO_BG, f'''
             <div {attr} style="position:absolute;top:154px;{side}:70px;width:535px">{brand(42)}
                 <div style="height:56px"></div>{headline(78)}{copy(470, 33)}
@@ -113,7 +111,30 @@ def campaign_images(lang):
     return {f'{name}{suffix}.png': spec for name, spec in layout.items()}
 
 
-IMAGES = {**store_images(), **campaign_images('en'), **campaign_images('ar')}
+def share_images():
+    """Link previews for chat and social apps: the homepage hero in every site language."""
+    from bs4 import BeautifulSoup
+    out = {}
+    for lang in build.LANGS:
+        page = ROOT / ('' if lang == 'en' else lang) / 'index.html'
+        copy = BeautifulSoup(page.read_text(encoding='utf-8'), 'html.parser').select_one('.ob-copy')
+        first, second = (el.get_text(strip=True) for el in copy.select('h1 span'))
+        body = copy.p.get_text(' ', strip=True)
+        ar = lang == 'ar'
+        side, other = ('right', 'left') if ar else ('left', 'right')
+        font = "'IBM Plex Sans Arabic'" if ar else 'Inter'
+        size = 84 if len(second) < 13 else 74
+        out[f'share-{lang}.jpg'] = (1200, 630, '#050912', f'''
+            <div lang="{lang}" dir="{'rtl' if ar else 'ltr'}" style="position:absolute;inset:0;color:#fff;background:radial-gradient(60% 88% at {'14%' if ar else '86%'} 66%,#0c1f4d 0%,rgba(4,16,43,0) 83%)">
+              <img src="assets/orbit/orbit.webp" style="position:absolute;width:630px;max-width:none;{other}:-34px;top:34px{';transform:scaleX(-1)' if ar else ''}">
+              <div style="position:absolute;top:58px;{side}:64px;width:540px">
+                <div dir="ltr" style="display:inline-flex;align-items:center;gap:14px;font:800 38px/1 Inter,sans-serif;letter-spacing:-.05em"><img src="assets/mark.svg" style="width:56px;height:56px">OneSpace</div>
+                <div style="font:{700 if ar else 800} {size}px/{1.25 if ar else 1.04} {font},sans-serif;letter-spacing:{'0' if ar else '-.052em'};margin:{44 if ar else 62}px 0 28px;white-space:nowrap">{first}<br>{second.rstrip('.')}<span style="color:#ff9b34">.</span></div>
+                <div style="font:400 25px/1.5 {font},sans-serif;color:#c3ccde;max-width:470px;text-wrap:pretty">{body}</div></div></div>''')
+    return out
+
+
+IMAGES = {**share_images(), **store_images(), **campaign_images('en'), **campaign_images('ar')}
 
 
 async def main():
@@ -130,7 +151,8 @@ async def main():
             await pg.evaluate('document.fonts.ready')
             tmp.unlink()
             assert await pg.evaluate('Array.from(document.images).every(im => im.complete && im.naturalWidth)'), name
-            await pg.screenshot(path=str(ROOT / 'assets' / 'press' / name))
+            opts = {'type': 'jpeg', 'quality': 88} if name.endswith('.jpg') else {}
+            await pg.screenshot(path=str(ROOT / 'assets' / 'press' / name), **opts)
             await pg.close()
         await b.close()
     previews()
