@@ -7,7 +7,7 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 PAGES = ["index.html", "compare.html", "smart-sharing.html", "decide-together.html", "trips.html", "occasions.html", "watchlists.html", "memories.html", "everyday.html", "features.html", "connect-care.html", "long-distance.html", "living-together.html",
          "tutorials.html", "whats-new.html", "faq.html",
-         "support.html", "share-kit.html", "guides.html", "guide-long-distance-ideas.html", "guide-mental-load.html", "guide-anniversary-planning.html", "privacy.html", "terms.html", "delete-account.html", "404.html"]
+         "support.html", "guides.html", "guide-long-distance-ideas.html", "guide-mental-load.html", "guide-anniversary-planning.html", "privacy.html", "terms.html", "delete-account.html", "404.html"]
 import sys
 sys.path.insert(0, str(ROOT / "content"))
 from guide_additions_1 import GUIDE_ADDITIONS_1
@@ -198,7 +198,7 @@ def main():
         errors.append("Fictional testing prototypes must not feed rating structured data")
     connect=(ROOT/"connect-care.html").read_text(encoding="utf-8")
     for marker in ('id="letters"', 'id="gestures"', 'id="checkins"', 'id="journal"',
-                   'assets/app/en/letters.webp', 'assets/app/en/love.webp'):
+                   'assets/app/en/home/connect.webp', 'assets/app/focus/gesture.webp'):
         if marker not in connect:
             errors.append(f"Connect & Care missing section or real screenshot: {marker}")
     smart=(ROOT/"smart-sharing.html").read_text(encoding="utf-8")
@@ -247,15 +247,16 @@ def main():
             '/assets/badges/google-play-en.png' not in index or 'app-id=6848156579' not in index):
         errors.append("Both approved store badges and the iPhone Smart App Banner are required")
     # Feedback follow-through: no unrelated map in Smart Sharing, no double Connect,
-    # the editorial headings use the existing signature coral italic.
+    # new screens and headline should match the Orbit brand.
     sharing = (ROOT / 'smart-sharing.html').read_text(encoding='utf-8')
     features = (ROOT / 'features.html').read_text(encoding='utf-8')
     if 'assets/app/en/places_map.webp' in sharing.split('<section class="tint">',1)[0]:
         errors.append("Smart Sharing hero cannot show an unrelated map screenshot")
-    if 'sharing-preview-wrap' not in sharing or 'assets/app/en/lists.webp' not in sharing:
-        errors.append("Smart Sharing must illustrate its share flow and show a real shared list")
-    if 'editorial-hero-title' not in sharing or 'editorial-hero-title' not in features:
-        errors.append("Key feature headlines must use established brand serif accent")
+    if ('assets/app/focus/place.webp' not in sharing or 'class="fd-path"' not in sharing or
+            'assets/app/focus/checklist.png' not in (ROOT / 'everyday.html').read_text(encoding='utf8')):
+        errors.append("Smart Share needs the actual saved-place screen and workflow. Everyday needs the new list.")
+    if 'class="lk-copy"' not in sharing or 'editorial-hero-title' not in features:
+        errors.append("Key feature headlines must use the Orbit design")
     if features.count('id="connect"') != 1:
         errors.append("Features page must have one Connect section, not duplicate Connect & Care")
     if "iOS coming soon” refers to the app release" in index:
@@ -265,8 +266,8 @@ def main():
     connect = (ROOT / 'connect-care.html').read_text(encoding='utf-8')
     if 'assets/app/en/connect.webp' in connect.split('id="journal"',1)[-1].split('connection-followup',1)[0]:
         errors.append("Feelings journal must not claim a generic Connect screen is the journal")
-    if 'gesture-capture-slots' not in connect:
-        errors.append("Gesture popup and history capture slots must be preserved")
+    if 'assets/app/focus/gesture.webp' not in connect.split('id="gestures"',1)[-1].split('</article>',1)[0]:
+        errors.append("A Little Love must show a real gesture from the new app")
     # Ensure new marketing UI and original protected flows survive regeneration.
     for locale in ("index.html", "ar/index.html"):
         page = (ROOT / locale).read_text(encoding="utf-8")

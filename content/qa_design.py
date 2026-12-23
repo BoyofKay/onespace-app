@@ -217,6 +217,6 @@ def paper_for(page):
     if page in ('connect-care.html','watchlists.html','long-distance.html','living-together.html') or any(
             term in page for term in ('-conversation','-distance','-routines','-scrapbook','-moments','-date-night')):
         return 'connect'
-    if page in ('memories.html','smart-sharing.html','guides.html','tutorials.html','faq.html','scenarios.html','share-kit.html') or page.startswith('guide-'):
+    if page in ('memories.html','smart-sharing.html','guides.html','tutorials.html','faq.html','scenarios.html') or page.startswith('guide-'):
         return 'library'
     return 'today'

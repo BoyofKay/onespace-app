@@ -9,8 +9,8 @@ from bs4 import BeautifulSoup, NavigableString
 
 FEATURE_TERMS = {
   "today": {
-    "en": ["Since You Were Away", "Today view", "Today"],
-    "ar": ["أثناء غيابك", "شاشة «اليوم»", "«اليوم»"],
+    "en": ["Since you were away", "Today view", "Today"],
+    "ar": ["منذ غيابك", "شاشة «اليوم»", "«اليوم»"],
     "es": ["Mientras no estabas", "pantalla Hoy", "en Hoy", "abre Hoy"],
     "fr": ["Aujourd’hui", "aujourd’hui"],
     "de": ["öffnet Heute", "auf Heute", "Heute"],
@@ -30,7 +30,7 @@ FEATURE_TERMS = {
     "de": ["tägliche Checkliste", "wiederkehrende Aufgaben", "gemeinsame Liste", "Packliste", "Checkliste", "Liste"],
   },
   "activities": {
-    "en": ["shared Coordinate activity", "Coordinate activity", "shared activity", "activity"],
+    "en": ["shared activity", "activity"],
     "ar": ["نشاطًا مشتركًا", "نشاط مشترك", "النشاط", "نشاط"],
     "es": ["actividad compartida", "actividad"],
     "fr": ["activité commune", "activité partagée", "activité"],
@@ -142,11 +142,11 @@ FEATURE_TERMS = {
     "de": ["privaten Anlass", "Anlass"],
   },
   "themes": {
-    "en": ["romantic rose accent", "theme"],
-    "ar": ["بلمسة وردية رومانسية", "سمة التطبيق"],
-    "es": ["acento rosa romántico", "aspecto de la app"],
-    "fr": ["accent rose romantique", "thème de l’application"],
-    "de": ["romantischen Rosé-Akzent", "App-Design"],
+    "en": ["chooses a background"],
+    "ar": ["تختار لينا خلفية"],
+    "es": ["elige un fondo"],
+    "fr": ["choisit un fond"],
+    "de": ["einen Hintergrund"],
   },
   "privacy": {
     "en": ["Only me", "private attachments"],

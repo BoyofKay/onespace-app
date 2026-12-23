@@ -98,14 +98,20 @@ for lang in ('en','ar','es','fr','de'):
 by_slug = {j['slug']: j for j in J}
 assert all('documents' in by_slug['reunion-from-flight-to-memory']['stages'][2][0].lower() for _ in [0])
 assert 'themes' in by_slug['anniversary-across-the-ocean']['features']
-assert 'Automatic seasonal appearance' in by_slug['anniversary-across-the-ocean']['stages'][3][0]
+# Appearance is chosen by the user, and the scrapbook picker offers 20 designs.
+for i, phrase in enumerate(('chooses a background', 'تختار لينا خلفية', 'elige un fondo',
+                            'choisit un fond', 'wählt Lina einen Hintergrund')):
+    assert phrase in by_slug['anniversary-across-the-ocean']['stages'][3][i], i
+    park, savings = ('بارك لين', '١٥٠') if i == 1 else ('Park Lane', '150')
+    viewing = by_slug['a-move-without-forty-tabs']['stages'][1][i]
+    assert park in viewing and savings in viewing, i
 assert 'exact location' in by_slug['the-apartment-before-the-move']['stages'][1][0]
 assert 'memories' in by_slug['her-family-celebration-from-afar']['features']
-assert '22 available layouts' in by_slug['her-family-celebration-from-afar']['stages'][2][0]
+assert '20 available designs' in by_slug['her-family-celebration-from-afar']['stages'][2][0]
 assert 'PDF' in by_slug['her-family-celebration-from-afar']['stages'][4][0]
 for locale_index in range(5):
     assert 'PDF' in by_slug['her-family-celebration-from-afar']['stages'][4][locale_index]
-    assert '22' in by_slug['her-family-celebration-from-afar']['stages'][2][locale_index]
+    assert '20' in by_slug['her-family-celebration-from-afar']['stages'][2][locale_index]
 comparison=(ROOT/'compare.html').read_text(encoding='utf8')
 tutorials=(ROOT/'tutorials.html').read_text(encoding='utf8')
 assert 'the-sofa-decision' not in comparison

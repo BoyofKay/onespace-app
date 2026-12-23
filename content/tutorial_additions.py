@@ -18,11 +18,11 @@ TUTORIAL_ADDITIONS = {
           "Öffne Heute, nachdem dein Partner etwas geändert hat."
         ],
         [
-          "Look in Since You Were Away for the updates that need your attention.",
-          "راجع قسم «أثناء غيابك» لمعرفة التحديثات التي تستحق انتباهك.",
-          "Busca en Mientras no estabas las novedades importantes.",
+          "Find Since you were away to see what changed.",
+          "راجع «منذ غيابك» لمعرفة المستجدات.",
+          "Busca las novedades en «Mientras no estabas».",
           "Consultez les nouveautés depuis votre dernière visite.",
-          "Sieh unter den Neuigkeiten seit deinem letzten Besuch nach."
+          "Sieh dir die Änderungen seit deinem letzten Besuch an."
         ],
         [
           "Open the related item to see the full conversation or plan.",
@@ -43,11 +43,11 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Find the living arrangement control in your shared space.",
-          "ابحث عن خيار طريقة العيش في مساحتكما المشتركة.",
-          "Busca la opción de convivencia en vuestro espacio compartido.",
-          "Trouvez le réglage du mode de vie dans votre espace commun.",
-          "Finde die Einstellung für eure Wohnsituation."
+          "Open Me → My Space → Living arrangement & meeting dates.",
+          "افتح «أنا» ← «مساحتي» ← «ترتيب المعيشة ومواعيد اللقاء».",
+          "Abre Yo → Mi espacio → Convivencia y fechas de encuentro.",
+          "Ouvrez Moi → Mon espace → Mode de vie et dates de rencontre.",
+          "Öffne Ich → Mein Bereich → Wohnsituation und Treffen."
         ],
         [
           "Select Living apart or Living together to match your current situation.",
@@ -77,25 +77,25 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Open To-do and Checklists in Remember and create a new checklist.",
-          "افتح «المهام والقوائم» في «تذكّر» وأنشئ قائمة جديدة.",
-          "Abre Tareas y listas en Recordar y crea una lista.",
-          "Dans Se souvenir, ouvrez Tâches et listes et créez une liste.",
-          "Öffne Aufgaben und Checklisten in Merken und erstelle eine Liste."
+          "Open Plan → To-do lists and tap + to create a list.",
+          "افتح «الخطة» ← «قوائم المهام» واضغط على + لإنشاء قائمة.",
+          "Abre Plan → Listas de tareas y toca + para crear una lista.",
+          "Ouvrez Plan → Listes de tâches et touchez + pour créer une liste.",
+          "Öffne Plan → Aufgabenlisten und tippe auf +, um eine Liste anzulegen."
         ],
         [
-          "Add your routine items and choose a daily recurring schedule.",
-          "أضف عناصر روتينك واختر التكرار اليومي.",
-          "Añade las tareas habituales y elige repetición diaria.",
-          "Ajoutez vos tâches et choisissez une répétition quotidienne.",
-          "Trage deine Routine ein und stelle die tägliche Wiederholung ein."
+          "Write one task per line. Choose Repeat and set it to daily.",
+          "اكتب كل مهمة في سطر منفصل. اختر «تكرار» وحدّد التكرار اليومي.",
+          "Escribe una tarea por línea. Toca Repetir y elige Cada día.",
+          "Écrivez une tâche par ligne. Choisissez Répéter, puis Tous les jours.",
+          "Schreibe jede Aufgabe in eine eigene Zeile. Wähle Wiederholen und dann Täglich."
         ],
         [
-          "Complete today's items; the next cycle starts with fresh checkboxes.",
-          "أكمل عناصر اليوم؛ وستبدأ الدورة التالية بعلامات غير محددة.",
-          "Marca las tareas de hoy; el siguiente ciclo empieza con casillas nuevas.",
-          "Cochez les tâches du jour ; la prochaine occurrence repart à zéro.",
-          "Erledige die heutigen Punkte; die nächste Runde beginnt mit leeren Kästchen."
+          "Check off today’s tasks. The list starts fresh tomorrow.",
+          "ضع علامة على المهام التي أنجزتها اليوم. غدًا تبدأ بقائمة فارغة من العلامات.",
+          "Marca las tareas de hoy. Mañana aparecerán otra vez sin marcar.",
+          "Cochez les tâches du jour. Demain, les cases seront à nouveau vides.",
+          "Hake die Aufgaben für heute ab. Morgen sind alle Kästchen wieder leer."
         ]
       ]
     },
@@ -109,25 +109,25 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Open saved contacts in Remember and choose Add.",
-          "افتح جهات التواصل المحفوظة في «تذكّر» واختر «إضافة».",
-          "Abre Contactos guardados en Recordar y pulsa Añadir.",
-          "Ouvrez les contacts enregistrés dans Se souvenir et ajoutez-en un.",
-          "Öffne gespeicherte Kontakte in Merken und wähle Hinzufügen."
+          "Open Library → Contact cards → Add contact card.",
+          "افتح «المكتبة» ← «بطاقات جهات الاتصال» ← «إضافة بطاقة جهة اتصال».",
+          "Abre Biblioteca → Fichas de contacto → Añadir ficha.",
+          "Ouvrez Bibliothèque → Fiches de contact → Ajouter une fiche.",
+          "Öffne Bibliothek → Kontaktkarten → Kontaktkarte hinzufügen."
         ],
         [
-          "Add the name, relationship, useful details and any notes you both want to remember.",
-          "أدخل الاسم وصلته بكما والتفاصيل المفيدة وأي ملاحظات.",
-          "Añade nombre, relación, datos útiles y notas que queráis recordar.",
-          "Saisissez le nom, le lien, les informations utiles et vos notes.",
-          "Ergänze Name, Beziehung, nützliche Angaben und Notizen."
+          "Give the card a name and add a number or an address. Use the notes to remember how you met.",
+          "سمِّ البطاقة وأضف رقمًا أو عنوانًا. دوّن في الملاحظات كيف تعرّفت إلى هذا الشخص.",
+          "Ponle nombre a la ficha y añade un número o una dirección. Anota cómo os conocisteis.",
+          "Nommez la fiche, puis ajoutez un numéro ou une adresse. Notez comment vous avez fait connaissance.",
+          "Benenne die Karte und ergänze eine Nummer oder Adresse. Notiere, wie ihr euch kennengelernt habt."
         ],
         [
-          "Save privately or share it with your partner according to the available visibility setting.",
-          "احفظه خاصًا أو شاركه مع شريكك حسب خيار الرؤية المتاح.",
-          "Guárdalo en privado o compártelo según el ajuste de visibilidad.",
-          "Enregistrez-le en privé ou partagez-le selon sa visibilité.",
-          "Speichere es privat oder geteilt, je nach Sichtbarkeit."
+          "Choose Shared or Only me, then save the card.",
+          "اختر «مشترك» أو «أنا فقط»، ثم احفظ البطاقة.",
+          "Elige Compartido o Solo yo y guarda la ficha.",
+          "Choisissez Partagé ou Moi uniquement, puis enregistrez la fiche.",
+          "Wähle Geteilt oder Nur ich und speichere die Karte."
         ]
       ]
     },
@@ -141,11 +141,11 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Use Quick add or open the reminder section.",
-          "استخدم «إضافة سريعة» أو افتح قسم التذكيرات.",
-          "Usa Añadir rápido o abre Recordatorios.",
-          "Utilisez Ajout rapide ou ouvrez les rappels.",
-          "Nutze Schnell hinzufügen oder öffne Erinnerungen."
+          "Tap the central + and choose Reminder, or open Plan → Reminders.",
+          "اضغط على + في المنتصف واختر «تذكير»، أو افتح «الخطة» ← «التذكيرات».",
+          "Toca el + central y elige Recordatorio, o abre Plan → Recordatorios.",
+          "Touchez le + central et choisissez Rappel, ou ouvrez Plan → Rappels.",
+          "Tippe in der Mitte auf + und wähle Erinnerung oder öffne Plan → Erinnerungen."
         ],
         [
           "Enter a clear action and due date, and choose the appropriate recipient.",
@@ -175,11 +175,11 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Create a shared activity in Coordinate and give it one clear question.",
-          "أنشئ نشاطًا مشتركًا في «نسّق» وضع له سؤالًا واضحًا.",
-          "Crea una actividad compartida y plantea una pregunta clara.",
-          "Créez une activité commune avec une question précise.",
-          "Erstelle eine gemeinsame Aktivität mit einer klaren Frage."
+          "In Plan → Activities, start a shared activity and give it one clear question.",
+          "من «الخطة» ← «الأنشطة»، ابدأ نشاطًا مشتركًا واكتب سؤالك بوضوح.",
+          "En Plan → Actividades, crea una actividad compartida y plantea una pregunta concreta.",
+          "Dans Plan → Activités, créez une activité partagée et posez une question précise.",
+          "Erstelle unter Plan → Aktivitäten eine geteilte Aktivität und formuliere eine konkrete Frage."
         ],
         [
           "Add both options, their links, prices, advantages and drawbacks.",
@@ -207,18 +207,18 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Open the apartment's shared activity in Coordinate.",
-          "افتح نشاط الشقة المشترك في «نسّق».",
-          "Abre la actividad compartida del piso.",
-          "Ouvrez l’activité commune liée au logement.",
-          "Öffne die gemeinsame Wohnungsaktivität."
+          "Go to Plan → Activities and open the shared activity for the apartment.",
+          "افتح «الخطة» ← «الأنشطة» واختر النشاط المشترك الخاص بالشقة.",
+          "En Plan → Actividades, abre la actividad compartida del piso.",
+          "Dans Plan → Activités, ouvrez l’activité partagée pour l’appartement.",
+          "Öffne unter Plan → Aktivitäten die geteilte Aktivität zur Wohnung."
         ],
         [
-          "Add the photos as image components, with helpful captions.",
-          "أضف الصور كمكونات صور مع تعليق مفيد.",
-          "Añade las fotos como imágenes con pies de foto.",
-          "Ajoutez les photos avec des légendes utiles.",
-          "Füge die Fotos mit hilfreichen Beschriftungen hinzu."
+          "In Details, add the photos with a caption for each room.",
+          "أضف صور الغرف في «التفاصيل» واكتب وصفًا لكل غرفة.",
+          "En Detalles, añade las fotos con una breve descripción de cada habitación.",
+          "Dans Détails, ajoutez les photos avec une légende pour chaque pièce.",
+          "Füge unter Details Fotos mit einer Beschreibung für jedes Zimmer hinzu."
         ],
         [
           "Add the location or map link and keep it alongside the price, notes and comments.",
@@ -273,18 +273,18 @@ TUTORIAL_ADDITIONS = {
       ],
       "steps": [
         [
-          "Open Memories and create a shared scrapbook; choose from the 22 page designs.",
-          "افتح «الذكريات» وأنشئ ألبومًا مشتركًا واختر من 22 تصميمًا للصفحات.",
-          "Abre Recuerdos, crea un álbum compartido y elige entre 22 diseños.",
-          "Ouvrez Souvenirs, créez un album partagé et choisissez parmi 22 modèles.",
-          "Öffne Erinnerungen, erstelle ein gemeinsames Album und wähle aus 22 Designs."
+          "In Connect → Scrapbooks, start a new scrapbook. Choose Both of us and pick a layout.",
+          "من «تواصل» ← «ألبومات الذكريات»، أنشئ ألبومًا جديدًا. اختر «كلانا» وحدّد تصميم الصفحة.",
+          "En Conectar → Álbumes, crea un álbum. Elige Para los dos y selecciona un diseño.",
+          "Dans Échanger → Albums, créez un album. Choisissez Tous les deux et une mise en page.",
+          "Lege unter Verbinden → Alben ein neues Album an. Wähle Wir beide und ein Layout."
         ],
         [
-          "Add photos and captions, invite your partner and wait for their acceptance before they edit.",
-          "أضف الصور والتعليقات وادعُ شريكك وانتظر قبول الدعوة قبل مشاركته التحرير.",
-          "Añade fotos y textos e invita a tu pareja; debe aceptar antes de editar.",
-          "Ajoutez photos et légendes, puis invitez votre partenaire ; il doit accepter avant de modifier.",
-          "Füge Fotos und Texte hinzu, lade deinen Partner ein und warte auf seine Zusage vor der Bearbeitung."
+          "Add a photo and a caption, then save the page. You can both edit it and add more pages.",
+          "أضف صورة وتعليقًا ثم احفظ الصفحة. يمكنكما تعديلها وإضافة صفحات أخرى.",
+          "Añade una foto y un texto y guarda la página. Los dos podéis editarla y añadir más páginas.",
+          "Ajoutez une photo et une légende, puis enregistrez la page. Chacun peut la modifier et ajouter d’autres pages.",
+          "Füge ein Foto und einen Text hinzu und speichere die Seite. Ihr könnt sie beide bearbeiten und weitere Seiten hinzufügen."
         ],
         [
           "Open the viewer and use its PDF sharing control to send the full book to family.",
@@ -329,33 +329,33 @@ TUTORIAL_ADDITIONS = {
     },
     {
       "t": [
-        "Let an anniversary set the romantic accent",
-        "اجعل الذكرى تضيف لمسة رومانسية للتطبيق",
-        "Activa el toque romántico del aniversario",
-        "Activez l’accent romantique de l’anniversaire",
-        "Aktiviere den romantischen Jahrestagsakzent"
+        "Plan ahead for your anniversary",
+        "استعدّ لذكراكما السنوية",
+        "Prepara vuestro aniversario con tiempo",
+        "Préparez votre anniversaire de couple",
+        "Plane euren Jahrestag im Voraus"
       ],
       "steps": [
         [
-          "Save your relationship anniversary as an occasion.",
-          "احفظ ذكرى العلاقة كمناسبة.",
-          "Guarda vuestro aniversario como ocasión.",
-          "Enregistrez votre anniversaire comme occasion.",
-          "Speichere euren Jahrestag als Anlass."
+          "Open Me → Settings → Our relationship and save your anniversary under Birthdays, anniversary & special dates.",
+          "افتح «أنا» ← «الإعدادات» ← «علاقتنا» واحفظ تاريخ ذكراكما في «أعياد الميلاد والذكرى السنوية والتواريخ المميزة».",
+          "Abre Yo → Ajustes → Nuestra relación y guarda la fecha en Cumpleaños, aniversario y fechas especiales.",
+          "Dans Moi → Réglages → Notre relation, enregistrez votre anniversaire de couple parmi les dates spéciales.",
+          "Öffne Ich → Einstellungen → Unsere Beziehung und speichere euren Jahrestag unter Geburtstage, Jahrestag und besondere Daten."
         ],
         [
-          "In your appearance settings, choose Automatic for seasonal styling.",
-          "في إعدادات المظهر اختر «تلقائي» للمظهر الموسمي.",
-          "En Apariencia, elige Automático para los estilos estacionales.",
-          "Dans Apparence, choisissez Automatique pour les styles saisonniers.",
-          "Wähle in Darstellung für saisonale Stile Automatisch."
+          "Open Plan → Occasions, tap + and select the date you saved.",
+          "افتح «الخطة» ← «المناسبات» واضغط على + واختر التاريخ الذي حفظته.",
+          "Abre Plan → Ocasiones, toca + y elige la fecha que guardaste.",
+          "Ouvrez Plan → Occasions, touchez + et sélectionnez la date enregistrée.",
+          "Öffne Plan → Anlässe, tippe auf + und wähle das gespeicherte Datum aus."
         ],
         [
-          "On the anniversary date, the app can apply the romantic accent on your device.",
-          "في يوم الذكرى يمكن أن يطبّق التطبيق اللمسة الرومانسية على هاتفك.",
-          "Ese día, la app podrá aplicar el toque romántico en tu teléfono.",
-          "Le jour venu, l’application pourra adopter l’accent romantique sur votre appareil.",
-          "Am Jahrestag kann die App den romantischen Akzent auf deinem Gerät anzeigen."
+          "Choose Only me if it’s a surprise. Add a gift idea and a reminder for the day you need to order it.",
+          "اختر «أنا فقط» إذا كانت مفاجأة. أضف فكرة هدية وتذكيرًا باليوم الذي تحتاج فيه إلى طلبها.",
+          "Elige Solo yo si es una sorpresa. Añade una idea de regalo y un recordatorio para el día del pedido.",
+          "Pour une surprise, choisissez Moi uniquement. Ajoutez une idée de cadeau et un rappel pour le jour de la commande.",
+          "Wähle Nur ich, wenn es eine Überraschung sein soll. Ergänze eine Geschenkidee und eine Erinnerung für den Tag der Bestellung."
         ]
       ]
     }

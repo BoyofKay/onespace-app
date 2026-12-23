@@ -23,7 +23,6 @@ iPhone — https://apps.apple.com/app/id6848156579
 - [Tutorials](https://onespace.live/tutorials.html)
 - [Guides](https://onespace.live/guides.html)
 - [Support](https://onespace.live/support.html)
-- [Share Kit](https://onespace.live/share-kit.html)
 - [Smart Sharing](https://onespace.live/smart-sharing.html)
 - [Decide Together](https://onespace.live/decide-together.html)
 - [Trips](https://onespace.live/trips.html)

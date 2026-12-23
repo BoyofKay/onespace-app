@@ -1,6 +1,8 @@
 from pathlib import Path
 from bs4 import BeautifulSoup
 from check_features import check_all as check_features
+from check_learn import check_learn
+from check_focus import check_all as check_focus
 
 ROOT=Path(__file__).resolve().parents[1]
 required={'mega-features':{'features.html','smart-sharing.html','decide-together.html','trips.html',
@@ -130,3 +132,5 @@ for phrase in ('font-size:12.75px!important','font-size:10.5px!important','borde
     assert phrase in css,phrase
 print('PASS: five-language navigation, four tabs, Orbit, app screenshots, homepage video and store links.')
 check_features()
+check_learn()
+check_focus()
