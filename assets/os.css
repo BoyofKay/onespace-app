@@ -881,7 +881,9 @@ html[lang="ar"] .serif, html[lang="ar"] .promise { font-family:var(--font-ar); f
  .top .menu.open{display:flex;justify-content:flex-start;max-height:calc(100dvh - 70px);overflow-y:auto;overscroll-behavior:contain}
  .top .menu.open>*{flex-shrink:0}
  .top .menu .drop{position:relative}
- .top .menu .drop>button{width:100%;justify-content:space-between;text-align:start;font-size:16px;padding:13px 8px}
+ .top .menu .drop>button{width:100%;justify-content:space-between}
+ .top .menu>.drop>button,
+ .top .menu>a:not(.menu-cta):not([href$="#get-the-app"]){text-align:start;font-size:16px;padding:13px 8px}
  .top .menu .drop-panel{position:static;display:none;width:auto;min-width:0;padding:0 0 8px;
     box-shadow:none;border:0;background:transparent}
  .top .menu .drop.open>.drop-panel{display:block}
