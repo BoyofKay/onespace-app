@@ -92,7 +92,7 @@ for lang_idx,lang in enumerate(('en','ar','es','fr','de')):
                        'when subscriptions launch','plan to introduce subscriptions'):
             assert phrase not in text,phrase
         assert 'random installation id' in privacy.get_text(' ',strip=True).lower()
-        assert 'announcements are off by default' in faq.get_text(' ',strip=True).lower()
+        assert 'starts on for android and off for iphone' in faq.get_text(' ',strip=True).lower()
 
     assert faq.select_one('#subscriptions-price summary'),lang
     subscriptions=next(group for group in _faq_web_groups() if group['id']=='subscriptions')
