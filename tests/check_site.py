@@ -27,6 +27,7 @@ class Inspect(HTMLParser):
     def __init__(self):
         super().__init__()
         self.refs = []
+        self.social_items = []
         self.ids = set()
         self.h1 = 0
         self.main = 0
@@ -35,6 +36,8 @@ class Inspect(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
+        if "footer-social-item" in values.get("class", "").split():
+            self.social_items.append((tag, values))
         if tag in self.ui:
             self.ui[tag] += 1
         for marker, attr in (('theme','data-theme-pick'),('views','data-views'),
@@ -82,6 +85,14 @@ def main():
         try:
             parser.feed(file.read_text(encoding="utf-8"))
             parsed[path] = parser
+            live = [attrs for tag, attrs in parser.social_items if tag == "a"]
+            pending = [attrs for tag, attrs in parser.social_items if tag == "span"]
+            if (len(live) != 1 or live[0].get("href") != "https://www.youtube.com/channel/UCV_cery1tiH5wZbQoBHGyRQ"
+                    or "OneSpace" not in live[0].get("aria-label", "")
+                    or not {"noopener", "noreferrer"} <= set(live[0].get("rel", "").split())):
+                errors.append(f"{path}: missing or unsafe OneSpace YouTube link")
+            if len(pending) != 4 or any("href" in item or item.get("role") != "img" for item in pending):
+                errors.append(f"{path}: unpublished channels must remain noninteractive")
             if parser.h1 != 1:
                 errors.append(f"{path}: expected one H1, got {parser.h1}")
             if parser.main != 1:
@@ -237,10 +248,6 @@ def main():
                 errors.append(f"{prefix}index.html: obsolete homepage component: {marker}")
     if 'data-testimonial-carousel' in index or 'class="store-rating-row"' in index:
         errors.append("Hidden testimonial and store-rating prototypes must not render publicly")
-    if index.count('class="footer-social-item"') != 5:
-        errors.append("All five noninteractive footer social placeholders are required")
-    if 'href="#"' in index.split('<div class="footer-social">')[-1].split('</div>', 1)[0]:
-        errors.append("Social placeholders must not have fake links")
     if not (ROOT / 'assets/app/en/checkins.png').is_file():
         errors.append("Genuine demo couple check-in screenshot must exist")
     if ('/assets/badges/app-store-en.svg' not in index or

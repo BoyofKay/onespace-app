@@ -262,6 +262,12 @@ if (location.hash === '#plans') {
 
 
 def foot():
+    def social_placeholder(name, symbol):
+        label = f'{name} — coming soon'
+        key = K(label, f'{name} — قريبًا')
+        return (f'<span class="footer-social-item" role="img" aria-label="{label}" '
+                f'data-i18n-attr="aria-label:{key}"><span aria-hidden="true">{symbol}</span></span>')
+
     def col(title, title_ar, links):
         items = ''.join(f'<li><a href="{h}">{T(e, a)}</a></li>' for h, e, a in links)
         return f'<div>{T(title, title_ar, "h4")}<ul>{items}</ul></div>'
@@ -272,14 +278,20 @@ def foot():
       <a class="brand" href="./"><img src="assets/mark.svg" alt="" width="48" height="48"><span class="brand-name">OneSpace</span>{N(TAGLINE, 'span', 'brand-tagline', 'dir="auto"')}</a>
       {N('A private space for your plans and memories, on your own or with a partner.', 'p')}
       <p class="foot-mail"><a href="mailto:hello@onespace.live">hello@onespace.live</a></p>
-      <div class="footer-social" aria-label="Social media channels coming soon">
-        <span class="footer-social-item" role="img" aria-label="Instagram — coming soon"><span aria-hidden="true">◎</span><span class="footer-social-tooltip">Instagram</span></span>
-        <span class="footer-social-item" role="img" aria-label="Facebook — coming soon"><span aria-hidden="true">f</span><span class="footer-social-tooltip">Facebook</span></span>
-        <span class="footer-social-item" role="img" aria-label="YouTube — coming soon"><span aria-hidden="true">▶</span><span class="footer-social-tooltip">YouTube</span></span>
-        <span class="footer-social-item" role="img" aria-label="TikTok — coming soon"><span aria-hidden="true">♪</span><span class="footer-social-tooltip">TikTok</span></span>
-        <span class="footer-social-item" role="img" aria-label="LinkedIn — coming soon"><span aria-hidden="true">in</span><span class="footer-social-tooltip">LinkedIn</span></span>
+      <div class="footer-social" role="group" aria-label="Social media" data-i18n-attr="aria-label:{K('Social media', 'وسائل التواصل الاجتماعي')}">
+        {social_placeholder('Instagram', '◎')}
+        {social_placeholder('Facebook', 'f')}
+        <a class="footer-social-item" href="https://www.youtube.com/channel/UCV_cery1tiH5wZbQoBHGyRQ" target="_blank" rel="noopener noreferrer"
+           aria-label="OneSpace on YouTube" data-i18n-attr="aria-label:{K('OneSpace on YouTube', 'قناة OneSpace على يوتيوب')}">
+          <svg width="22" height="16" aria-hidden="true" focusable="false">
+            <rect width="22" height="16" rx="5" fill="#ff0033"/>
+            <path d="M9 4.5L15 8 9 11.5Z" fill="white"/>
+          </svg>
+        </a>
+        {social_placeholder('TikTok', '♪')}
+        {social_placeholder('LinkedIn', 'in')}
       </div>
-      <p class="footer-social-note">{T('Social channels coming soon', 'حسابات التواصل الاجتماعي قريبًا')}</p>
+      <p class="footer-social-note">{T('More social channels coming soon', 'المزيد من حسابات التواصل الاجتماعي قريبًا')}</p>
     </div>
     {col('Product', 'المنتج', [('features.html', 'Features', 'المزايا'), ('tutorials.html', 'Tutorials', 'الدروس'), ('whats-new.html', "What's new", 'الجديد')])}
     {col('Who it’s for', _nov_ar('Who it’s for'), [('long-distance.html', 'Living apart', 'متباعدان'), ('living-together.html', 'Living together', 'تحت سقف واحد'), ('on-my-own.html', 'On my own', _nov_ar('On my own'))])}
