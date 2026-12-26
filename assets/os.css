@@ -1382,12 +1382,14 @@ html[dir=rtl] .founder-platform-notice{text-align:start}
 @media(max-width:620px){.testi-card{flex-basis:86%}.review-preview-grid{grid-template-columns:1fr}
  .review-preview-head{align-items:start}.review-slider-actions{align-self:start}
  .review-store-metrics strong{font-size:23px}}
-/* Non-clickable social placeholders, not fake links or fake accounts. */
-.footer-social{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 3px}
+/* Only live social channels are links. */
+.footer-social{display:flex;gap:8px;margin:16px 0 3px}
 .footer-social-item{width:33px;height:33px;border:1px solid #52617D;border-radius:9px;display:flex;
  align-items:center;justify-content:center;color:#C7D2E1;opacity:.8;font-size:15px;font-weight:800;position:relative}
-.footer-social-item .footer-social-tooltip{display:none}
+a.footer-social-item{flex-shrink:0;opacity:1;border-color:#8597b7}
+a.footer-social-item:is(:hover,:focus-visible){border-color:#fff;background:#253354}
 .footer-social-note{font-size:11px;color:#AAB8CA;margin:7px 0 0}
+@media(max-width:620px){.foot > div:first-child{grid-column:1 / -1}}
 
 
 /* 2026-11-18 feedback pass: retain the site's established bold sans / coral italic serif. */

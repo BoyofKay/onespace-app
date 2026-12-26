@@ -945,7 +945,7 @@ CURATED["es"].update({
   "Choose a theme without resetting the demo.": "Cambien de tema sin reiniciar la demo.",
   "Quick questions": "Preguntas frecuentes",
   "All questions →": "Todas las preguntas →",
-  "Social channels coming soon": "Redes sociales: próximamente"
+  "More social channels coming soon": "Pronto estaremos en más redes sociales"
 })
 CURATED["fr"].update({
   "SMART DETAILS": "DES DÉTAILS BIEN PENSÉS",
@@ -994,7 +994,7 @@ CURATED["fr"].update({
   "Choose a theme without resetting the demo.": "Changez de thème sans recommencer la démo.",
   "Quick questions": "Questions rapides",
   "All questions →": "Toutes les questions →",
-  "Social channels coming soon": "Réseaux sociaux : bientôt disponibles"
+  "More social channels coming soon": "Bientôt sur d’autres réseaux sociaux"
 })
 CURATED["de"].update({
   "SMART DETAILS": "CLEVER IM ALLTAG",
@@ -1043,7 +1043,7 @@ CURATED["de"].update({
   "Choose a theme without resetting the demo.": "Wechselt das Design, ohne die Tour zurückzusetzen.",
   "Quick questions": "Kurze Fragen",
   "All questions →": "Alle Fragen →",
-  "Social channels coming soon": "Social-Media-Kanäle folgen bald"
+  "More social channels coming soon": "Weitere Social-Media-Kanäle folgen bald"
 })
 
 # 2026-11-18: platform-neutral Founder signup and transparent testimonial accessibility.
@@ -1065,7 +1065,7 @@ CURATED["es"].update({
   "Join as an iPhone Founder →": "Registrarse como Fundador con iPhone →",
   "LinkedIn — coming soon": "LinkedIn — próximamente",
   "TikTok — coming soon": "TikTok — próximamente",
-  "YouTube — coming soon": "YouTube — próximamente",
+  "OneSpace on YouTube": "OneSpace en YouTube",
   "Next testimonial": "Siguiente testimonio",
   "Previous testimonial": "Testimonio anterior",
   "Registration is open now for Android and iPhone couples. The first 250 couples to confirm get one Founder number for both partners, free early access when their version is ready, and a say in what we build. Founder benefits will be announced before any pricing.": "Ya está abierto el registro para parejas con Android o iPhone. Las primeras 250 parejas que confirmen obtendrán un número de Fundador compartido, acceso anticipado gratuito cuando su versión esté lista y voz en el desarrollo. Anunciaremos las ventajas antes de fijar precios.",
@@ -1109,7 +1109,7 @@ CURATED["fr"].update({
   "Join as an iPhone Founder →": "S’inscrire comme Fondateur sur iPhone →",
   "LinkedIn — coming soon": "LinkedIn — bientôt",
   "TikTok — coming soon": "TikTok — bientôt",
-  "YouTube — coming soon": "YouTube — bientôt",
+  "OneSpace on YouTube": "OneSpace sur YouTube",
   "Next testimonial": "Témoignage suivant",
   "Previous testimonial": "Témoignage précédent",
   "Registration is open now for Android and iPhone couples. The first 250 couples to confirm get one Founder number for both partners, free early access when their version is ready, and a say in what we build. Founder benefits will be announced before any pricing.": "Les inscriptions sont ouvertes aux couples sur Android et iPhone. Les 250 premiers couples confirmés obtiendront un numéro Fondateur commun, un accès anticipé gratuit dès que leur version sera prête et pourront contribuer à son évolution. Les avantages seront annoncés avant les tarifs.",
@@ -1153,7 +1153,7 @@ CURATED["de"].update({
   "Join as an iPhone Founder →": "Als iPhone-Nutzer Gründerplatz sichern →",
   "LinkedIn — coming soon": "LinkedIn – demnächst",
   "TikTok — coming soon": "TikTok – demnächst",
-  "YouTube — coming soon": "YouTube – demnächst",
+  "OneSpace on YouTube": "OneSpace auf YouTube",
   "Next testimonial": "Nächste Beispielstimme",
   "Previous testimonial": "Vorherige Beispielstimme",
   "Registration is open now for Android and iPhone couples. The first 250 couples to confirm get one Founder number for both partners, free early access when their version is ready, and a say in what we build. Founder benefits will be announced before any pricing.": "Die Anmeldung ist für Paare mit Android oder iPhone geöffnet. Die ersten 250 bestätigten Paare erhalten eine gemeinsame Gründernummer, kostenlosen frühen Zugang sobald ihre Version bereit ist, und können die Entwicklung mitgestalten. Die Vorteile werden vor der Preisgestaltung bekannt gegeben.",
@@ -1185,19 +1185,19 @@ CURATED["es"].update({
   "Long-distance": "A distancia",
   "Real OneSpace notifications screen": "Captura real de las notificaciones de OneSpace",
   "Registration now:": "Inscripciones abiertas:",
-  "Social media channels coming soon": "Redes sociales próximamente"
+  "Social media": "Redes sociales"
 })
 CURATED["fr"].update({
   "Long-distance": "À distance",
   "Real OneSpace notifications screen": "Capture réelle des notifications OneSpace",
   "Registration now:": "Inscriptions ouvertes :",
-  "Social media channels coming soon": "Réseaux sociaux bientôt disponibles"
+  "Social media": "Réseaux sociaux"
 })
 CURATED["de"].update({
   "Long-distance": "Fernbeziehung",
   "Real OneSpace notifications screen": "Echter Screenshot der OneSpace-Mitteilungen",
   "Registration now:": "Anmeldung offen:",
-  "Social media channels coming soon": "Social-Media-Kanäle folgen bald"
+  "Social media": "Soziale Medien"
 })
 
 # Six-step guided demo and related accessibility/FAQ phrases.
