@@ -38,15 +38,15 @@
   ],
   [
    "Your rights and choices",
-   "<ul><li><b>Download</b> a copy of your account information (without photos and files): Me → Your data and account → Download my data.</li><li><b>Correct</b> your details in Me → Profile.</li><li><b>Delete</b> your account in the app (with a 7-day period to cancel), or ask us on the <a href=\"delete-account.html\">Delete your account</a> page.</li><li><b>Notifications</b> can be turned off at any time in the app or in your phone settings.</li><li><b>Usage statistics</b> can be switched off in Settings → Privacy.</li></ul>",
+   "<ul><li><b>Download</b> a copy of your account information (without photos and files): Me → Your data and account → Download my data.</li><li><b>Correct</b> your details in Me → Profile.</li><li><b>Delete</b> your account in the app (with a 7-day period to cancel), or ask us on the <a href=\"delete-account.html\">Delete your account</a> page.</li><li><b>Notifications</b> can be turned off at any time in the app or in your phone settings.</li><li><b>Usage statistics</b> can be switched off in Settings → Privacy.</li></ul><p>After you sign out, your phone still receives your notifications, until another account signs in on it or your account is deleted. To stop them, use your phone’s notification settings.</p>",
    "حقوقك وخياراتك",
-   "<ul><li><b>نزّل</b> نسخة من بيانات حسابك (دون الصور والملفات): «أنا» ← «بياناتك وحسابك» ← «تنزيل بياناتي».</li><li><b>صحّح</b> بياناتك من «أنا» ← «الملف الشخصي».</li><li><b>احذف</b> حسابك من التطبيق (مع مهلة 7 أيام للإلغاء)، أو اطلب ذلك من صفحة <a href=\"delete-account.html\">حذف حسابك</a>.</li><li>يمكنك إيقاف <b>الإشعارات</b> في أي وقت من التطبيق أو من إعدادات هاتفك.</li><li><b>إحصاءات الاستخدام</b> يمكن إيقافها من الإعدادات ← الخصوصية.</li></ul>"
+   "<ul><li><b>نزّل</b> نسخة من بيانات حسابك (دون الصور والملفات): «أنا» ← «بياناتك وحسابك» ← «تنزيل بياناتي».</li><li><b>صحّح</b> بياناتك من «أنا» ← «الملف الشخصي».</li><li><b>احذف</b> حسابك من التطبيق (مع مهلة 7 أيام للإلغاء)، أو اطلب ذلك من صفحة <a href=\"delete-account.html\">حذف حسابك</a>.</li><li>يمكنك إيقاف <b>الإشعارات</b> في أي وقت من التطبيق أو من إعدادات هاتفك.</li><li><b>إحصاءات الاستخدام</b> يمكن إيقافها من الإعدادات ← الخصوصية.</li></ul><p>بعد تسجيل الخروج، يستمر هاتفك في استقبال إشعاراتك حتى يسجّل حساب آخر الدخول عليه أو يُحذف حسابك. لإيقافها استخدم إعدادات الإشعارات في هاتفك.</p>"
   ],
   [
    "Security",
-   "<p>Data travels encrypted (HTTPS). Access is checked on the server for every item. On your phone you can lock the app with your fingerprint or phone PIN. No system is perfect; if something goes wrong that affects you, we will tell you.</p>",
+   "<p>Data travels encrypted (HTTPS). Access is checked on the server for every item. On your phone you can lock the app with your fingerprint or phone PIN. No system is perfect; if something goes wrong that affects you, we will tell you.</p><p>So that pages open quickly, the app keeps copies of what you last saw, and of photos you opened, in its private storage on your phone. They are removed when you sign out.</p>",
    "الأمان",
-   "<p>تنتقل البيانات مشفّرة (HTTPS). ويُتحقق من صلاحية الوصول على الخادم لكل عنصر. ويمكنك قفل التطبيق على هاتفك ببصمتك أو رمز هاتفك. لا يوجد نظام مثالي؛ وإذا حدث ما يمسّك فسنخبرك.</p>"
+   "<p>تنتقل البيانات مشفّرة (HTTPS). ويُتحقق من صلاحية الوصول على الخادم لكل عنصر. ويمكنك قفل التطبيق على هاتفك ببصمتك أو رمز هاتفك. لا يوجد نظام مثالي؛ وإذا حدث ما يمسّك فسنخبرك.</p><p>لكي تُفتح الصفحات بسرعة، يحتفظ التطبيق في مساحته الخاصة على هاتفك بنسخ مما رأيته آخر مرة ومن الصور التي فتحتها. وتُزال عند تسجيل الخروج.</p>"
   ],
   [
    "Children",

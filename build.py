@@ -1918,7 +1918,22 @@ _NEW_22 = ['Use OneSpace on your own, and invite someone when you’re ready.',
            'Events say who’s taking part and can have their own time zone.',
            'A daily selfie calendar, scrapbooks you can both edit, and Nudge partner.',
            'Invite your partner by email; invitations expire after 48 hours.']
+_NEW_130 = ["On Google Play now. The iPhone version follows after Apple’s review.",
+            "Sign in once and OneSpace opens straight away. App lock is there if you want it.",
+            "Pages open with what you saw last, then update quietly.",
+            "Finish or snooze a reminder from the notification.",
+            "Start on your own from the first minute. Invite your partner or enter their code in Connect.",
+            "Occasional ideas and holiday wishes, which you can turn off at any time."]
+_NEW_110 = ["Today, Plan, Connect and Library, with new pictures, cards and forms.",
+            "Light, Dark or Automatic, which follows your phone.",
+            "Compare the options of an activity side by side.",
+            "Bring back something you removed for up to 30 days."]
+# Newest first. A version is listed once it is in a store.
 WHATS_NEW = [
+    ("24 December 2026", _nov_ar("24 December 2026"), "Version 1.3.0: faster and simpler", _nov_ar("Version 1.3.0: faster and simpler"),
+     _NEW_130, [_nov_ar(x) for x in _NEW_130]),
+    ("23 December 2026", _nov_ar("23 December 2026"), "Version 1.1.0: a new design", _nov_ar("Version 1.1.0: a new design"),
+     _NEW_110, [_nov_ar(x) for x in _NEW_110]),
     ('December 2026', _nov_ar('December 2026'), 'OneSpace is on Google Play and the App Store', _nov_ar('OneSpace is on Google Play and the App Store'),
      ['Android app on Google Play', 'iPhone app on the App Store', 'Sharing into OneSpace from your other apps'],
      [_nov_ar('Android app on Google Play'), _nov_ar('iPhone app on the App Store'), _nov_ar('Sharing into OneSpace from your other apps')]),
@@ -1938,8 +1953,8 @@ WHATS_NEW = [
 
 def page_whats_new():
     h = head('whats-new.html', "What's new in OneSpace", 'الجديد في OneSpace',
-             'The latest OneSpace updates: places and a map, smarter counters, clearer notifications, Arabic improvements and more.',
-             'أحدث تحديثات OneSpace: الأماكن والخريطة وعدّادات أذكى وإشعارات أوضح وتحسينات العربية وغيرها.')
+             "The latest OneSpace updates: a new design, faster pages, better notifications, places and a map, and more.",
+             _nov_ar("The latest OneSpace updates: a new design, faster pages, better notifications, places and a map, and more."))
     items = ''.join(f'''<article class="reveal">{T(w, war, 'div', 'when')}{T(t, tar, 'h3')}<ul class="ticks">{''.join(f"<li>{T(e, a)}</li>" for e, a in zip(en, ar))}</ul></article>'''
                     for w, war, t, tar, en, ar in WHATS_NEW)
     return h + page_hero("What's new", 'الجديد', 'Better every week, shaped by real couples.', 'أفضل كل أسبوع، بآراء أزواج حقيقيين.',
