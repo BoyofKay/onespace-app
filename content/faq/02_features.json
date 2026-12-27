@@ -264,6 +264,13 @@
        "es": "Hazlo repetir si hace falta. Márcalo Urgente solo si debe sonar en horas de sueño.",
        "fr": "Faites-le répéter si besoin. Marquez-le Urgent seulement s’il doit sonner pendant le sommeil.",
        "de": "Lass sie bei Bedarf wiederholen. Markiere sie nur als Dringend, wenn sie in der Schlafenszeit klingeln muss."
+      },
+      {
+       "en": "On Android, turn on Ring like an alarm for the ones you must not miss. They ring until you press Done or Snooze.",
+       "ar": "على أندرويد، فعّل «رنين مثل المنبه» لما لا يجب أن يفوتك. يستمر الرنين حتى تضغط «تم» أو «تأجيل».",
+       "es": "En Android, activa Sonar como una alarma para los que no puedes perderte. Suenan hasta que pulses Hecho o Posponer.",
+       "fr": "Sur Android, activez Sonner comme une alarme pour ceux à ne pas manquer. Ils sonnent jusqu’à ce que vous touchiez Terminé ou Reporter.",
+       "de": "Aktiviere auf Android „Wie ein Wecker klingeln“ für alles, was du nicht verpassen darfst. Es klingelt, bis du Erledigt oder Später drückst."
       }
      ]
     ],

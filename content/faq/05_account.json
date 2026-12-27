@@ -80,11 +80,11 @@
        "de": "Danach werden dein Konto, deine Nur-ich-Einträge, Fotos und Einstellungen endgültig gelöscht."
       },
       {
-       "en": "What you share with your current partner is deleted too. Your partner keeps their own Only me items.",
-       "ar": "ويُحذف أيضًا ما تشاركه مع شريكك الحالي، ويحتفظ شريكك بعناصره «أنا فقط».",
-       "es": "También se borra lo que compartes con tu pareja actual. Tu pareja conserva sus elementos Solo yo.",
-       "fr": "Ce que vous partagez avec votre partenaire actuel est aussi supprimé. Il garde ses éléments Moi seul.",
-       "de": "Was du mit deinem aktuellen Partner teilst, wird ebenfalls gelöscht. Dein Partner behält seine Nur-ich-Einträge."
+       "en": "The shared space ends too. Your partner keeps a private copy of what you shared, with your name on your comments and letters. Remove first what they should not keep.",
+       "ar": "وتنتهي المساحة المشتركة أيضًا. ويحتفظ شريكك بنسخة خاصة مما تشاركتماه، وعليها اسمك في تعليقاتك ورسائلك. أزل أولًا ما لا ينبغي أن يحتفظ به.",
+       "es": "El espacio compartido también termina. Tu pareja conserva una copia privada de lo que compartisteis, con tu nombre en tus comentarios y cartas. Quita antes lo que no deba conservar.",
+       "fr": "L’espace partagé prend fin aussi. Votre partenaire garde une copie privée de ce que vous avez partagé, avec votre nom sur vos commentaires et vos lettres. Retirez d’abord ce qu’il ne doit pas garder.",
+       "de": "Auch der gemeinsame Bereich endet. Dein Partner behält eine private Kopie von allem Geteilten, mit deinem Namen an deinen Kommentaren und Briefen. Entferne vorher, was er nicht behalten soll."
       }
      ]
     ]
@@ -104,31 +104,31 @@
     [
      "p",
      {
-      "en": "Either of you can end the shared space in Me → My Space. Everything shared in it is then permanently deleted for both of you.",
-      "ar": "يمكن لأي منكما إنهاء المساحة المشتركة من «أنا» ← «مساحتي». وعندها يُحذف كل ما شاركتماه فيها نهائيًا لكليكما.",
-      "es": "Cualquiera de los dos puede poner fin al espacio compartido en Yo → Mi espacio. Todo lo compartido se borra entonces para siempre para ambos.",
-      "fr": "Chacun de vous peut mettre fin à l’espace partagé dans Moi → Mon espace. Tout ce qui y était partagé est alors définitivement supprimé pour vous deux.",
-      "de": "Jeder von euch kann den gemeinsamen Bereich unter Ich → Mein Bereich beenden. Alles Geteilte wird dann für euch beide endgültig gelöscht."
+      "en": "Either of you can end the shared space in Me → My Space. Each of you then keeps a private copy of what you shared, with photos, files and letters. The two copies are separate.",
+      "ar": "يمكن لأي منكما إنهاء المساحة المشتركة من «أنا» ← «مساحتي». وعندها يحتفظ كل منكما بنسخة خاصة مما تشاركتماه، مع الصور والملفات والرسائل. والنسختان منفصلتان.",
+      "es": "Cualquiera de los dos puede poner fin al espacio compartido en Yo → Mi espacio. Cada uno conserva entonces una copia privada de lo compartido, con fotos, archivos y cartas. Las dos copias son independientes.",
+      "fr": "Chacun de vous peut mettre fin à l’espace partagé dans Moi → Mon espace. Chacun garde alors une copie privée de ce que vous avez partagé, avec photos, fichiers et lettres. Les deux copies sont séparées.",
+      "de": "Jeder von euch kann den gemeinsamen Bereich unter Ich → Mein Bereich beenden. Jeder behält dann eine private Kopie von allem Geteilten, mit Fotos, Dateien und Briefen. Die beiden Kopien sind getrennt."
      }
     ],
     [
      "p",
      {
-      "en": "If one of you deletes their account, everything you share is deleted too, once the 7 days to cancel have passed.",
-      "ar": "إذا حذف أحدكما حسابه، يُحذف كل ما تتشاركانه أيضًا بعد انتهاء مهلة الإلغاء، وهي 7 أيام.",
-      "es": "Si uno de los dos elimina su cuenta, también se borra todo lo que compartís, una vez pasados los 7 días para cancelar.",
-      "fr": "Si l’un de vous supprime son compte, tout ce que vous partagez est aussi supprimé, une fois passés les 7 jours pour annuler.",
-      "de": "Löscht einer von euch sein Konto, wird auch alles Geteilte gelöscht, sobald die 7 Tage zum Abbrechen vorbei sind."
+      "en": "If one of you deletes their account, the shared space ends once the 7 days to cancel have passed. The other person keeps their copy.",
+      "ar": "إذا حذف أحدكما حسابه، تنتهي المساحة المشتركة بعد انتهاء مهلة الإلغاء، وهي 7 أيام. ويحتفظ الشخص الآخر بنسخته.",
+      "es": "Si uno de los dos elimina su cuenta, el espacio compartido termina una vez pasados los 7 días para cancelar. La otra persona conserva su copia.",
+      "fr": "Si l’un de vous supprime son compte, l’espace partagé prend fin une fois passés les 7 jours pour annuler. L’autre personne garde sa copie.",
+      "de": "Löscht einer von euch sein Konto, endet der gemeinsame Bereich, sobald die 7 Tage zum Abbrechen vorbei sind. Die andere Person behält ihre Kopie."
      }
     ],
     [
      "p",
      {
-      "en": "There is no archive or backup of shared content. Each of you keeps your own Only me items and can invite someone new later.",
-      "ar": "لا يوجد أرشيف أو نسخة احتياطية للمحتوى المشترك. يحتفظ كل منكما بعناصره «أنا فقط» ويمكنه دعوة شخص جديد لاحقًا.",
-      "es": "No hay archivo ni copia del contenido compartido. Cada uno conserva sus elementos Solo yo y puede invitar a alguien más adelante.",
-      "fr": "Il n’y a ni archive ni sauvegarde du contenu partagé. Chacun garde ses éléments Moi seul et peut inviter quelqu’un plus tard.",
-      "de": "Es gibt kein Archiv und keine Sicherung geteilter Inhalte. Jeder behält seine Nur-ich-Einträge und kann später jemand Neues einladen."
+      "en": "Items you had removed, nudges and check-in requests are not kept. If the other person should not keep something, remove it before you leave. Only me items are never copied to them, and you can invite someone new later.",
+      "ar": "لا تُحفظ العناصر التي أزلتماها والتنبيهات اللطيفة وطلبات الاطمئنان. إذا كان هناك شيء لا ينبغي أن يحتفظ به الشخص الآخر، فأزله قبل المغادرة. ولا تُنسخ إليه عناصر «أنا فقط» أبدًا، ويمكنك دعوة شخص جديد لاحقًا.",
+      "es": "No se conservan los elementos que quitasteis, los toques ni las peticiones de cómo estás. Si la otra persona no debe conservar algo, quítalo antes de salir. Los elementos Solo yo nunca se le copian, y puedes invitar a alguien más adelante.",
+      "fr": "Les éléments que vous aviez retirés, les petits signes et les demandes de nouvelles ne sont pas gardés. Si l’autre ne doit pas garder quelque chose, retirez-le avant de partir. Les éléments Moi seul ne lui sont jamais copiés, et vous pourrez inviter quelqu’un plus tard.",
+      "de": "Einträge, die ihr entfernt hattet, Anstupser und Check-in-Anfragen bleiben nicht erhalten. Soll die andere Person etwas nicht behalten, entferne es vor dem Verlassen. Nur-ich-Einträge werden ihr nie kopiert, und du kannst später jemand Neues einladen."
      }
     ]
    ]
