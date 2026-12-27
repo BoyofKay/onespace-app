@@ -1918,12 +1918,13 @@ _NEW_22 = ['Use OneSpace on your own, and invite someone when you’re ready.',
            'Events say who’s taking part and can have their own time zone.',
            'A daily selfie calendar, scrapbooks you can both edit, and Nudge partner.',
            'Invite your partner by email; invitations expire after 48 hours.']
-_NEW_NEXT = ["A guide explains every page and form the first time you open it.",
-             "On Android, choose the reminders that ring like an alarm until you answer.",
-             "Your work schedule is in Plan, with shifts you name and color, and days off.",
-             "Public holidays follow your country, and the week starts on its usual day.",
-             "If you separate, each of you keeps a private copy of what you shared."]
-_NEW_130 = ["On Google Play now. The iPhone version follows after Apple’s review.",
+_NEW_140 = ["On Google Play now. The iPhone version follows after Apple’s review.",
+            "A guide explains every page and form the first time you open it.",
+            "On Android, choose the reminders that ring like an alarm until you answer.",
+            "Your work schedule is in Plan, with shifts you name and color, and days off.",
+            "Public holidays follow your country, and the week starts on its usual day.",
+            "If you separate, each of you keeps a private copy of what you shared."]
+_NEW_130 = ["On Google Play. On iPhone, all of this comes with version 1.4.0.",
             "Sign in once and OneSpace opens straight away. App lock is there if you want it.",
             "Pages open with what you saw last, then update quietly.",
             "Finish or snooze a reminder from the notification.",
@@ -1935,8 +1936,8 @@ _NEW_110 = ["Today, Plan, Connect and Library, with new pictures, cards and form
             "Bring back something you removed for up to 30 days."]
 # Newest first. A version is listed once it is in a store.
 WHATS_NEW = [
-    ("New", _nov_ar("New"), "A guide, shifts and reminders that ring", _nov_ar("A guide, shifts and reminders that ring"),
-     _NEW_NEXT, [_nov_ar(x) for x in _NEW_NEXT]),
+    ("27 December 2026", _nov_ar("27 December 2026"), "Version 1.4.0: a guide, shifts and reminders that ring", _nov_ar("Version 1.4.0: a guide, shifts and reminders that ring"),
+     _NEW_140, [_nov_ar(x) for x in _NEW_140]),
     ("24 December 2026", _nov_ar("24 December 2026"), "Version 1.3.0: faster and simpler", _nov_ar("Version 1.3.0: faster and simpler"),
      _NEW_130, [_nov_ar(x) for x in _NEW_130]),
     ("23 December 2026", _nov_ar("23 December 2026"), "Version 1.1.0: a new design", _nov_ar("Version 1.1.0: a new design"),
