@@ -3,29 +3,29 @@
   "documentation": "Update only the document and language that was actually revised; the date is not the site build date or visitor date.",
   "privacy": {
     "en": {
-      "date": "2026-12-22",
-      "version": "1.5",
-      "content_hash": "076d9220da6cd7f2096e26dec1bd484051c9651457274d569b5178ad92146dc4"
+      "date": "2026-12-27",
+      "version": "1.7",
+      "content_hash": "872f38cca1a96dc188d0565403ef52839941b9b4a81ebe063f16783593ba640e"
     },
     "ar": {
-      "date": "2026-12-22",
-      "version": "1.5",
-      "content_hash": "857c13f44842596d2a1959e9b73d4b6527fde68dc17d8d372a62d9a66e6a28e2"
+      "date": "2026-12-27",
+      "version": "1.7",
+      "content_hash": "95d1fb120affe0192cfb844e66ef894497b12d279b1323c4c7dedd0c01264d32"
     },
     "es": {
-      "date": "2026-12-22",
-      "version": "1.8",
-      "content_hash": "0442c8075002e81ca0b3f025eb6a793100ed6ec00ce2a74971528f455e59dbd2"
+      "date": "2026-12-27",
+      "version": "1.10",
+      "content_hash": "e1a70955b0b822e2b3bafff700825d22aa81dbaf82a243884ffd1c7a5931e984"
     },
     "fr": {
-      "date": "2026-12-22",
-      "version": "1.7",
-      "content_hash": "62bf6be25319baf1f6da506f542863f8715042276aabe6a48b06cf19dd62b849"
+      "date": "2026-12-27",
+      "version": "1.9",
+      "content_hash": "1c7e12d43d81c53d3348c6a7b6c2ee744a018ae2d179ec4be57a1b10b326b3e5"
     },
     "de": {
-      "date": "2026-12-22",
-      "version": "1.7",
-      "content_hash": "5350169b4c1093220b8ac80fc81cf1c533e861e0cb4c5bd81c14f0b07821419b"
+      "date": "2026-12-27",
+      "version": "1.9",
+      "content_hash": "15af74070ebaf2c3e0027ee5b5a8f3e2f85e212e7d1c5130d92858e3b56e550e"
     }
   },
   "terms": {
