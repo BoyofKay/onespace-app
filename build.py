@@ -1918,6 +1918,11 @@ _NEW_22 = ['Use OneSpace on your own, and invite someone when you’re ready.',
            'Events say who’s taking part and can have their own time zone.',
            'A daily selfie calendar, scrapbooks you can both edit, and Nudge partner.',
            'Invite your partner by email; invitations expire after 48 hours.']
+_NEW_NEXT = ["A guide explains every page and form the first time you open it.",
+             "On Android, choose the reminders that ring like an alarm until you answer.",
+             "Your work schedule is in Plan, with shifts you name and color, and days off.",
+             "Public holidays follow your country, and the week starts on its usual day.",
+             "If you separate, each of you keeps a private copy of what you shared."]
 _NEW_130 = ["On Google Play now. The iPhone version follows after Apple’s review.",
             "Sign in once and OneSpace opens straight away. App lock is there if you want it.",
             "Pages open with what you saw last, then update quietly.",
@@ -1930,6 +1935,8 @@ _NEW_110 = ["Today, Plan, Connect and Library, with new pictures, cards and form
             "Bring back something you removed for up to 30 days."]
 # Newest first. A version is listed once it is in a store.
 WHATS_NEW = [
+    ("New", _nov_ar("New"), "A guide, shifts and reminders that ring", _nov_ar("A guide, shifts and reminders that ring"),
+     _NEW_NEXT, [_nov_ar(x) for x in _NEW_NEXT]),
     ("24 December 2026", _nov_ar("24 December 2026"), "Version 1.3.0: faster and simpler", _nov_ar("Version 1.3.0: faster and simpler"),
      _NEW_130, [_nov_ar(x) for x in _NEW_130]),
     ("23 December 2026", _nov_ar("23 December 2026"), "Version 1.1.0: a new design", _nov_ar("Version 1.1.0: a new design"),
@@ -2050,7 +2057,7 @@ def page_delete():
   {T('In the app (fastest)', 'من التطبيق (الأسرع)', 'h2')}
   <ol><li>{T('Open <b>Me → Your data and account</b>.', 'افتح <b>أنا ← بياناتك وحسابك</b>.')}</li><li>{N('Optional: <b>Download my data</b> first (photos and files are not included).')}</li><li>{T('Tap <b>Delete my account</b> and confirm.', 'انقر <b>حذف حسابي</b> وأكّد.')}</li></ol>
   {T('What is deleted', 'ما الذي يُحذف', 'h2')}
-  {N('Nothing is deleted for 7 days — you can cancel at any time in that period and everything stays as it was. After 7 days, your account and your Only me items are permanently deleted, together with everything you shared with your current partner. Your partner keeps their own Only me items.', 'p')}
+  {N('Nothing is deleted for 7 days — you can cancel at any time in that period and everything stays as it was. After 7 days, your account and your Only me items are permanently deleted and the shared space ends. Your partner keeps a private copy of what you shared, with your name on your comments and letters. Remove first what they should not keep.', 'p')}
   {T('Can’t sign in?', 'لا تستطيع الدخول؟', 'h2', '', 'id="request"')}
   {T('Send a request below — or email <a href="mailto:privacy@onespace.live">privacy@onespace.live</a> — from the email on your account. We will confirm it is you, then delete the account and reply.', 'أرسل طلبًا من الأسفل — أو راسل <a href="mailto:privacy@onespace.live">privacy@onespace.live</a> — من البريد المسجل في حسابك. سنتأكد من هويتك ثم نحذف الحساب ونرد عليك.', 'p')}
   <div class="panel"><form data-form="account" novalidate>

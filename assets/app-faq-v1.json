@@ -657,6 +657,10 @@
         {
          "en": "Make it repeat if needed. Mark it Urgent only if it must ring during sleep hours.",
          "ar": "اجعله يتكرر عند الحاجة، واجعله «عاجلًا» فقط إذا كان يجب أن يرن خلال ساعات النوم."
+        },
+        {
+         "en": "On Android, turn on Ring like an alarm for the ones you must not miss. They ring until you press Done or Snooze.",
+         "ar": "على أندرويد، فعّل «رنين مثل المنبه» لما لا يجب أن يفوتك. يستمر الرنين حتى تضغط «تم» أو «تأجيل»."
         }
        ]
       ],
@@ -1322,8 +1326,8 @@
          "ar": "أنا فقط: تراه أنت وحدك، ولا يراه أي شريك حالي أو مستقبلي."
         },
         {
-         "en": "If you separate: everything Shared is permanently deleted for both of you; each of you keeps your own Only me items.",
-         "ar": "إذا انفصلتما: يُحذف كل ما هو «مشترك» نهائيًا لكليكما، ويحتفظ كل منكما بعناصره «أنا فقط»."
+         "en": "If you separate: each of you keeps a private copy of everything Shared. Only me items are never copied to the other person.",
+         "ar": "إذا انفصلتما: يحتفظ كل منكما بنسخة خاصة من كل ما هو «مشترك». ولا تُنسخ عناصر «أنا فقط» إلى الشخص الآخر أبدًا."
         }
        ]
       ],
@@ -1543,8 +1547,8 @@
       [
        "p",
        {
-        "en": "Each of you can set work and sleep hours in Me → Settings → Daily schedule → Working hours & sleep. Times appear in each phone’s own time zone.",
-        "ar": "يمكن لكل منكما ضبط ساعات العمل والنوم في «أنا» ← «الإعدادات» ← «الجدول اليومي» ← «ساعات العمل والنوم». تظهر الأوقات حسب المنطقة الزمنية لكل هاتف."
+        "en": "Set your work hours, shifts and changes for one date in Plan → Work schedule, and your sleep in Me → Settings → Daily schedule → Sleep. Times appear in each phone’s own time zone.",
+        "ar": "اضبط ساعات العمل والورديات والتغييرات ليوم واحد في «الخطة» ← «جدول العمل»، والنوم في «أنا» ← «الإعدادات» ← «الجدول اليومي» ← «النوم». تظهر الأوقات حسب المنطقة الزمنية لكل هاتف."
        }
       ],
       [
@@ -1698,8 +1702,8 @@
          "ar": "بعد ذلك يُحذف حسابك وعناصرك «أنا فقط» وصورك وإعداداتك نهائيًا."
         },
         {
-         "en": "What you share with your current partner is deleted too. Your partner keeps their own Only me items.",
-         "ar": "ويُحذف أيضًا ما تشاركه مع شريكك الحالي، ويحتفظ شريكك بعناصره «أنا فقط»."
+         "en": "The shared space ends too. Your partner keeps a private copy of what you shared, with your name on your comments and letters. Remove first what they should not keep.",
+         "ar": "وتنتهي المساحة المشتركة أيضًا. ويحتفظ شريكك بنسخة خاصة مما تشاركتماه، وعليها اسمك في تعليقاتك ورسائلك. أزل أولًا ما لا ينبغي أن يحتفظ به."
         }
        ]
       ]
@@ -1716,22 +1720,22 @@
       [
        "p",
        {
-        "en": "Either of you can end the shared space in Me → My Space. Everything shared in it is then permanently deleted for both of you.",
-        "ar": "يمكن لأي منكما إنهاء المساحة المشتركة من «أنا» ← «مساحتي». وعندها يُحذف كل ما شاركتماه فيها نهائيًا لكليكما."
+        "en": "Either of you can end the shared space in Me → My Space. Each of you then keeps a private copy of what you shared, with photos, files and letters. The two copies are separate.",
+        "ar": "يمكن لأي منكما إنهاء المساحة المشتركة من «أنا» ← «مساحتي». وعندها يحتفظ كل منكما بنسخة خاصة مما تشاركتماه، مع الصور والملفات والرسائل. والنسختان منفصلتان."
        }
       ],
       [
        "p",
        {
-        "en": "If one of you deletes their account, everything you share is deleted too, once the 7 days to cancel have passed.",
-        "ar": "إذا حذف أحدكما حسابه، يُحذف كل ما تتشاركانه أيضًا بعد انتهاء مهلة الإلغاء، وهي 7 أيام."
+        "en": "If one of you deletes their account, the shared space ends once the 7 days to cancel have passed. The other person keeps their copy.",
+        "ar": "إذا حذف أحدكما حسابه، تنتهي المساحة المشتركة بعد انتهاء مهلة الإلغاء، وهي 7 أيام. ويحتفظ الشخص الآخر بنسخته."
        }
       ],
       [
        "p",
        {
-        "en": "There is no archive or backup of shared content. Each of you keeps your own Only me items and can invite someone new later.",
-        "ar": "لا يوجد أرشيف أو نسخة احتياطية للمحتوى المشترك. يحتفظ كل منكما بعناصره «أنا فقط» ويمكنه دعوة شخص جديد لاحقًا."
+        "en": "Items you had removed, nudges and check-in requests are not kept. If the other person should not keep something, remove it before you leave. Only me items are never copied to them, and you can invite someone new later.",
+        "ar": "لا تُحفظ العناصر التي أزلتماها والتنبيهات اللطيفة وطلبات الاطمئنان. إذا كان هناك شيء لا ينبغي أن يحتفظ به الشخص الآخر، فأزله قبل المغادرة. ولا تُنسخ إليه عناصر «أنا فقط» أبدًا، ويمكنك دعوة شخص جديد لاحقًا."
        }
       ]
      ]

@@ -47,11 +47,11 @@
        "de": "Nur ich: Nur du siehst es, nie ein aktueller oder künftiger Partner."
       },
       {
-       "en": "If you separate: everything Shared is permanently deleted for both of you; each of you keeps your own Only me items.",
-       "ar": "إذا انفصلتما: يُحذف كل ما هو «مشترك» نهائيًا لكليكما، ويحتفظ كل منكما بعناصره «أنا فقط».",
-       "es": "Si os separáis: todo lo Compartido se borra para siempre para ambos; cada uno conserva sus elementos Solo yo.",
-       "fr": "En cas de séparation : tout ce qui est Partagé est définitivement supprimé pour vous deux ; chacun garde ses éléments Moi seul.",
-       "de": "Bei einer Trennung: Alles Geteilte wird für euch beide endgültig gelöscht; jeder behält seine Nur-ich-Einträge."
+       "en": "If you separate: each of you keeps a private copy of everything Shared. Only me items are never copied to the other person.",
+       "ar": "إذا انفصلتما: يحتفظ كل منكما بنسخة خاصة من كل ما هو «مشترك». ولا تُنسخ عناصر «أنا فقط» إلى الشخص الآخر أبدًا.",
+       "es": "Si os separáis: cada uno conserva una copia privada de todo lo Compartido. Los elementos Solo yo nunca se copian a la otra persona.",
+       "fr": "En cas de séparation : chacun garde une copie privée de tout ce qui est Partagé. Les éléments Moi seul ne sont jamais copiés chez l’autre.",
+       "de": "Bei einer Trennung: Jeder behält eine private Kopie von allem Geteilten. Nur-ich-Einträge werden nie zur anderen Person kopiert."
       }
      ]
     ],
