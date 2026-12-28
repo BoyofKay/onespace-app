@@ -280,7 +280,13 @@ def foot():
       <p class="foot-mail"><a href="mailto:hello@onespace.live">hello@onespace.live</a></p>
       <div class="footer-social" role="group" aria-label="Social media" data-i18n-attr="aria-label:{K('Social media', 'وسائل التواصل الاجتماعي')}">
         {social_placeholder('Instagram', '◎')}
-        {social_placeholder('Facebook', 'f')}
+        <a class="footer-social-item" href="https://www.facebook.com/OneSpaceLive/" target="_blank" rel="noopener noreferrer"
+           aria-label="OneSpace on Facebook" data-i18n-attr="aria-label:{K('OneSpace on Facebook', 'صفحة OneSpace على فيسبوك')}">
+          <svg width="22" height="22" aria-hidden="true" focusable="false">
+            <circle cx="11" cy="11" r="11" fill="#0866ff"/>
+            <path d="M12.7 21.87V13.5h2.8l.42-3.25H12.7V8.18c0-.94.26-1.58 1.61-1.58H16V3.7a22 22 0 0 0-2.48-.13c-2.45 0-4.13 1.5-4.13 4.25v2.43H6.61v3.25h2.78v8.38a11 11 0 0 0 3.31-.01Z" fill="white"/>
+          </svg>
+        </a>
         <a class="footer-social-item" href="https://www.youtube.com/channel/UCV_cery1tiH5wZbQoBHGyRQ" target="_blank" rel="noopener noreferrer"
            aria-label="OneSpace on YouTube" data-i18n-attr="aria-label:{K('OneSpace on YouTube', 'قناة OneSpace على يوتيوب')}">
           <svg width="22" height="16" aria-hidden="true" focusable="false">
