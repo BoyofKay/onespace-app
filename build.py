@@ -1918,7 +1918,7 @@ _NEW_22 = ['Use OneSpace on your own, and invite someone when you’re ready.',
            'Events say who’s taking part and can have their own time zone.',
            'A daily selfie calendar, scrapbooks you can both edit, and Nudge partner.',
            'Invite your partner by email; invitations expire after 48 hours.']
-_NEW_140 = ["On Google Play now. The iPhone version follows after Apple’s review.",
+_NEW_140 = ["On Google Play and the App Store. It can take a few days to reach your phone.",
             "A guide explains every page and form the first time you open it.",
             "On Android, choose the reminders that ring like an alarm until you answer.",
             "Your work schedule is in Plan, with shifts you name and color, and days off.",
