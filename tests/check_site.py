@@ -22,6 +22,16 @@ PLAY_URL = "https://play.google.com/store/apps/details?id=live.onespace.app"
 APP_STORE_URL = "https://apps.apple.com/app/id6848156579"
 FORBIDDEN = ["automatically at the right moment", "Automatic gestures", "voice command", "Kandice", "ph.ahmed"]
 
+FACEBOOK_URL = "https://www.facebook.com/OneSpaceLive/"
+YOUTUBE_URL = "https://www.youtube.com/channel/UCV_cery1tiH5wZbQoBHGyRQ"
+SOCIAL_LABELS = {
+    "en": ("OneSpace on Facebook", "OneSpace on YouTube"),
+    "ar": ("صفحة OneSpace على فيسبوك", "قناة OneSpace على يوتيوب"),
+    "es": ("OneSpace en Facebook", "OneSpace en YouTube"),
+    "fr": ("OneSpace sur Facebook", "OneSpace sur YouTube"),
+    "de": ("OneSpace auf Facebook", "OneSpace auf YouTube"),
+}
+
 
 class Inspect(HTMLParser):
     def __init__(self):
@@ -87,11 +97,15 @@ def main():
             parsed[path] = parser
             live = [attrs for tag, attrs in parser.social_items if tag == "a"]
             pending = [attrs for tag, attrs in parser.social_items if tag == "span"]
-            if (len(live) != 1 or live[0].get("href") != "https://www.youtube.com/channel/UCV_cery1tiH5wZbQoBHGyRQ"
-                    or "OneSpace" not in live[0].get("aria-label", "")
-                    or not {"noopener", "noreferrer"} <= set(live[0].get("rel", "").split())):
-                errors.append(f"{path}: missing or unsafe OneSpace YouTube link")
-            if len(pending) != 4 or any("href" in item or item.get("role") != "img" for item in pending):
+            locale = path.split("/")[0] if "/" in path else "en"
+            expected = dict(zip((FACEBOOK_URL, YOUTUBE_URL), SOCIAL_LABELS[locale]))
+            if len(live) != 2 or {a.get("href"): a.get("aria-label") for a in live} != expected:
+                errors.append(f"{path}: expected localized links to OneSpace on Facebook and YouTube")
+            for link in live:
+                if (link.get("target") != "_blank"
+                        or not {"noopener", "noreferrer"} <= set(link.get("rel", "").split())):
+                    errors.append(f"{path}: unsafe social link")
+            if len(pending) != 3 or any("href" in item or item.get("role") != "img" for item in pending):
                 errors.append(f"{path}: unpublished channels must remain noninteractive")
             if parser.h1 != 1:
                 errors.append(f"{path}: expected one H1, got {parser.h1}")
